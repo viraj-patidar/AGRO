@@ -3,40 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0c1411">
+    <meta name="theme-color" content="#14110b">
     <title>DEVAGRO | Field Crops, Horticulture, Livestock & MSP Guide</title>
 
     <style>
+        /* ---------- FARM PALETTE ----------
+           Light = parchment and field green. Dark = night soil and dark field.
+           Field green, wheat gold and soil brown are used throughout. */
         :root {
-            --green: #1f6f4a;
-            --green-2: #2e9466;
-            --gold: #f2c94c;
-            --hdr-a: #1a5f40;
-            --hdr-b: #1f6f4a;
-            --hdr-c: #2a8a5c;
-            --light: #e7f3ee;
-            --cream: #f4f7f5;
-            --white: #ffffff;
-            --panel: rgba(255, 255, 255, 0.94);
-            --text: #1c2e25;
-            --muted: #5a6d63;
-            --border: #d7e4dc;
-            --crop-bg: #e3f0e9;
-            --shadow: rgba(15, 47, 36, 0.10);
+            --green: #3f7a2e;
+            --green-2: #5b9a3f;
+            --gold: #d9a441;
+            --soil: #6b4a2b;
+            --hdr-a: #4a3423;
+            --hdr-b: #3f6b2a;
+            --hdr-c: #6b8f3a;
+            --light: #efe6cf;
+            --cream: #f7f1df;
+            --white: #fffdf6;
+            --panel: rgba(255, 251, 238, 0.94);
+            --text: #2e2418;
+            --muted: #6e5d46;
+            --border: #dccfb0;
+            --crop-bg: #e7ecd0;
+            --shadow: rgba(74, 52, 35, 0.14);
         }
 
         [data-theme="dark"] {
-            --green: #2d9364;
-            --green-2: #3aa877;
-            --light: #162b22;
-            --cream: #0c1411;
-            --white: #13211b;
-            --panel: rgba(19, 33, 27, 0.94);
-            --text: #e6f2ec;
-            --muted: #9cb3a7;
-            --border: #243c31;
-            --crop-bg: #1b3127;
-            --shadow: rgba(0, 0, 0, 0.45);
+            --green: #7fb35a;
+            --green-2: #98c96f;
+            --gold: #e8b84a;
+            --soil: #c49a64;
+            --hdr-a: #2b1f14;
+            --hdr-b: #2f4a22;
+            --hdr-c: #4e6e2e;
+            --light: #2a2116;
+            --cream: #100d08;
+            --white: #1b160f;
+            --panel: rgba(31, 25, 17, 0.94);
+            --text: #f3ead6;
+            --muted: #bba982;
+            --border: #3d3222;
+            --crop-bg: #2a3320;
+            --shadow: rgba(0, 0, 0, 0.5);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,7 +60,11 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* ---------- BACKGROUND (colour only, crossfades) ---------- */
+        h1, h2, h3, .logo, .stat-card .val {
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        /* ---------- BACKGROUND ---------- */
         .scene {
             position: fixed;
             inset: 0;
@@ -67,6 +80,13 @@
         }
         .bg-layer.on { opacity: 1; }
 
+        /* Ploughed furrows across the whole page (static) */
+        .furrows {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(172deg, rgba(74, 52, 35, 0.04) 0 2px, transparent 2px 42px);
+        }
+
         /* ---------- HEADER ---------- */
         header {
             position: sticky;
@@ -74,8 +94,9 @@
             z-index: 20;
             background: linear-gradient(90deg, var(--hdr-a), var(--hdr-b) 55%, var(--hdr-c));
             color: #fff;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, #d9a441, #9cc26a, #d9a441) 1;
             padding-top: env(safe-area-inset-top, 0px);
         }
 
@@ -99,14 +120,15 @@
             width: 54px;
             height: auto;
             flex-shrink: 0;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
         }
         .logo {
             font-size: 24px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: #fff;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #f7e7b8;
             white-space: nowrap;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
         }
 
         .nav-right, .nav-links, .controls {
@@ -117,7 +139,7 @@
         }
 
         nav a {
-            color: #e8f5ee;
+            color: #efe6cf;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
@@ -129,8 +151,8 @@
             min-height: 40px;
             padding: 8px 14px;
             border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(247, 231, 184, 0.5);
+            background: rgba(255, 255, 255, 0.12);
             color: #fff;
             font-size: 13px;
             font-weight: 700;
@@ -249,27 +271,28 @@
             overflow: hidden;
             color: #fff;
             border-radius: 24px;
-            padding: 28px;
+            padding: 28px 28px 118px;
             background:
-                radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.24), transparent 42%),
-                radial-gradient(circle at 5% 100%, rgba(255, 255, 255, 0.12), transparent 40%),
-                linear-gradient(135deg, var(--hdr-a) 0%, var(--hdr-b) 45%, var(--green-2) 100%);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+                radial-gradient(circle at 82% 18%, rgba(255, 226, 140, 0.55), transparent 38%),
+                radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.10), transparent 40%),
+                linear-gradient(180deg, var(--hdr-a) 0%, var(--hdr-b) 62%, var(--hdr-c) 100%);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
         }
-        /* Field furrow lines along the bottom of the hero */
-        .hero-card::after {
-            content: "";
+        /* Wheat field scene along the bottom of the hero */
+        .hero-field {
             position: absolute;
             left: 0;
             right: 0;
             bottom: 0;
-            height: 90px;
-            background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.12) 0 3px, transparent 3px 18px);
-            -webkit-mask-image: linear-gradient(to top, #000, transparent);
-            mask-image: linear-gradient(to top, #000, transparent);
+            height: 112px;
             pointer-events: none;
         }
-        .hero-card > * { position: relative; z-index: 1; }
+        .hero-field svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .hero-card > *:not(.hero-field) { position: relative; z-index: 1; }
 
         .eyebrow {
             display: inline-block;
@@ -277,9 +300,11 @@
             font-weight: 800;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(232, 184, 74, 0.28);
+            color: #fff6d6;
             padding: 5px 11px;
             border-radius: 999px;
+            border: 1px solid rgba(232, 184, 74, 0.5);
         }
         .hero-card h1 {
             font-size: 30px;
@@ -288,7 +313,7 @@
             color: #fff;
         }
         .hero-card p {
-            color: #e3f5ec;
+            color: #f1e8cf;
             font-size: 15px;
             max-width: 620px;
             line-height: 1.6;
@@ -300,8 +325,8 @@
             margin: 16px 0 18px;
         }
         .chip {
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 246, 214, 0.16);
+            border: 1px solid rgba(255, 246, 214, 0.3);
             padding: 6px 12px;
             border-radius: 999px;
             font-size: 12.5px;
@@ -309,7 +334,7 @@
         }
         .cta {
             background: var(--gold);
-            color: #1c2e25;
+            color: #2b1f14;
             border: none;
             border-radius: 999px;
             padding: 12px 20px;
@@ -317,7 +342,7 @@
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
         }
         .cta:active { transform: scale(0.98); }
 
@@ -350,11 +375,13 @@
             background: var(--green);
             color: #fff;
             border-color: var(--green);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 -3px 0 var(--gold), 0 6px 14px rgba(0, 0, 0, 0.3);
         }
 
+        /* Barn-wood panels with a faint grain */
         .panel {
-            background: var(--panel);
+            background-color: var(--panel);
+            background-image: repeating-linear-gradient(90deg, rgba(110, 80, 40, 0.035) 0 1px, transparent 1px 7px);
             border: 1px solid var(--border);
             border-radius: 22px;
             padding: 22px;
@@ -363,9 +390,21 @@
             backdrop-filter: blur(6px);
         }
         .panel h2 {
-            font-size: 20px;
+            font-size: 22px;
             line-height: 1.3;
             margin-bottom: 4px;
+            padding-bottom: 10px;
+            position: relative;
+        }
+        .panel h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 56px;
+            height: 3px;
+            border-radius: 2px;
+            background: var(--gold);
         }
         .panel:not(.hidden) { animation: fadeUp 0.35s ease; }
         @keyframes fadeUp {
@@ -403,7 +442,7 @@
         }
         .search-input { flex: 1; min-width: 220px; }
         .search-input:focus, .filter-select:focus {
-            outline: 2px solid var(--green-2);
+            outline: 2px solid var(--gold);
             outline-offset: 1px;
         }
 
@@ -423,7 +462,7 @@
         }
 
         .sub {
-            font-size: 16px;
+            font-size: 18px;
             margin: 22px 0 10px;
             color: var(--text);
         }
@@ -434,10 +473,11 @@
             gap: 16px;
         }
 
+        /* Crop cards look like seed packets */
         .crop-card {
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-radius: 16px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -452,8 +492,10 @@
         .crop-img {
             position: relative;
             height: 150px;
-            background: var(--crop-bg);
+            background-color: var(--crop-bg);
+            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px);
             overflow: hidden;
+            border-bottom: 3px solid var(--gold);
         }
         .crop-emoji {
             position: absolute;
@@ -472,7 +514,7 @@
         }
 
         .crop-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
-        .crop-body h4 { font-size: 16px; line-height: 1.3; }
+        .crop-body h4 { font-size: 17px; line-height: 1.3; }
         .crop-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .cat { font-size: 11.5px; color: var(--muted); font-weight: 700; }
         .crop-body p { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
@@ -504,6 +546,7 @@
             font-weight: 700;
             cursor: pointer;
             font-size: 13px;
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
         }
         .btn:active { transform: scale(0.98); }
 
@@ -516,10 +559,11 @@
         }
         .stat-card {
             background: var(--light);
+            border: 1px solid var(--border);
             border-radius: 16px;
             padding: 14px;
         }
-        .stat-card .val { font-size: 20px; font-weight: 800; color: var(--green); }
+        .stat-card .val { font-size: 22px; font-weight: 700; color: var(--green); }
         .stat-card .lbl { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 4px; line-height: 1.35; }
 
         /* ---------- AGRICULTURE BASICS ---------- */
@@ -531,11 +575,12 @@
         .info-card {
             background: var(--white);
             border: 1px solid var(--border);
-            border-radius: 18px;
+            border-left: 4px solid var(--gold);
+            border-radius: 16px;
             padding: 18px;
         }
         .info-card .ic { font-size: 30px; }
-        .info-card h3 { font-size: 16px; margin: 8px 0 6px; color: var(--text); }
+        .info-card h3 { font-size: 17px; margin: 8px 0 6px; color: var(--text); }
         .info-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
         .info-card ul { padding-left: 18px; margin-top: 4px; }
         .info-card li { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 7px; }
@@ -562,7 +607,7 @@
             background: var(--green);
             color: #fff;
             border-color: var(--green);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+            box-shadow: inset 0 -3px 0 var(--gold);
         }
         .animal-head {
             display: flex;
@@ -571,7 +616,7 @@
             margin: 6px 0 4px;
         }
         .ic-big { font-size: 46px; line-height: 1; }
-        .animal-head h3 { font-size: 20px; color: var(--text); }
+        .animal-head h3 { font-size: 22px; color: var(--text); }
         .animal-head p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
 
         /* ---------- INDIA PRODUCTION ---------- */
@@ -590,13 +635,14 @@
         }
         .bar-track {
             background: var(--light);
+            border: 1px solid var(--border);
             border-radius: 10px;
             height: 22px;
             overflow: hidden;
         }
         .bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--green-2), var(--green));
+            background: linear-gradient(90deg, var(--gold), var(--green));
             border-radius: 10px;
             transition: width 0.6s ease;
         }
@@ -618,7 +664,7 @@
         .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-        th { background: var(--light); }
+        th { background: var(--light); color: var(--text); }
         td small { color: var(--muted); display: block; }
 
         /* ---------- MODAL ---------- */
@@ -626,7 +672,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.72);
+            background: rgba(20, 14, 6, 0.75);
             z-index: 2000;
             padding: 18px;
             align-items: center;
@@ -642,6 +688,7 @@
             max-height: 88vh;
             overflow-y: auto;
             padding: 22px;
+            border-top: 5px solid var(--gold);
             -webkit-overflow-scrolling: touch;
         }
         .modal-close {
@@ -664,7 +711,7 @@
             border-radius: 14px;
             margin: 6px 0 12px;
         }
-        .block { background: var(--light); border-radius: 14px; padding: 14px; margin-top: 10px; }
+        .block { background: var(--light); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 10px; }
         .block h4 { color: var(--green); margin-bottom: 5px; font-size: 14px; }
         .block ul { padding-left: 18px; }
         .block li, .block p { font-size: 13.5px; line-height: 1.55; }
@@ -680,8 +727,9 @@
             z-index: 1500;
             justify-content: space-around;
             gap: 4px;
-            background: var(--white);
-            border-top: 2px solid var(--gold);
+            background: var(--panel);
+            backdrop-filter: blur(8px);
+            border-top: 3px solid var(--gold);
             padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
             box-shadow: 0 -8px 24px var(--shadow);
         }
@@ -720,7 +768,7 @@
 
             nav { padding: 10px 16px; }
             .tractor { width: 44px; }
-            .logo { font-size: 18px; letter-spacing: 1.5px; }
+            .logo { font-size: 18px; letter-spacing: 2px; }
             .ctrl-btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
 
             .accent-panel {
@@ -732,14 +780,15 @@
             }
 
             .hero { padding: 16px 14px 2px; }
-            .hero-card { padding: 22px; border-radius: 20px; }
+            .hero-card { padding: 22px 22px 96px; border-radius: 20px; }
+            .hero-field { height: 90px; }
             .hero-card h1 { font-size: 25px; }
             .hero-card p { font-size: 14px; }
             .chip { font-size: 12px; padding: 5px 10px; }
 
             main { padding: 12px 14px 20px; }
             .panel { padding: 16px; border-radius: 20px; margin-bottom: 16px; }
-            .panel h2 { font-size: 18px; }
+            .panel h2 { font-size: 19px; }
 
             .toolbar {
                 flex-direction: column;
@@ -770,16 +819,16 @@
             .crop-img { height: 112px; }
             .crop-emoji { font-size: 36px; }
             .crop-body { padding: 11px; gap: 5px; }
-            .crop-body h4 { font-size: 14.5px; }
+            .crop-body h4 { font-size: 15px; }
             .crop-body p { font-size: 11.5px; }
             .badge { font-size: 10px; padding: 2px 8px; }
             .btn { font-size: 12.5px; min-height: 44px; }
 
             .info-grid { grid-template-columns: 1fr; }
             .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .stat-card .val { font-size: 17px; }
+            .stat-card .val { font-size: 18px; }
             .ic-big { font-size: 38px; }
-            .animal-head h3 { font-size: 18px; }
+            .animal-head h3 { font-size: 19px; }
             .topic-btn { font-size: 13px; padding: 9px 13px; }
 
             .bar-row { grid-template-columns: 1fr; gap: 6px; }
@@ -851,10 +900,11 @@
 </head>
 <body>
 
-<!-- Background colour layers (crossfade when you search) -->
+<!-- Background: colour layers (crossfade when you search) + static ploughed furrows -->
 <div class="scene" aria-hidden="true">
     <div class="bg-layer" id="bg-a"></div>
     <div class="bg-layer" id="bg-b"></div>
+    <div class="furrows"></div>
 </div>
 
 <header>
@@ -864,14 +914,14 @@
             <svg class="tractor" viewBox="0 0 72 44" aria-hidden="true">
                 <rect x="46" y="2" width="3" height="16" rx="1.5" fill="#f2c94c"/>
                 <rect x="36" y="8" width="20" height="16" rx="3" fill="#f2c94c"/>
-                <rect x="40" y="11" width="11" height="8" rx="1.5" fill="#1f6f4a" opacity="0.85"/>
+                <rect x="40" y="11" width="11" height="8" rx="1.5" fill="#3f7a2e" opacity="0.9"/>
                 <rect x="8" y="18" width="30" height="13" rx="3" fill="#f2c94c"/>
-                <rect x="8" y="30" width="48" height="3" rx="1.5" fill="#0f1a14"/>
-                <rect x="31" y="4" width="8" height="5" rx="2" fill="#0f1a14"/>
-                <circle cx="52" cy="32" r="11" fill="#0f1a14"/>
-                <circle cx="52" cy="32" r="4.5" fill="#e8f5ee"/>
-                <circle cx="16" cy="36" r="7" fill="#0f1a14"/>
-                <circle cx="16" cy="36" r="2.5" fill="#e8f5ee"/>
+                <rect x="8" y="30" width="48" height="3" rx="1.5" fill="#1d160d"/>
+                <rect x="31" y="4" width="8" height="5" rx="2" fill="#1d160d"/>
+                <circle cx="52" cy="32" r="11" fill="#1d160d"/>
+                <circle cx="52" cy="32" r="4.5" fill="#efe6cf"/>
+                <circle cx="16" cy="36" r="7" fill="#1d160d"/>
+                <circle cx="16" cy="36" r="2.5" fill="#efe6cf"/>
             </svg>
             <div class="logo">DEVAGRO</div>
         </div>
@@ -902,7 +952,7 @@
     <div class="swatches" id="swatches"></div>
     <label class="ap-custom">
         <span data-i18n="accentCustom">Your own colour</span>
-        <input type="color" id="accent-custom" value="#1f6f4a" oninput="pickAccent('custom')">
+        <input type="color" id="accent-custom" value="#3f7a2e" oninput="pickAccent('custom')">
     </label>
     <button type="button" class="ap-reset" onclick="resetAccent()" data-i18n="accentReset">Reset to default</button>
 </div>
@@ -910,6 +960,7 @@
 <div class="page">
     <section class="hero" id="top">
         <div class="hero-card">
+            <div class="hero-field" id="hero-field" aria-hidden="true"></div>
             <span class="eyebrow" data-i18n="eyebrow">Smart farm guide</span>
             <h1 data-i18n="heroTitle">Normal Crops & Horticulture Registry</h1>
             <p data-i18n="heroDesc">Search any crop for growing notes, pest control and government MSP ranges.</p>
@@ -1178,17 +1229,17 @@
         { id: "india-section",       icon: "🇮🇳", en: "India",     hi: "भारत" }
     ];
 
-    // ---------- COLOUR THEMES (customiser) ----------
-    // hex = null means "Forest", the built-in default colours
+    // ---------- FARM COLOUR THEMES (customiser) ----------
+    // hex = null means "Field", the built-in farm colours for the current mode
     const ACCENTS = [
-        { key: "forest",  hex: null,      dot: "#1f6f4a", en: "Forest",  hi: "जंगल" },
-        { key: "ocean",   hex: "#1d6fa5", dot: "#1d6fa5", en: "Ocean",   hi: "समुद्र" },
-        { key: "harvest", hex: "#b7791f", dot: "#b7791f", en: "Harvest", hi: "फसल" },
-        { key: "sunset",  hex: "#c2410c", dot: "#c2410c", en: "Sunset",  hi: "सूर्यास्त" },
-        { key: "berry",   hex: "#9d174d", dot: "#9d174d", en: "Berry",   hi: "बेरी" },
-        { key: "violet",  hex: "#6d28d9", dot: "#6d28d9", en: "Violet",  hi: "बैंगनी" }
+        { key: "field",     hex: null,      dot: "#3f7a2e", en: "Field",     hi: "खेत" },
+        { key: "wheat",     hex: "#b7791f", dot: "#b7791f", en: "Wheat",     hi: "गेहूँ" },
+        { key: "soil",      hex: "#7a4e2d", dot: "#7a4e2d", en: "Soil",      hi: "मिट्टी" },
+        { key: "orchard",   hex: "#c2410c", dot: "#c2410c", en: "Orchard",   hi: "बगीचा" },
+        { key: "tea",       hex: "#2f6f5e", dot: "#2f6f5e", en: "Tea",       hi: "चाय" },
+        { key: "sunflower", hex: "#c9a227", dot: "#c9a227", en: "Sunflower", hi: "सूरजमुखी" }
     ];
-    let currentAccent = { key: "forest", hex: null };
+    let currentAccent = { key: "field", hex: null };
 
     const cropRegistry = [
         // --- NORMAL / FIELD CROPS (18) ---
@@ -1510,17 +1561,17 @@
               hi:"2023-24 के शीर्ष तीन: पश्चिम बंगाल, उत्तर प्रदेश और महाराष्ट्र।" } }
     ];
 
-    // ---------- BACKGROUND THEMES (colours only) ----------
+    // ---------- BACKGROUND THEMES (farm palettes, colours only) ----------
     const THEMES = {
-        default:    { t1:"rgba(31,111,74,0.22)",  t2:"rgba(34,211,238,0.16)", light:["#f4f7f5","#e7f3ee"], dark:["#0c1411","#13211b"] },
-        Fruit:      { t1:"rgba(249,115,22,0.30)", t2:"rgba(236,72,153,0.20)", light:["#fff7ed","#ffedd5"], dark:["#1c120b","#2a1a10"] },
-        Vegetable:  { t1:"rgba(132,204,22,0.28)", t2:"rgba(16,185,129,0.18)", light:["#f7fee7","#ecfccb"], dark:["#11180c","#18220f"] },
-        Cereal:     { t1:"rgba(234,179,8,0.30)",  t2:"rgba(180,83,9,0.16)",   light:["#fefce8","#fef3c7"], dark:["#1c1a0b","#2a2410"] },
-        Pulse:      { t1:"rgba(245,158,11,0.22)", t2:"rgba(132,204,22,0.18)", light:["#fffbeb","#f7f5e6"], dark:["#1c1808","#24200d"] },
-        Oilseed:    { t1:"rgba(250,204,21,0.32)", t2:"rgba(234,88,12,0.12)",  light:["#fefce8","#fff7d6"], dark:["#1c1a08","#262208"] },
-        Spice:      { t1:"rgba(185,28,28,0.20)",  t2:"rgba(217,119,6,0.20)",  light:["#fdf2f0","#fbe4de"], dark:["#1e0f0c","#2a1510"] },
-        Fibre:      { t1:"rgba(96,165,250,0.28)", t2:"rgba(255,255,255,0.35)", light:["#f0f7ff","#e0eefc"], dark:["#0c1520","#13202e"] },
-        Plantation: { t1:"rgba(21,128,61,0.28)",  t2:"rgba(101,163,13,0.18)", light:["#ecf5ee","#dff0e4"], dark:["#0b1a10","#112618"] }
+        default:    { t1:"rgba(63,122,46,0.24)",  t2:"rgba(217,164,65,0.20)", light:["#f7f1df","#efe6cf"], dark:["#14110b","#1d2416"] },
+        Fruit:      { t1:"rgba(234,88,12,0.26)",  t2:"rgba(190,24,93,0.14)",  light:["#fff4e6","#fde3c4"], dark:["#1c1009","#2a170c"] },
+        Vegetable:  { t1:"rgba(101,163,13,0.26)", t2:"rgba(22,163,74,0.16)",  light:["#f3f8e4","#e2efc6"], dark:["#11180a","#1b2610"] },
+        Cereal:     { t1:"rgba(217,164,65,0.32)", t2:"rgba(146,64,14,0.14)",  light:["#fbf3dc","#f3e2b0"], dark:["#1c170a","#2a2210"] },
+        Pulse:      { t1:"rgba(132,130,30,0.22)", t2:"rgba(217,164,65,0.18)", light:["#f8f6e4","#eeeac0"], dark:["#15150a","#20200e"] },
+        Oilseed:    { t1:"rgba(234,179,8,0.30)",  t2:"rgba(161,98,7,0.14)",   light:["#fdf8dc","#f8ecb4"], dark:["#1c1a08","#282408"] },
+        Spice:      { t1:"rgba(153,27,27,0.20)",  t2:"rgba(194,65,12,0.18)",  light:["#fbeeea","#f5d9d0"], dark:["#1e0e0a","#2b1510"] },
+        Fibre:      { t1:"rgba(100,116,139,0.20)",t2:"rgba(255,255,255,0.40)", light:["#f4f6f2","#e6ebe0"], dark:["#11140f","#1a2018"] },
+        Plantation: { t1:"rgba(47,111,94,0.26)",  t2:"rgba(101,163,13,0.16)", light:["#eef6ef","#dcebdc"], dark:["#0b1510","#12211a"] }
     };
 
     const CATEGORY_THEME = {
@@ -1622,6 +1673,52 @@
         activeLayer = next;
     }
 
+    // ---------- HERO WHEAT FIELD (drawn in SVG, no images needed) ----------
+    function buildHeroField() {
+        const el = document.getElementById("hero-field");
+        const hillBack = `<path d="M0 78 Q180 30 360 70 T720 62 T1080 74 T1200 66 L1200 120 L0 120 Z" fill="rgba(127,179,90,0.45)"/>`;
+        const hillFront = `<path d="M0 98 Q240 72 480 94 T960 90 T1200 96 L1200 120 L0 120 Z" fill="rgba(47,74,34,0.85)"/>`;
+        let stalks = "";
+        for (let i = 0; i < 46; i++) {
+            const x = 6 + i * 26 + (i % 3) * 4;
+            const top = 46 + ((i * 37) % 28);
+            stalks += `<path d="M${x} 120 Q${x + 3} ${top + 30} ${x} ${top}" stroke="#e3b858" stroke-width="2" fill="none"/>`
+                    + `<ellipse cx="${x}" cy="${top - 6}" rx="3" ry="7" fill="#f0c96a"/>`
+                    + `<ellipse cx="${x - 3}" cy="${top + 2}" rx="2.5" ry="5.5" fill="#e6b452" transform="rotate(-18 ${x - 3} ${top + 2})"/>`
+                    + `<ellipse cx="${x + 3}" cy="${top + 2}" rx="2.5" ry="5.5" fill="#e6b452" transform="rotate(18 ${x + 3} ${top + 2})"/>`;
+        }
+        el.innerHTML = `<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice">${hillBack}${stalks}${hillFront}</svg>`;
+    }
+
+    // ---------- SEARCH → THEME ----------
+    function matchesQuery(c, q) {
+        return c.en.toLowerCase().includes(q) ||
+               c.hi.toLowerCase().includes(q) ||
+               c.category.toLowerCase().includes(q);
+    }
+
+    function themeKeyFor(q) {
+        if (!q) return "default";
+
+        if (KEYWORD_CATEGORY[q]) return CATEGORY_THEME[KEYWORD_CATEGORY[q]] || "default";
+
+        const matches = cropRegistry.filter(c => matchesQuery(c, q));
+        if (!matches.length) return "default";
+
+        // Pick the category that appears most in the matches
+        const counts = {};
+        matches.forEach(c => {
+            const t = CATEGORY_THEME[c.category] || "default";
+            counts[t] = (counts[t] || 0) + 1;
+        });
+        return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    }
+
+    function updateScene() {
+        const q = (document.getElementById("crop-search").value || "").trim().toLowerCase();
+        setTheme(themeKeyFor(q));
+    }
+
     // ---------- COLOUR MATH (for the customiser) ----------
     function hexToRgb(hex) {
         const n = parseInt(hex.replace("#", ""), 16);
@@ -1647,9 +1744,9 @@
         } else {
             root.setProperty("--green", hex);
             root.setProperty("--green-2", mixHex(hex, "#ffffff", 0.15));
-            root.setProperty("--hdr-a", mixHex(hex, "#000000", 0.25));
-            root.setProperty("--hdr-b", hex);
-            root.setProperty("--hdr-c", mixHex(hex, "#ffffff", 0.12));
+            root.setProperty("--hdr-a", mixHex(hex, "#000000", 0.45));
+            root.setProperty("--hdr-b", mixHex(hex, "#000000", 0.20));
+            root.setProperty("--hdr-c", hex);
         }
 
         currentAccent = { key, hex };
@@ -1669,8 +1766,8 @@
     }
 
     function resetAccent() {
-        applyAccent("forest", null);
-        document.getElementById("accent-custom").value = "#1f6f4a";
+        applyAccent("field", null);
+        document.getElementById("accent-custom").value = "#3f7a2e";
     }
 
     function renderSwatches() {
@@ -1703,35 +1800,6 @@
         if (panel.contains(e.target) || e.target.closest("#accent-btn")) return;
         panel.classList.add("hidden");
     });
-
-    // ---------- SEARCH → THEME ----------
-    function matchesQuery(c, q) {
-        return c.en.toLowerCase().includes(q) ||
-               c.hi.toLowerCase().includes(q) ||
-               c.category.toLowerCase().includes(q);
-    }
-
-    function themeKeyFor(q) {
-        if (!q) return "default";
-
-        if (KEYWORD_CATEGORY[q]) return CATEGORY_THEME[KEYWORD_CATEGORY[q]] || "default";
-
-        const matches = cropRegistry.filter(c => matchesQuery(c, q));
-        if (!matches.length) return "default";
-
-        // Pick the category that appears most in the matches
-        const counts = {};
-        matches.forEach(c => {
-            const t = CATEGORY_THEME[c.category] || "default";
-            counts[t] = (counts[t] || 0) + 1;
-        });
-        return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-    }
-
-    function updateScene() {
-        const q = (document.getElementById("crop-search").value || "").trim().toLowerCase();
-        setTheme(themeKeyFor(q));
-    }
 
     // ---------- SECTIONS ----------
     function switchSection(id) {
@@ -2094,6 +2162,7 @@
     });
 
     // ---------- START ----------
+    buildHeroField();
     loadPrefs();
     applyI18n();
 </script>
