@@ -1,19 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#1f6f4a">
-    <title>DevKrishi | Field Crops, Horticulture & MSP Guide</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#0c1411">
+    <title>DEVAGRO | Field Crops, Horticulture & MSP Guide</title>
 
     <style>
         :root {
             --green: #1f6f4a;
             --green-2: #2e9466;
+            --gold: #f2c94c;
             --light: #e7f3ee;
             --cream: #f4f7f5;
             --white: #ffffff;
@@ -51,7 +48,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        
+        /* ---------- BACKGROUND (colour only, crossfades) ---------- */
         .scene {
             position: fixed;
             inset: 0;
@@ -74,7 +71,8 @@
             z-index: 20;
             background: linear-gradient(90deg, #1a5f40, #1f6f4a 55%, #2a8a5c);
             color: #fff;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            border-bottom: 3px solid var(--gold);
             padding-top: env(safe-area-inset-top, 0px);
         }
 
@@ -89,9 +87,21 @@
             gap: 12px;
         }
 
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tractor {
+            width: 54px;
+            height: auto;
+            flex-shrink: 0;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
         .logo {
-            font-family: "Pacifico", cursive;
-            font-size: 26px;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
             color: #fff;
             white-space: nowrap;
         }
@@ -124,10 +134,11 @@
             cursor: pointer;
         }
         .ctrl-btn:active { transform: scale(0.97); }
+
         /* ---------- PAGE ---------- */
         .page {
-            position: relative; /
-            z-index: 1; /*harsh*/
+            position: relative;
+            z-index: 1;
         }
 
         .hero {
@@ -145,8 +156,23 @@
                 radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.24), transparent 42%),
                 radial-gradient(circle at 5% 100%, rgba(255, 255, 255, 0.12), transparent 40%),
                 linear-gradient(135deg, #1a5f40 0%, #1f6f4a 45%, #2e9466 100%);
-            box-shadow: 0 18px 40px rgba(15, 47, 36, 0.25);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
         }
+        /* Field furrow lines along the bottom of the hero */
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 90px;
+            background: repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.12) 0 3px, transparent 3px 18px);
+            -webkit-mask-image: linear-gradient(to top, #000, transparent);
+            mask-image: linear-gradient(to top, #000, transparent);
+            pointer-events: none;
+        }
+        .hero-card > * { position: relative; z-index: 1; }
+
         .eyebrow {
             display: inline-block;
             font-size: 11.5px;
@@ -184,8 +210,8 @@
             font-weight: 700;
         }
         .cta {
-            background: #fff;
-            color: #1f6f4a;
+            background: var(--gold);
+            color: #1c2e25;
             border: none;
             border-radius: 999px;
             padding: 12px 20px;
@@ -193,7 +219,7 @@
             font-weight: 800;
             font-size: 14px;
             cursor: pointer;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
         }
         .cta:active { transform: scale(0.98); }
 
@@ -226,7 +252,7 @@
             background: var(--green);
             color: #fff;
             border-color: var(--green);
-            box-shadow: 0 6px 14px rgba(31, 111, 74, 0.25);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
         }
 
         .panel {
@@ -506,7 +532,7 @@
             justify-content: space-around;
             gap: 4px;
             background: var(--white);
-            border-top: 1px solid var(--border);
+            border-top: 2px solid var(--gold);
             padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
             box-shadow: 0 -8px 24px var(--shadow);
         }
@@ -544,7 +570,8 @@
             body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
 
             nav { padding: 10px 16px; }
-            .logo { font-size: 22px; }
+            .tractor { width: 44px; }
+            .logo { font-size: 18px; letter-spacing: 1.5px; }
             .ctrl-btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
 
             .hero { padding: 16px 14px 2px; }
@@ -643,12 +670,12 @@
             }
             .modal-photo { height: 170px; }
             .grid-2 { grid-template-columns: 1fr; }
-            .hidden-mobile { display: none !important; }
         }
 
         @media (max-width: 380px) {
             .crop-grid { gap: 10px; }
             .ctrl-btn { padding: 7px 10px; font-size: 12px; }
+            .tractor { width: 38px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -670,7 +697,22 @@
 
 <header>
     <nav>
-        <div class="logo">devagro</div>
+        <div class="brand">
+            <!-- Tractor icon -->
+            <svg class="tractor" viewBox="0 0 72 44" aria-hidden="true">
+                <rect x="46" y="2" width="3" height="16" rx="1.5" fill="#f2c94c"/>
+                <rect x="36" y="8" width="20" height="16" rx="3" fill="#f2c94c"/>
+                <rect x="40" y="11" width="11" height="8" rx="1.5" fill="#1f6f4a" opacity="0.85"/>
+                <rect x="8" y="18" width="30" height="13" rx="3" fill="#f2c94c"/>
+                <rect x="8" y="30" width="48" height="3" rx="1.5" fill="#0f1a14"/>
+                <rect x="31" y="4" width="8" height="5" rx="2" fill="#0f1a14"/>
+                <circle cx="52" cy="32" r="11" fill="#0f1a14"/>
+                <circle cx="52" cy="32" r="4.5" fill="#e8f5ee"/>
+                <circle cx="16" cy="36" r="7" fill="#0f1a14"/>
+                <circle cx="16" cy="36" r="2.5" fill="#e8f5ee"/>
+            </svg>
+            <div class="logo">DEVAGRO</div>
+        </div>
         <div class="nav-right">
             <div class="nav-links">
                 <a href="#content" onclick="switchSection('normal-section')" data-i18n="navNormal">Normal Crops</a>
@@ -681,7 +723,7 @@
             </div>
             <div class="controls">
                 <button type="button" id="lang-btn" class="ctrl-btn" onclick="toggleLang()">🌐 हिंदी</button>
-                <button type="button" id="theme-btn" class="ctrl-btn" onclick="toggleTheme()">🌙 Dark</button>
+                <button type="button" id="theme-btn" class="ctrl-btn" onclick="toggleTheme()">☀️ Light</button>
             </div>
         </div>
     </nav>
@@ -849,7 +891,8 @@
             colRank1: "1st", colRank2: "2nd", colRank3: "3rd",
             indiaNote: "This page shows only the top three states for each crop, not every state. Values are million tonnes, except cotton and jute (million bales). Percentages are shares of the all-India total.",
             indiaSource: "Source: Economic Survey of India 2023-24, Statistical Appendix, Table 1.18 (Department of Agriculture & Farmers Welfare).",
-            langBtn: "🌐 हिंदी", viewGuide: "Full Growing Guide",
+            langBtn: "🌐 हिंदी", themeToLight: "☀️ Light", themeToDark: "🌙 Dark",
+            viewGuide: "Full Growing Guide",
             searchPh: "Search crops (e.g. wheat, fruits)..."
         },
         hi: {
@@ -878,7 +921,8 @@
             colRank1: "पहला", colRank2: "दूसरा", colRank3: "तीसरा",
             indiaNote: "यह पेज हर फसल के केवल शीर्ष तीन राज्य दिखाता है, सभी राज्य नहीं। मान मिलियन टन में हैं, सिवाय कपास और जूट के (मिलियन गांठ)। प्रतिशत अखिल भारतीय कुल का हिस्सा है।",
             indiaSource: "स्रोत: आर्थिक सर्वेक्षण भारत 2023-24, सांख्यिकीय परिशिष्ट, तालिका 1.18 (कृषि एवं किसान कल्याण विभाग)।",
-            langBtn: "🌐 English", viewGuide: "पूरी जानकारी देखें",
+            langBtn: "🌐 English", themeToLight: "☀️ लाइट", themeToDark: "🌙 डार्क",
+            viewGuide: "पूरी जानकारी देखें",
             searchPh: "फसल खोजें (जैसे गेहूँ, फल)..."
         }
     };
@@ -1309,8 +1353,14 @@
         const wasDark = isDark();
         if (wasDark) document.documentElement.removeAttribute("data-theme");
         else document.documentElement.setAttribute("data-theme", "dark");
-        document.getElementById("theme-btn").textContent = wasDark ? "🌙 Dark" : "☀️ Light";
+        applyThemeButton();
         refreshBackground();
+    }
+
+    // The button shows the theme you will switch to
+    function applyThemeButton() {
+        const t = i18n[lang];
+        document.getElementById("theme-btn").textContent = isDark() ? t.themeToLight : t.themeToDark;
     }
 
     function renderAll() {
@@ -1328,6 +1378,7 @@
         });
         document.getElementById("crop-search").placeholder = t.searchPh;
         document.getElementById("lang-btn").textContent = t.langBtn;
+        applyThemeButton();
         renderChips();
         renderBottomNav();
         renderAll();
