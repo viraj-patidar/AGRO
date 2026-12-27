@@ -203,6 +203,17 @@
             flex-wrap: wrap;
         }
 
+        /* Language, colour and theme buttons: fade out on scroll, return at the top */
+        .controls {
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+        }
+        .controls.is-hidden {
+            opacity: 0;
+            transform: translateY(-10px);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
         .nav-links a {
             color: #ffffff;
             text-decoration: none;
@@ -961,7 +972,7 @@
                 <a href="#content" onclick="switchSection('advisor-section')" data-i18n="navAdvisor">Farm Advisor</a>
                 <a href="#content" onclick="switchSection('india-section')" data-i18n="navIndia">India Production</a>
             </div>
-            <div class="controls">
+            <div class="controls" id="header-controls">
                 <button type="button" id="lang-btn" class="btn btn-header" onclick="toggleLang()">🌐 हिंदी</button>
                 <button type="button" id="accent-btn" class="btn btn-header btn-icon" onclick="toggleAccentPanel()" aria-label="Colour combinations" title="Colour combinations">🎨</button>
                 <button type="button" id="theme-btn" class="btn btn-header" onclick="toggleTheme()">🌙 Dark</button>
@@ -2005,6 +2016,11 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     const CROP_SECTIONS = ["normal-section", "horticulture-section", "msp-section"];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Header controls: hide after scrolling down this many px, show again when back near the top
+    const CONTROLS_HIDE_AFTER = 80;
+    const CONTROLS_SHOW_AT = 20;
+    let controlsVisible = true;
+
     function isMobile() {
         return window.matchMedia("(max-width: 760px)").matches;
     }
@@ -2012,6 +2028,31 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     function isDark() {
         return document.documentElement.getAttribute("data-theme") === "dark";
     }
+
+    // ---------- HEADER CONTROLS (hide on scroll, show at top) ----------
+    function setControlsVisible(show) {
+        if (show === controlsVisible) return;
+        controlsVisible = show;
+        document.getElementById("header-controls").classList.toggle("is-hidden", !show);
+        // Close the colour panel when its buttons disappear
+        if (!show) document.getElementById("accent-panel").classList.add("hidden");
+    }
+
+    function updateControlsOnScroll() {
+        const y = window.scrollY || document.documentElement.scrollTop || 0;
+        if (y > CONTROLS_HIDE_AFTER) setControlsVisible(false);
+        else if (y <= CONTROLS_SHOW_AT) setControlsVisible(true);
+    }
+
+    let scrollTicking = false;
+    window.addEventListener("scroll", () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+            updateControlsOnScroll();
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
     // ---------- COLOUR MATH ----------
     function hexToRgb(hex) {
@@ -2760,6 +2801,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     buildHeroField();
     loadPrefs();
     applyI18n();
+    updateControlsOnScroll();
 </script>
 </body>
 </html>
