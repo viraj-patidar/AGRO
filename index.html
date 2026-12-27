@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0c1411">
-    <title>DEVAGRO | Field Crops, Horticulture & MSP Guide</title>
+    <title>DEVAGRO | Field Crops, Horticulture, Livestock & MSP Guide</title>
 
     <style>
         :root {
@@ -409,6 +409,21 @@
         }
         .btn:active { transform: scale(0.98); }
 
+        /* ---------- STATS ---------- */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 12px;
+            margin: 14px 0 16px;
+        }
+        .stat-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 14px;
+        }
+        .stat-card .val { font-size: 20px; font-weight: 800; color: var(--green); }
+        .stat-card .lbl { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 4px; line-height: 1.35; }
+
         /* ---------- AGRICULTURE BASICS ---------- */
         .info-grid {
             display: grid;
@@ -424,6 +439,42 @@
         .info-card .ic { font-size: 30px; }
         .info-card h3 { font-size: 16px; margin: 8px 0 6px; color: var(--text); }
         .info-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+        .info-card ul { padding-left: 18px; margin-top: 4px; }
+        .info-card li { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 7px; }
+
+        /* ---------- ANIMAL HUSBANDRY ---------- */
+        .topic-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 8px 0 16px;
+        }
+        .topic-btn {
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .topic-btn.active {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+        .animal-head {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin: 6px 0 4px;
+        }
+        .ic-big { font-size: 46px; line-height: 1; }
+        .animal-head h3 { font-size: 20px; color: var(--text); }
+        .animal-head p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
 
         /* ---------- INDIA PRODUCTION ---------- */
         .bars {
@@ -619,6 +670,11 @@
             .btn { font-size: 12.5px; min-height: 44px; }
 
             .info-grid { grid-template-columns: 1fr; }
+            .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stat-card .val { font-size: 17px; }
+            .ic-big { font-size: 38px; }
+            .animal-head h3 { font-size: 18px; }
+            .topic-btn { font-size: 13px; padding: 9px 13px; }
 
             .bar-row { grid-template-columns: 1fr; gap: 6px; }
             .bar-val { text-align: left; font-size: 12.5px; }
@@ -719,6 +775,7 @@
                 <a href="#content" onclick="switchSection('horticulture-section')" data-i18n="navHort">Horticulture</a>
                 <a href="#content" onclick="switchSection('msp-section')" data-i18n="navMsp">Govt Price (MSP)</a>
                 <a href="#content" onclick="switchSection('basics-section')" data-i18n="navBasics">Agriculture Basics</a>
+                <a href="#content" onclick="switchSection('animal-section')" data-i18n="navAnimal">Animal Husbandry</a>
                 <a href="#content" onclick="switchSection('india-section')" data-i18n="navIndia">India Production</a>
             </div>
             <div class="controls">
@@ -746,6 +803,7 @@
             <button type="button" class="main-tab" data-tab="horticulture-section" onclick="switchSection('horticulture-section')" data-i18n="tabHort">🍎 Horticulture Crops</button>
             <button type="button" class="main-tab" data-tab="msp-section" onclick="switchSection('msp-section')" data-i18n="tabMsp">🏛️ Govt Price / MSP Tab</button>
             <button type="button" class="main-tab" data-tab="basics-section" onclick="switchSection('basics-section')" data-i18n="tabBasics">🌱 Agriculture Basics</button>
+            <button type="button" class="main-tab" data-tab="animal-section" onclick="switchSection('animal-section')" data-i18n="tabAnimal">🐄 Animal Husbandry</button>
             <button type="button" class="main-tab" data-tab="india-section" onclick="switchSection('india-section')" data-i18n="tabIndia">🇮🇳 India Production</button>
         </div>
 
@@ -812,7 +870,48 @@
             <div class="info-grid" id="basics-grid"></div>
         </section>
 
-        <!-- SECTION 5: INDIA PRODUCTION (state comparison) -->
+        <!-- SECTION 5: ANIMAL HUSBANDRY -->
+        <section class="panel hidden" id="animal-section">
+            <h2 data-i18n="animalHeading">🐄 Animal Husbandry: Dairy, Poultry, Goat & More</h2>
+            <p class="intro" data-i18n="animalIntro">Choose an animal to see its breeds, housing, feeding and health basics.</p>
+
+            <div class="topic-bar" id="animal-chips"></div>
+            <div id="animal-detail"></div>
+
+            <h3 class="sub" data-i18n="animalDataHeading">National production</h3>
+            <div class="table-wrap">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colIndicator">Indicator</th>
+                            <th data-i18n="col2324">2023-24</th>
+                            <th data-i18n="col2425">2024-25</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animal-prod"></tbody>
+                </table>
+            </div>
+
+            <h3 class="sub" data-i18n="animalTopHeading">Top producing states</h3>
+            <div class="info-grid" id="animal-top"></div>
+
+            <h3 class="sub" data-i18n="animalCensusHeading">Livestock census 2019 (million)</h3>
+            <div class="table-wrap">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colSpecies">Animal / bird</th>
+                            <th data-i18n="colPopulation">Population</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animal-census"></tbody>
+                </table>
+            </div>
+
+            <p class="source-note" data-i18n="animalSource">Sources</p>
+        </section>
+
+        <!-- SECTION 6: INDIA PRODUCTION (state comparison) -->
         <section class="panel hidden" id="india-section">
             <h2 data-i18n="indiaHeading">🇮🇳 Crop Production: India, State by State</h2>
             <p class="intro" data-i18n="indiaIntro">Pick a crop to see its top three producing states.</p>
@@ -854,6 +953,7 @@
 
 <script>
     let lang = "en";
+    let currentAnimal = "dairy";
 
     // ---------- PHOTO SETTINGS ----------
     // Put photos in this folder, next to index.html, named by crop id (e.g. images/wheat.jpg)
@@ -867,14 +967,14 @@
     const i18n = {
         en: {
             navNormal: "Normal Crops", navHort: "Horticulture", navMsp: "Govt Price (MSP)",
-            navBasics: "Agriculture Basics", navIndia: "India Production",
+            navBasics: "Agriculture Basics", navAnimal: "Animal Husbandry", navIndia: "India Production",
             eyebrow: "Smart farm guide",
             heroTitle: "Normal Crops & Horticulture Registry",
             heroDesc: "Search any crop for growing notes, pest control and government MSP ranges.",
             ctaText: "Explore crops →",
-            chipField: "field crops", chipHort: "horticulture", chipMsp: "MSP & prices", chipIndia: "state data",
+            chipField: "field crops", chipHort: "horticulture", chipMsp: "MSP & prices", chipAnimal: "livestock", chipIndia: "state data",
             tabNormal: "🌾 Normal / Field Crops", tabHort: "🍎 Horticulture Crops", tabMsp: "🏛️ Govt Price / MSP Tab",
-            tabBasics: "🌱 Agriculture Basics", tabIndia: "🇮🇳 India Production",
+            tabBasics: "🌱 Agriculture Basics", tabAnimal: "🐄 Animal Husbandry", tabIndia: "🇮🇳 India Production",
             allSeasons: "All Seasons", kharif: "Rainy / Kharif", rabi: "Winter / Rabi", zaid: "Summer / Zaid", perennial: "Perennial / Year-round",
             sKharif: "Kharif", sRabi: "Rabi", sZaid: "Zaid", sPerennial: "Perennial",
             allSoils: "All Soils",
@@ -884,6 +984,14 @@
             colCrop: "Crop", colSection: "Section", colSeason: "Season", colGovt: "Govt / MSP (₹/q)", colMin: "Min (₹/q)", colMax: "Max (₹/q)",
             basicsHeading: "🌱 Agriculture Basics",
             basicsIntro: "Practical farming basics for growers in India.",
+            animalHeading: "🐄 Animal Husbandry: Dairy, Poultry, Goat & More",
+            animalIntro: "Choose an animal to see its breeds, housing, feeding and health basics. National figures are below.",
+            animalDataHeading: "National production",
+            animalTopHeading: "Top producing states",
+            animalCensusHeading: "Livestock census 2019 (million)",
+            colIndicator: "Indicator", col2324: "2023-24", col2425: "2024-25",
+            colSpecies: "Animal / bird", colPopulation: "Population",
+            animalSource: "Sources: Basic Animal Husbandry Statistics 2024 and 2025 (Department of Animal Husbandry & Dairying); 20th Livestock Census 2019. Figures are national; state-wise animal counts are not shown here. This is general guidance, so confirm vaccines and doses with a local veterinarian.",
             indiaHeading: "🇮🇳 Crop Production: India, State by State",
             indiaIntro: "Pick a crop to see its top three producing states, or scroll the table for every crop's leaders. Figures are for 2023-24.",
             indiaCompareHeading: "Compare the top states for one crop",
@@ -897,14 +1005,14 @@
         },
         hi: {
             navNormal: "सामान्य फसलें", navHort: "बागवानी (Horticulture)", navMsp: "सरकारी भाव (MSP)",
-            navBasics: "खेती की मूल बातें", navIndia: "भारत उत्पादन",
+            navBasics: "खेती की मूल बातें", navAnimal: "पशुपालन", navIndia: "भारत उत्पादन",
             eyebrow: "स्मार्ट खेती गाइड",
             heroTitle: "सामान्य फसल और बागवानी रजिस्ट्री",
             heroDesc: "किसी भी फसल को खोजें: उगाने की जानकारी, कीट नियंत्रण और सरकारी MSP रेंज।",
             ctaText: "फसलें देखें →",
-            chipField: "फसलें", chipHort: "बागवानी", chipMsp: "MSP व भाव", chipIndia: "राज्य आँकड़े",
+            chipField: "फसलें", chipHort: "बागवानी", chipMsp: "MSP व भाव", chipAnimal: "पशुपालन", chipIndia: "राज्य आँकड़े",
             tabNormal: "🌾 सामान्य फसलें", tabHort: "🍎 बागवानी फसलें", tabMsp: "🏛️ सरकारी भाव / MSP",
-            tabBasics: "🌱 खेती की मूल बातें", tabIndia: "🇮🇳 भारत उत्पादन",
+            tabBasics: "🌱 खेती की मूल बातें", tabAnimal: "🐄 पशुपालन", tabIndia: "🇮🇳 भारत उत्पादन",
             allSeasons: "सभी मौसम", kharif: "बारिश / खरीफ", rabi: "सर्दी / रबी", zaid: "गर्मी / जायद", perennial: "बारहमासी",
             sKharif: "खरीफ", sRabi: "रबी", sZaid: "जायद", sPerennial: "बारहमासी",
             allSoils: "सभी मिट्टियाँ",
@@ -914,6 +1022,14 @@
             colCrop: "फसल", colSection: "सेक्शन", colSeason: "मौसम", colGovt: "सरकारी / MSP (₹/q)", colMin: "न्यूनतम (₹/q)", colMax: "अधिकतम (₹/q)",
             basicsHeading: "🌱 खेती की मूल बातें",
             basicsIntro: "भारत में किसानों के लिए व्यावहारिक खेती की बुनियादी जानकारी।",
+            animalHeading: "🐄 पशुपालन: डेयरी, मुर्गी पालन, बकरी और अन्य",
+            animalIntro: "कोई पशु चुनें और उसकी नस्लें, आवास, चारा और स्वास्थ्य की बुनियादी जानकारी देखें। राष्ट्रीय आँकड़े नीचे हैं।",
+            animalDataHeading: "राष्ट्रीय उत्पादन",
+            animalTopHeading: "शीर्ष उत्पादक राज्य",
+            animalCensusHeading: "पशुगणना 2019 (मिलियन में)",
+            colIndicator: "सूचक", col2324: "2023-24", col2425: "2024-25",
+            colSpecies: "पशु / पक्षी", colPopulation: "संख्या",
+            animalSource: "स्रोत: मूलभूत पशुपालन सांख्यिकी 2024 और 2025 (पशुपालन एवं डेयरी विभाग); 20वीं पशुगणना 2019। आँकड़े राष्ट्रीय हैं; राज्यवार पशु संख्या यहाँ नहीं दिखाई गई है। यह सामान्य मार्गदर्शन है, टीके और खुराक की पुष्टि स्थानीय पशु चिकित्सक से करें।",
             indiaHeading: "🇮🇳 फसल उत्पादन: भारत, राज्यवार",
             indiaIntro: "कोई फसल चुनें और उसके शीर्ष तीन उत्पादक राज्य देखें, या तालिका में सभी फसलों के अग्रणी राज्य देखें। आँकड़े 2023-24 के हैं।",
             indiaCompareHeading: "एक फसल के शीर्ष राज्यों की तुलना",
@@ -931,11 +1047,12 @@
 
     // Bottom navigation for phones (order = swipe order)
     const NAV = [
-        { id: "normal-section",      icon: "🌾", en: "Normal",       hi: "सामान्य" },
-        { id: "horticulture-section", icon: "🍎", en: "Horticulture", hi: "बागवानी" },
-        { id: "msp-section",         icon: "🏛️", en: "MSP",          hi: "MSP" },
-        { id: "basics-section",      icon: "🌱", en: "Basics",       hi: "मूल बातें" },
-        { id: "india-section",       icon: "🇮🇳", en: "India",        hi: "भारत" }
+        { id: "normal-section",      icon: "🌾", en: "Normal",    hi: "सामान्य" },
+        { id: "horticulture-section", icon: "🍎", en: "Horti",     hi: "बागवानी" },
+        { id: "msp-section",         icon: "🏛️", en: "MSP",       hi: "MSP" },
+        { id: "basics-section",      icon: "🌱", en: "Basics",    hi: "मूल बातें" },
+        { id: "animal-section",      icon: "🐄", en: "Livestock", hi: "पशुपालन" },
+        { id: "india-section",       icon: "🇮🇳", en: "India",     hi: "भारत" }
     ];
 
     const cropRegistry = [
@@ -1008,6 +1125,287 @@
           hi:{ t:"MSP का मतलब", d:"MSP (न्यूनतम समर्थन मूल्य) वह कीमत है जिसकी घोषणा सरकार हर मौसम से पहले अधिसूचित फसलों के लिए करती है। यह न्यूनतम मूल्य है, हर मंडी में बिक्री की गारंटी नहीं।" } }
     ];
 
+    // ---------- ANIMAL HUSBANDRY ----------
+    // Facts: BAHS 2024/2025 (DAHD) and 20th Livestock Census 2019.
+    // Care notes are general guidance; confirm vaccines and doses with a local vet.
+    const ANIMALS = [
+        { id:"dairy", icon:"🐄", en:"Dairy", hi:"डेयरी",
+          summary:{
+              en:"India is the world's largest milk producer. Dairy gives farmers a steady income every month, and milk can be sold to a cooperative or a local dairy.",
+              hi:"भारत दुनिया का सबसे बड़ा दूध उत्पादक देश है। डेयरी से किसानों को हर महीने नियमित आमदनी होती है, और दूध सहकारी समिति या स्थानीय डेयरी को बेचा जा सकता है।" },
+          facts:[
+              { v_en:"239.3 million t", v_hi:"239.3 मिलियन टन", en:"Milk, 2023-24", hi:"दूध, 2023-24" },
+              { v_en:"247.87 million t", v_hi:"247.87 मिलियन टन", en:"Milk, 2024-25", hi:"दूध, 2024-25" },
+              { v_en:"485 g a day", v_hi:"485 ग्राम रोज़", en:"Milk per person, 2024-25", hi:"प्रति व्यक्ति दूध, 2024-25" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Indigenous cows: Gir (Gujarat), Sahiwal, Red Sindhi, Tharparkar. They are hardy and disease-resistant.",
+                       "Buffaloes: Murrah (Haryana), Mehsana (Gujarat), Nili-Ravi (Punjab). Buffalo milk is richer in fat.",
+                       "Housing: keep the shed dry, airy and well drained, with shade in summer and bedding changed regularly."],
+                    hi:["देसी गायें: गिर (गुजरात), साहीवाल, रेड सिंधी, थारपारकर। ये सख्त और रोग-प्रतिरोधी होती हैं।",
+                       "भैंसें: मुर्रा (हरियाणा), मेहसाणा (गुजरात), नीली-रावी (पंजाब)। भैंस के दूध में वसा अधिक होती है।",
+                       "आवास: शेड सूखा, हवादार और अच्छी ढलान वाला हो। गर्मी में छाँव रखें और बिछावन नियमित बदलें।"] } },
+              { title:{ en:"Feeding and milking", hi:"चारा और दूध दोहना" },
+                items:{
+                    en:["Feed green fodder, dry fodder and concentrate (grain and oilcake) in a balanced way. Give more concentrate as milk yield rises.",
+                       "Always give clean water and a mineral mixture.",
+                       "Milk at the same times every day, wash the udder and your hands first, and cool the milk quickly."],
+                    hi:["हरा चारा, सूखा चारा और दाना (अनाज व खली) संतुलित मात्रा में दें। दूध बढ़ने पर दाना बढ़ाएँ।",
+                       "हमेशा साफ पानी और मिनरल मिक्सचर दें।",
+                       "रोज़ एक ही समय पर दूध निकालें, पहले थन और हाथ धोएँ, और दूध को जल्दी ठंडा करें।"] } },
+              { title:{ en:"Health and records", hi:"स्वास्थ्य और रिकॉर्ड" },
+                items:{
+                    en:["Vaccinate against foot-and-mouth disease (FMD), Haemorrhagic Septicaemia (HS) and Black Quarter (BQ) on your vet's schedule.",
+                       "A hot, swollen or painful udder, or clotted milk, can mean mastitis. Call a vet quickly.",
+                       "Keep records of milk per animal, feed cost and breeding dates. This shows which animals earn their keep."],
+                    hi:["खुरपका-मुंहपका (FMD), गलघोंटू (HS) और लंगड़ा बुखार (BQ) का टीका पशु चिकित्सक के बताए समय पर लगवाएँ।",
+                       "थन गर्म, सूजा या दर्द वाला हो, या दूध में थक्के हों, तो यह मास्टाइटिस हो सकता है। तुरंत डॉक्टर को दिखाएँ।",
+                       "हर पशु का दूध, चारे का खर्च और गर्भाधान की तारीख लिखें। इससे पता चलता है कि कौन-सा पशु फायदेमंद है।"] } }
+          ]
+        },
+        { id:"poultry", icon:"🐔", en:"Poultry", hi:"मुर्गी पालन",
+          summary:{
+              en:"Poultry is the fastest way to produce eggs and meat. Layers produce eggs, and broilers reach market weight in about 5 to 7 weeks.",
+              hi:"मुर्गी पालन अंडा और मांस पैदा करने का सबसे तेज़ तरीका है। लेयर मुर्गी अंडे देती है, और ब्रॉयलर लगभग 5 से 7 हफ्तों में बिक्री लायक हो जाता है।" },
+          facts:[
+              { v_en:"149.11 billion", v_hi:"149.11 अरब", en:"Eggs, 2024-25", hi:"अंडे, 2024-25" },
+              { v_en:"106 a year", v_hi:"106 प्रति वर्ष", en:"Eggs per person", hi:"प्रति व्यक्ति अंडे" },
+              { v_en:"851.81 million", v_hi:"851.81 मिलियन", en:"Poultry birds, 2019 census", hi:"पोल्ट्री पक्षी, 2019 जनगणना" }
+          ],
+          sections:[
+              { title:{ en:"Types and housing", hi:"प्रकार और आवास" },
+                items:{
+                    en:["Layers (egg birds) and broilers (meat birds) need different feed and care. Desi breeds such as Kadaknath and Aseel often sell at higher prices.",
+                       "Broilers: keep about 8 to 10 birds per square metre, and fewer in hot weather.",
+                       "The house must be dry and well ventilated. Replace litter (rice husk, wood shavings) when it gets wet."],
+                    hi:["लेयर (अंडा देने वाली) और ब्रॉयलर (मांस वाली) मुर्गियों का चारा और प्रबंधन अलग होता है। कड़कनाथ और असील जैसी देसी नस्लें अक्सर ऊँचे दाम पर बिकती हैं।",
+                       "ब्रॉयलर के लिए लगभग 8 से 10 पक्षी प्रति वर्ग मीटर रखें, गर्मी में कम।",
+                       "घर सूखा और हवादार हो। बिछावन (धान की भूसी, लकड़ी का बुरादा) गीला होने पर बदलें।"] } },
+              { title:{ en:"Feeding and brooding", hi:"चारा और ब्रूडिंग" },
+                items:{
+                    en:["Use the right feed for each stage: starter, grower and finisher for broilers, and layer feed with calcium for strong shells.",
+                       "Chicks need heat in week one, usually about 32 to 35°C, lowered slowly each week.",
+                       "Clean water must always be available. Check feed and water every day."],
+                    hi:["हर अवस्था का सही चारा दें: ब्रॉयलर के लिए स्टार्टर, ग्रोवर और फिनिशर; लेयर के लिए कैल्शियम वाला चारा, ताकि अंडे का छिलका मज़बूत रहे।",
+                       "चूज़ों को पहले हफ्ते में गर्मी चाहिए, आमतौर पर 32 से 35°C, जिसे हर हफ्ते धीरे-धीरे घटाएँ।",
+                       "साफ पानी हमेशा उपलब्ध रहे। रोज़ चारा और पानी जाँचें।"] } },
+              { title:{ en:"Health and biosecurity", hi:"स्वास्थ्य और जैव-सुरक्षा" },
+                items:{
+                    en:["Vaccinate on schedule as your vet advises: Marek's (day-old chicks), Ranikhet (Newcastle), Gumboro (IBD) and fowl pox.",
+                       "Biosecurity: limit visitors, keep a footbath at the gate, and keep wild birds away from feed and water.",
+                       "Track feed conversion, mortality and sale price per bird. Feed is usually the biggest cost in poultry."],
+                    hi:["पशु चिकित्सक की सलाह से समय पर टीके लगवाएँ: मेरेक्स (एक दिन के चूज़े), रानीखेत (न्यूकैसल), गम्बोरो (IBD) और फाउल पॉक्स।",
+                       "जैव-सुरक्षा: बाहरी लोगों को सीमित रखें, गेट पर फुट-बाथ रखें, और जंगली पक्षियों को चारे-पानी से दूर रखें।",
+                       "फीड कन्वर्ज़न, मृत्यु दर और प्रति पक्षी बिक्री भाव का हिसाब रखें। मुर्गी पालन में आमतौर पर सबसे बड़ा खर्च चारे का होता है।"] } }
+          ]
+        },
+        { id:"goat", icon:"🐐", en:"Goat", hi:"बकरी पालन",
+          summary:{
+              en:"Goats are often called the poor farmer's cow. They need little space, eat a wide range of plants, breed well and suit small and landless families.",
+              hi:"बकरी को अक्सर गरीब किसान की गाय कहा जाता है। इसे कम जगह चाहिए, यह कई तरह की पत्तियाँ खाती है, जल्दी बढ़ती है और छोटे व भूमिहीन परिवारों के लिए उपयुक्त है।" },
+          facts:[
+              { v_en:"148.88 million", v_hi:"148.88 मिलियन", en:"Goats, 2019 census", hi:"बकरियाँ, 2019 जनगणना" },
+              { v_en:"+10.1%", v_hi:"+10.1%", en:"Growth since 2012", hi:"2012 से वृद्धि" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Breeds: Jamunapari (Uttar Pradesh, Madhya Pradesh), Barbari (Rajasthan, Uttar Pradesh), Sirohi (Rajasthan), Beetal (Punjab), Black Bengal (West Bengal, Odisha, Bihar; meat-type).",
+                       "A raised slatted floor keeps goats dry and reduces worm problems. Give each adult about 1 to 1.5 square metres indoors.",
+                       "Protect them from rain, wind and heat, and keep bedding clean and dry."],
+                    hi:["नस्लें: जमुनापारी (उत्तर प्रदेश, मध्य प्रदेश), बरबरी (राजस्थान, उत्तर प्रदेश), सिरोही (राजस्थान), बीटल (पंजाब), ब्लैक बंगाल (पश्चिम बंगाल, ओडिशा, बिहार; मांस के लिए)।",
+                       "ऊँचे जाली वाले फर्श से बकरियाँ सूखी रहती हैं और कीड़े कम होते हैं। हर बड़ी बकरी को अंदर लगभग 1 से 1.5 वर्ग मीटर जगह दें।",
+                       "बारिश, हवा और गर्मी से बचाव करें, और बिछावन साफ व सूखा रखें।"] } },
+              { title:{ en:"Feeding", hi:"चारा" },
+                items:{
+                    en:["Goats browse leaves, shrubs and grass. Give green fodder, dry fodder, a little concentrate and a mineral block.",
+                       "Avoid mouldy feed and wet grass, which can cause bloating and digestive trouble.",
+                       "Always give clean water. Goats drink less when water is dirty."],
+                    hi:["बकरियाँ पत्तियाँ, झाड़ियाँ और घास चरती हैं। हरा चारा, सूखा चारा, थोड़ा दाना और मिनरल ब्लॉक दें।",
+                       "फफूंद लगा चारा और गीली घास न दें, इससे पेट फूलना और पाचन की समस्या हो सकती है।",
+                       "हमेशा साफ पानी दें; गंदा पानी हो तो बकरियाँ कम पीती हैं।"] } },
+              { title:{ en:"Health and breeding", hi:"स्वास्थ्य और प्रजनन" },
+                items:{
+                    en:["Deworm regularly, because worms are a major cause of loss in goats. Vaccinate against PPR (peste des petits ruminants), enterotoxemia and FMD as your vet advises.",
+                       "Watch for diarrhoea, weight loss, a rough coat or swelling under the jaw, and call a vet early.",
+                       "Kids are born about 5 months after mating. Keep breeding records and separate young males from females."],
+                    hi:["नियमित कृमिनाशक दवा दें, क्योंकि कीड़े बकरियों में नुकसान का बड़ा कारण हैं। PPR (पेस्ट डेस पेटिट्स रुमिनेंट्स), एंटरोटॉक्सीमिया और FMD के टीके पशु चिकित्सक की सलाह से लगवाएँ।",
+                       "दस्त, वज़न घटना, बाल सूखे होना या जबड़े के नीचे सूजन दिखे तो जल्दी पशु चिकित्सक को दिखाएँ।",
+                       "बच्चे (किड्स) लगभग 5 महीने के गर्भ के बाद जन्म लेते हैं। गर्भाधान का रिकॉर्ड रखें और छोटे नर बकरों को मादाओं से अलग रखें।"] } }
+          ]
+        },
+        { id:"sheep", icon:"🐑", en:"Sheep", hi:"भेड़ पालन",
+          summary:{
+              en:"Sheep give meat, wool and manure. They do well on grazing land and dry areas, and many families keep them alongside other animals.",
+              hi:"भेड़ से मांस, ऊन और खाद मिलती है। ये चरागाह और सूखे इलाकों में अच्छी तरह पलती हैं, और कई परिवार इन्हें दूसरे पशुओं के साथ रखते हैं।" },
+          facts:[
+              { v_en:"74.26 million", v_hi:"74.26 मिलियन", en:"Sheep, 2019 census", hi:"भेड़ें, 2019 जनगणना" },
+              { v_en:"+14.1%", v_hi:"+14.1%", en:"Growth since 2012", hi:"2012 से वृद्धि" },
+              { v_en:"34.57 million kg", v_hi:"34.57 मिलियन किग्रा", en:"Wool, 2024-25", hi:"ऊन, 2024-25" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Breeds: Nellore (Andhra Pradesh), Deccani (Maharashtra, Karnataka), Marwari (Rajasthan), Mandya (Karnataka).",
+                       "Use a dry, airy shed with a raised floor, protected from rain and cold wind.",
+                       "Plan breeding so lambs are born when feed is good."],
+                    hi:["नस्लें: नेल्लोर (आंध्र प्रदेश), दक्खिनी (महाराष्ट्र, कर्नाटक), मारवाड़ी (राजस्थान), मांड्या (कर्नाटक)।",
+                       "सूखा, हवादार शेड रखें, जिसका फर्श ऊँचा हो और जो बारिश व ठंडी हवा से बचाए।",
+                       "ऐसा प्रजनन समय रखें कि मेमने तब पैदा हों जब चारा अच्छा हो।"] } },
+              { title:{ en:"Feeding and shearing", hi:"चारा और ऊन कतरना" },
+                items:{
+                    en:["Graze daily where it is safe, and add green and dry fodder with concentrate for lambs and pregnant ewes.",
+                       "Provide a mineral mix and clean water at all times.",
+                       "Shear once a year, usually before the hot season, to keep the animals cool and clean."],
+                    hi:["सुरक्षित जगह पर रोज़ चराएँ, और मेमनों व गर्भवती भेड़ों को हरा-सूखा चारा व दाना दें।",
+                       "मिनरल मिक्सचर और साफ पानी हमेशा उपलब्ध रखें।",
+                       "साल में एक बार, आमतौर पर गर्मी से पहले, ऊन उतरवाएँ, ताकि पशु ठंडे और साफ रहें।"] } },
+              { title:{ en:"Health and records", hi:"स्वास्थ्य और रिकॉर्ड" },
+                items:{
+                    en:["Deworm regularly and check hooves. Trim overgrown hooves and keep the floor dry to prevent foot rot.",
+                       "Vaccinate against PPR, enterotoxemia and FMD as your vet advises.",
+                       "Record lambing dates, weights and wool yield for each animal, so you can pick the best breeders."],
+                    hi:["नियमित कृमिनाशक दें और खुर जाँचें; बढ़े हुए खुर काटें और फर्श सूखा रखें ताकि खुरों की सड़न न हो।",
+                       "पशु चिकित्सक की सलाह से PPR, एंटरोटॉक्सीमिया और FMD के टीके लगवाएँ।",
+                       "हर पशु का मेमना जन्म, वज़न और ऊन की मात्रा लिखें, ताकि अच्छे प्रजनन पशु चुने जा सकें।"] } }
+          ]
+        },
+        { id:"pig", icon:"🐖", en:"Pig", hi:"सूअर पालन",
+          summary:{
+              en:"Pigs grow fast and turn feed into meat efficiently. They need strict hygiene, because diseases such as African Swine Fever can wipe out a herd.",
+              hi:"सूअर तेज़ी से बढ़ते हैं और चारे को मांस में अच्छी तरह बदलते हैं। पर उन्हें सख्त स्वच्छता चाहिए, क्योंकि अफ्रीकन स्वाइन फीवर जैसी बीमारियाँ पूरा झुंड खत्म कर सकती हैं।" },
+          facts:[
+              { v_en:"9.06 million", v_hi:"9.06 मिलियन", en:"Pigs, 2019 census", hi:"सूअर, 2019 जनगणना" },
+              { v_en:"−12.03%", v_hi:"−12.03%", en:"Change since 2012", hi:"2012 से बदलाव" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Breeds: Large White Yorkshire and Hampshire (improved, meat), Ghungroo (West Bengal), Niang Megh (Meghalaya), and local desi pigs.",
+                       "Use clean, dry pens with concrete floors, drainage and shade to avoid heat stress.",
+                       "Keep sows and piglets in a farrowing pen so the piglets are protected."],
+                    hi:["नस्लें: लार्ज व्हाइट यॉर्कशायर और हैम्पशायर (सुधरी नस्ल, मांस के लिए), घुंघरू (पश्चिम बंगाल), नियांग मेघ (मेघालय), और देसी सूअर।",
+                       "साफ, सूखे बाड़े रखें जिनका फर्श पक्का और ढलान वाला हो, और गर्मी से बचाने के लिए छाँव दें।",
+                       "सूअरी और उसके बच्चों को अलग प्रसव-बाड़े में रखें, ताकि बच्चे सुरक्षित रहें।"] } },
+              { title:{ en:"Feeding", hi:"चारा" },
+                items:{
+                    en:["Use balanced pig feed for each stage: sow, grower and finisher.",
+                       "Never feed raw or unboiled kitchen waste or meat scraps. This is a major way African Swine Fever spreads.",
+                       "Give clean water all day, because pigs need plenty of it."],
+                    hi:["हर अवस्था के लिए संतुलित चारा दें: सूअरी, ग्रोवर और फिनिशर।",
+                       "कच्चा या बिना उबला घरेलू बचा हुआ खाना या मांस के टुकड़े कभी न दें। अफ्रीकन स्वाइन फीवर फैलने का यह बड़ा कारण है।",
+                       "पूरे दिन साफ पानी दें; सूअरों को काफी पानी चाहिए।"] } },
+              { title:{ en:"Health and biosecurity", hi:"स्वास्थ्य और जैव-सुरक्षा" },
+                items:{
+                    en:["African Swine Fever has no vaccine. Keep the farm closed to outsiders, clean footwear and vehicles at the gate, and buy only from healthy sources.",
+                       "Report sudden deaths, fever or red patches on the skin to a vet immediately.",
+                       "Vaccinate against classical swine fever and deworm as advised locally."],
+                    hi:["अफ्रीकन स्वाइन फीवर का कोई टीका नहीं है। फार्म में बाहरी लोगों का आना सीमित रखें, गेट पर जूते और गाड़ियाँ साफ करें, और केवल स्वस्थ स्रोत से पशु खरीदें।",
+                       "अचानक मौत, बुखार या त्वचा पर लाल धब्बे दिखें तो तुरंत पशु चिकित्सक को बताएँ।",
+                       "स्थानीय सलाह से क्लासिकल स्वाइन फीवर का टीका और कृमिनाशक दवा दें।"] } }
+          ]
+        },
+        { id:"others", icon:"🦆", en:"Duck & Rabbit", hi:"बत्तख और खरगोश",
+          summary:{
+              en:"Ducks and rabbits are low-cost add-ons. Ducks give eggs and meat and handle wet areas well. Rabbits breed fast and give meat, fur and manure in small spaces.",
+              hi:"बत्तख और खरगोश कम लागत वाले अतिरिक्त पशु हैं। बत्तख अंडे और मांस देती है और गीले इलाके में अच्छी रहती है। खरगोश जल्दी बढ़ते हैं और कम जगह में मांस, फर और खाद देते हैं।" },
+          facts:[
+              { v_en:"317.07 million", v_hi:"317.07 मिलियन", en:"Backyard poultry, 2019", hi:"देसी पोल्ट्री, 2019" },
+              { v_en:"+45.8%", v_hi:"+45.8%", en:"Backyard growth since 2012", hi:"2012 से देसी पोल्ट्री वृद्धि" }
+          ],
+          sections:[
+              { title:{ en:"Ducks", hi:"बत्तख" },
+                items:{
+                    en:["Breeds: Khaki Campbell (egg layers), Indian Runner (egg layers, good foragers), Pekin (meat).",
+                       "Give water for drinking and cleaning. A large swimming pond is not always needed.",
+                       "Feed balanced duck feed or layer feed with extra greens, and keep the house dry at night."],
+                    hi:["नस्लें: खाकी कैंपबेल (अंडा देने वाली), इंडियन रनर (अंडा देने वाली, चारा ढूंढने में माहिर), पेकिन (मांस के लिए)।",
+                       "पीने और सफाई के लिए पानी दें। तैरने के लिए हमेशा बड़ा तालाब ज़रूरी नहीं।",
+                       "संतुलित बत्तख चारा दें और साथ में हरी सब्ज़ी। रात में घर सूखा रखें।"] } },
+              { title:{ en:"Rabbits", hi:"खरगोश" },
+                items:{
+                    en:["Breeds: New Zealand White and Soviet Chinchilla (meat and fur), Grey Giant (meat).",
+                       "Keep rabbits in dry, airy hutches raised off damp ground, with shade and protection from dogs and rats.",
+                       "Feed pellets with fresh green fodder and clean water daily. Rabbits also need dry hay for healthy digestion."],
+                    hi:["नस्लें: न्यूज़ीलैंड व्हाइट और सोवियत चिंचिला (मांस व फर के लिए), ग्रे जायंट (मांस के लिए)।",
+                       "खरगोश सूखे, हवादार पिंजरों में रखें, जो नम ज़मीन से ऊपर हों, और कुत्तों व चूहों से बचाएँ।",
+                       "रोज़ पेलेट चारा, ताज़ा हरा चारा और साफ पानी दें। पाचन के लिए सूखी घास भी ज़रूरी है।"] } },
+              { title:{ en:"Health and desi birds", hi:"स्वास्थ्य और देसी पक्षी" },
+                items:{
+                    en:["Keep rabbit and duck pens clean. Damp conditions cause most problems in both.",
+                       "Desi birds such as Kadaknath (Madhya Pradesh, black meat) and Aseel (Andhra Pradesh and Telangana, hardy) suit small backyard flocks.",
+                       "Ask a vet which vaccines your local flock needs, especially against Ranikhet disease."],
+                    hi:["खरगोश और बत्तख के बाड़े साफ रखें; दोनों में ज़्यादातर समस्या नमी से होती है।",
+                       "कड़कनाथ (मध्य प्रदेश, काला मांस) और असील (आंध्र प्रदेश व तेलंगाना, मज़बूत और सख्त) छोटे देसी झुंड के लिए अच्छे हैं।",
+                       "अपने इलाके के झुंड के लिए ज़रूरी टीकों के बारे में पशु चिकित्सक से पूछें, खासकर रानीखेत रोग के लिए।"] } }
+          ]
+        }
+    ];
+
+    // National figures (BAHS 2024 and 2025; 20th Livestock Census 2019)
+    const ANIMAL_PROD = [
+        { en:"Milk production (million tonnes)", hi:"दूध उत्पादन (मिलियन टन)", a:"239.30", b:"247.87" },
+        { en:"Milk per person (g/day)", hi:"प्रति व्यक्ति दूध (ग्राम/दिन)", a:"471", b:"485" },
+        { en:"Egg production (billion)", hi:"अंडा उत्पादन (अरब)", a:"142.77", b:"149.11" },
+        { en:"Eggs per person (per year)", hi:"प्रति व्यक्ति अंडे (प्रति वर्ष)", a:"103", b:"106" },
+        { en:"Meat production (million tonnes)", hi:"मांस उत्पादन (मिलियन टन)", a:"10.25", b:"10.50" }
+    ];
+
+    const ANIMAL_CENSUS = [
+        { en:"Goat", hi:"बकरी", v:"148.88" },
+        { en:"Buffalo", hi:"भैंस", v:"109.85" },
+        { en:"Sheep", hi:"भेड़", v:"74.26" },
+        { en:"Pig", hi:"सूअर", v:"9.06" },
+        { en:"Total poultry", hi:"कुल पोल्ट्री", v:"851.81" },
+        { en:"Commercial poultry", hi:"व्यावसायिक पोल्ट्री", v:"534.74" },
+        { en:"Backyard poultry", hi:"देसी / बैकयार्ड पोल्ट्री", v:"317.07" }
+    ];
+
+    const ANIMAL_TOP = [
+        { t:{ en:"Milk", hi:"दूध" },
+          x:{ en:"Top three in 2023-24: Uttar Pradesh, Rajasthan and Madhya Pradesh. Uttar Pradesh alone gave 15.66% of India's milk in 2024-25.",
+              hi:"2023-24 के शीर्ष तीन: उत्तर प्रदेश, राजस्थान और मध्य प्रदेश। 2024-25 में अकेले उत्तर प्रदेश का हिस्सा भारत के दूध का 15.66% रहा।" } },
+        { t:{ en:"Eggs", hi:"अंडे" },
+          x:{ en:"Top five in 2024-25: Andhra Pradesh (18.37% of India's eggs), Tamil Nadu, Telangana, West Bengal and Karnataka.",
+              hi:"2024-25 के शीर्ष पाँच: आंध्र प्रदेश (भारत के अंडों का 18.37%), तमिलनाडु, तेलंगाना, पश्चिम बंगाल और कर्नाटक।" } },
+        { t:{ en:"Meat", hi:"मांस" },
+          x:{ en:"Top three in 2023-24: West Bengal, Uttar Pradesh and Maharashtra.",
+              hi:"2023-24 के शीर्ष तीन: पश्चिम बंगाल, उत्तर प्रदेश और महाराष्ट्र।" } }
+    ];
+
+    // ---------- BACKGROUND THEMES (colours only) ----------
+    const THEMES = {
+        default:    { t1:"rgba(31,111,74,0.22)",  t2:"rgba(34,211,238,0.16)", light:["#f4f7f5","#e7f3ee"], dark:["#0c1411","#13211b"] },
+        Fruit:      { t1:"rgba(249,115,22,0.30)", t2:"rgba(236,72,153,0.20)", light:["#fff7ed","#ffedd5"], dark:["#1c120b","#2a1a10"] },
+        Vegetable:  { t1:"rgba(132,204,22,0.28)", t2:"rgba(16,185,129,0.18)", light:["#f7fee7","#ecfccb"], dark:["#11180c","#18220f"] },
+        Cereal:     { t1:"rgba(234,179,8,0.30)",  t2:"rgba(180,83,9,0.16)",   light:["#fefce8","#fef3c7"], dark:["#1c1a0b","#2a2410"] },
+        Pulse:      { t1:"rgba(245,158,11,0.22)", t2:"rgba(132,204,22,0.18)", light:["#fffbeb","#f7f5e6"], dark:["#1c1808","#24200d"] },
+        Oilseed:    { t1:"rgba(250,204,21,0.32)", t2:"rgba(234,88,12,0.12)",  light:["#fefce8","#fff7d6"], dark:["#1c1a08","#262208"] },
+        Spice:      { t1:"rgba(185,28,28,0.20)",  t2:"rgba(217,119,6,0.20)",  light:["#fdf2f0","#fbe4de"], dark:["#1e0f0c","#2a1510"] },
+        Fibre:      { t1:"rgba(96,165,250,0.28)", t2:"rgba(255,255,255,0.35)", light:["#f0f7ff","#e0eefc"], dark:["#0c1520","#13202e"] },
+        Plantation: { t1:"rgba(21,128,61,0.28)",  t2:"rgba(101,163,13,0.18)", light:["#ecf5ee","#dff0e4"], dark:["#0b1a10","#112618"] }
+    };
+
+    const CATEGORY_THEME = {
+        Fruit:"Fruit", Vegetable:"Vegetable", Cereal:"Cereal", Millet:"Cereal", Pulse:"Pulse",
+        Oilseed:"Oilseed", Spice:"Spice", Fibre:"Fibre", "Cash Crop":"Fibre", Plantation:"Plantation"
+    };
+
+    // Search words (English and Hindi) that point to a category
+    const KEYWORD_CATEGORY = {
+        fruit:"Fruit", fruits:"Fruit", "फल":"Fruit",
+        vegetable:"Vegetable", vegetables:"Vegetable", "सब्ज़ी":"Vegetable", "सब्जी":"Vegetable",
+        cereal:"Cereal", cereals:"Cereal", grain:"Cereal", grains:"Cereal", "अनाज":"Cereal",
+        millet:"Millet", millets:"Millet",
+        pulse:"Pulse", pulses:"Pulse", "दाल":"Pulse",
+        oilseed:"Oilseed", oilseeds:"Oilseed", "तिलहन":"Oilseed",
+        spice:"Spice", spices:"Spice", "मसाला":"Spice", "मसाले":"Spice",
+        plantation:"Plantation", "बागान":"Plantation",
+        fibre:"Fibre", fiber:"Fibre"
+    };
+
     // ---------- INDIA PRODUCTION (Economic Survey 2023-24, Table 1.18) ----------
     // Each entry: [state (en), state (hi), production, share of all-India %]
     // Units: million tonnes, except cotton and jute (million bales)
@@ -1045,37 +1443,6 @@
         { id:"jute", icon:"🧵", en:"Jute & Mesta", hi:"जूट व मेस्ता", unit:"mb",
           top:[["West Bengal","पश्चिम बंगाल",7.87,80.97],["Bihar","बिहार",0.99,10.15],["Assam","असम",0.68,7.05]] }
     ];
-
-    // ---------- BACKGROUND THEMES (colours only) ----------
-    const THEMES = {
-        default:    { t1:"rgba(31,111,74,0.22)",  t2:"rgba(34,211,238,0.16)", light:["#f4f7f5","#e7f3ee"], dark:["#0c1411","#13211b"] },
-        Fruit:      { t1:"rgba(249,115,22,0.30)", t2:"rgba(236,72,153,0.20)", light:["#fff7ed","#ffedd5"], dark:["#1c120b","#2a1a10"] },
-        Vegetable:  { t1:"rgba(132,204,22,0.28)", t2:"rgba(16,185,129,0.18)", light:["#f7fee7","#ecfccb"], dark:["#11180c","#18220f"] },
-        Cereal:     { t1:"rgba(234,179,8,0.30)",  t2:"rgba(180,83,9,0.16)",   light:["#fefce8","#fef3c7"], dark:["#1c1a0b","#2a2410"] },
-        Pulse:      { t1:"rgba(245,158,11,0.22)", t2:"rgba(132,204,22,0.18)", light:["#fffbeb","#f7f5e6"], dark:["#1c1808","#24200d"] },
-        Oilseed:    { t1:"rgba(250,204,21,0.32)", t2:"rgba(234,88,12,0.12)",  light:["#fefce8","#fff7d6"], dark:["#1c1a08","#262208"] },
-        Spice:      { t1:"rgba(185,28,28,0.20)",  t2:"rgba(217,119,6,0.20)",  light:["#fdf2f0","#fbe4de"], dark:["#1e0f0c","#2a1510"] },
-        Fibre:      { t1:"rgba(96,165,250,0.28)", t2:"rgba(255,255,255,0.35)", light:["#f0f7ff","#e0eefc"], dark:["#0c1520","#13202e"] },
-        Plantation: { t1:"rgba(21,128,61,0.28)",  t2:"rgba(101,163,13,0.18)", light:["#ecf5ee","#dff0e4"], dark:["#0b1a10","#112618"] }
-    };
-
-    const CATEGORY_THEME = {
-        Fruit:"Fruit", Vegetable:"Vegetable", Cereal:"Cereal", Millet:"Cereal", Pulse:"Pulse",
-        Oilseed:"Oilseed", Spice:"Spice", Fibre:"Fibre", "Cash Crop":"Fibre", Plantation:"Plantation"
-    };
-
-    // Search words (English and Hindi) that point to a category
-    const KEYWORD_CATEGORY = {
-        fruit:"Fruit", fruits:"Fruit", "फल":"Fruit",
-        vegetable:"Vegetable", vegetables:"Vegetable", "सब्ज़ी":"Vegetable", "सब्जी":"Vegetable",
-        cereal:"Cereal", cereals:"Cereal", grain:"Cereal", grains:"Cereal", "अनाज":"Cereal",
-        millet:"Millet", millets:"Millet",
-        pulse:"Pulse", pulses:"Pulse", "दाल":"Pulse",
-        oilseed:"Oilseed", oilseeds:"Oilseed", "तिलहन":"Oilseed",
-        spice:"Spice", spices:"Spice", "मसाला":"Spice", "मसाले":"Spice",
-        plantation:"Plantation", "बागान":"Plantation",
-        fibre:"Fibre", fiber:"Fibre"
-    };
 
     const bgLayers = [document.getElementById("bg-a"), document.getElementById("bg-b")];
     let activeLayer = 1;
@@ -1240,6 +1607,79 @@
         }).join("");
     }
 
+    // ---------- ANIMAL HUSBANDRY RENDER ----------
+    function renderAnimalChips() {
+        const hi = lang === "hi";
+        document.getElementById("animal-chips").innerHTML = ANIMALS.map(a => `
+            <button type="button" class="topic-btn ${a.id === currentAnimal ? "active" : ""}" onclick="selectAnimal('${a.id}')">
+                ${a.icon} ${hi ? a.hi : a.en}
+            </button>`).join("");
+    }
+
+    function renderAnimalDetail() {
+        const hi = lang === "hi";
+        const a = ANIMALS.find(x => x.id === currentAnimal) || ANIMALS[0];
+
+        const facts = a.facts.map(f => `
+            <div class="stat-card">
+                <div class="val">${hi ? f.v_hi : f.v_en}</div>
+                <div class="lbl">${hi ? f.hi : f.en}</div>
+            </div>`).join("");
+
+        const secs = a.sections.map(s => `
+            <article class="info-card">
+                <h3>${hi ? s.title.hi : s.title.en}</h3>
+                <ul>${(hi ? s.items.hi : s.items.en).map(i => `<li>${i}</li>`).join("")}</ul>
+            </article>`).join("");
+
+        document.getElementById("animal-detail").innerHTML = `
+            <div class="animal-head">
+                <div class="ic-big">${a.icon}</div>
+                <div>
+                    <h3>${hi ? a.hi : a.en}</h3>
+                    <p>${hi ? a.summary.hi : a.summary.en}</p>
+                </div>
+            </div>
+            <div class="stat-grid">${facts}</div>
+            <div class="info-grid">${secs}</div>`;
+    }
+
+    function selectAnimal(id) {
+        currentAnimal = id;
+        renderAnimalChips();
+        renderAnimalDetail();
+    }
+
+    function renderAnimalData() {
+        const hi = lang === "hi";
+        const t = i18n[lang];
+
+        document.getElementById("animal-prod").innerHTML = ANIMAL_PROD.map(r => `
+            <tr>
+                <td class="name"><b>${hi ? r.hi : r.en}</b></td>
+                <td data-label="${t.col2324}">${r.a}</td>
+                <td data-label="${t.col2425}">${r.b}</td>
+            </tr>`).join("");
+
+        document.getElementById("animal-census").innerHTML = ANIMAL_CENSUS.map(r => `
+            <tr>
+                <td class="name"><b>${hi ? r.hi : r.en}</b></td>
+                <td data-label="${t.colPopulation}">${r.v}</td>
+            </tr>`).join("");
+
+        document.getElementById("animal-top").innerHTML = ANIMAL_TOP.map(x => `
+            <article class="info-card">
+                <h3>${hi ? x.t.hi : x.t.en}</h3>
+                <p>${hi ? x.x.hi : x.x.en}</p>
+            </article>`).join("");
+    }
+
+    function renderAnimal() {
+        renderAnimalChips();
+        renderAnimalDetail();
+        renderAnimalData();
+    }
+
     // ---------- INDIA PRODUCTION RENDER ----------
     // Rebuilds the crop dropdown, keeping the current choice when the language changes
     function buildIndiaSelect() {
@@ -1301,6 +1741,7 @@
             <span class="chip">🌾 ${n1} ${t.chipField}</span>
             <span class="chip">🍎 ${n2} ${t.chipHort}</span>
             <span class="chip">🏛️ ${t.chipMsp}</span>
+            <span class="chip">🐄 ${t.chipAnimal}</span>
             <span class="chip">🇮🇳 ${t.chipIndia}</span>`;
     }
 
@@ -1383,6 +1824,7 @@
         renderBottomNav();
         renderAll();
         renderBasics();
+        renderAnimal();
         renderIndia();
     }
 
