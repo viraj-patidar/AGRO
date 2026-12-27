@@ -11,6 +11,9 @@
             --green: #1f6f4a;
             --green-2: #2e9466;
             --gold: #f2c94c;
+            --hdr-a: #1a5f40;
+            --hdr-b: #1f6f4a;
+            --hdr-c: #2a8a5c;
             --light: #e7f3ee;
             --cream: #f4f7f5;
             --white: #ffffff;
@@ -69,7 +72,7 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            background: linear-gradient(90deg, #1a5f40, #1f6f4a 55%, #2a8a5c);
+            background: linear-gradient(90deg, var(--hdr-a), var(--hdr-b) 55%, var(--hdr-c));
             color: #fff;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
             border-bottom: 3px solid var(--gold);
@@ -134,6 +137,101 @@
             cursor: pointer;
         }
         .ctrl-btn:active { transform: scale(0.97); }
+        .ctrl-btn.icon-only { padding: 8px 12px; font-size: 16px; line-height: 1; }
+
+        /* ---------- COLOUR PANEL ---------- */
+        .accent-panel {
+            position: fixed;
+            top: 74px;
+            right: 16px;
+            z-index: 3000;
+            width: 268px;
+            background: var(--white);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+        .ap-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .ap-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light);
+            color: var(--text);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .sw {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 4px;
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            color: var(--text);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sw:hover { background: var(--light); }
+        .sw .dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--border);
+        }
+        .sw.active { border-color: var(--green); background: var(--light); }
+        .sw.active .dot { box-shadow: 0 0 0 3px var(--text); }
+
+        .ap-custom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .ap-custom input[type="color"] {
+            width: 52px;
+            height: 38px;
+            border: none;
+            border-radius: 10px;
+            background: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        .ap-reset {
+            width: 100%;
+            margin-top: 12px;
+            min-height: 42px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--light);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
 
         /* ---------- PAGE ---------- */
         .page {
@@ -155,7 +253,7 @@
             background:
                 radial-gradient(circle at 92% 8%, rgba(255, 255, 255, 0.24), transparent 42%),
                 radial-gradient(circle at 5% 100%, rgba(255, 255, 255, 0.12), transparent 40%),
-                linear-gradient(135deg, #1a5f40 0%, #1f6f4a 45%, #2e9466 100%);
+                linear-gradient(135deg, var(--hdr-a) 0%, var(--hdr-b) 45%, var(--green-2) 100%);
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
         }
         /* Field furrow lines along the bottom of the hero */
@@ -625,6 +723,14 @@
             .logo { font-size: 18px; letter-spacing: 1.5px; }
             .ctrl-btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
 
+            .accent-panel {
+                left: 12px;
+                right: 12px;
+                top: auto;
+                bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+                width: auto;
+            }
+
             .hero { padding: 16px 14px 2px; }
             .hero-card { padding: 22px; border-radius: 20px; }
             .hero-card h1 { font-size: 25px; }
@@ -780,11 +886,26 @@
             </div>
             <div class="controls">
                 <button type="button" id="lang-btn" class="ctrl-btn" onclick="toggleLang()">🌐 हिंदी</button>
+                <button type="button" id="accent-btn" class="ctrl-btn icon-only" onclick="toggleAccentPanel()" aria-label="Customise colours" title="Customise colours">🎨</button>
                 <button type="button" id="theme-btn" class="ctrl-btn" onclick="toggleTheme()">☀️ Light</button>
             </div>
         </div>
     </nav>
 </header>
+
+<!-- Colour customiser panel -->
+<div class="accent-panel hidden" id="accent-panel" role="dialog" aria-label="Customise colours">
+    <div class="ap-head">
+        <b data-i18n="accentTitle">Customise colours</b>
+        <button type="button" class="ap-close" onclick="toggleAccentPanel()" aria-label="Close">✕</button>
+    </div>
+    <div class="swatches" id="swatches"></div>
+    <label class="ap-custom">
+        <span data-i18n="accentCustom">Your own colour</span>
+        <input type="color" id="accent-custom" value="#1f6f4a" oninput="pickAccent('custom')">
+    </label>
+    <button type="button" class="ap-reset" onclick="resetAccent()" data-i18n="accentReset">Reset to default</button>
+</div>
 
 <div class="page">
     <section class="hero" id="top">
@@ -1000,6 +1121,7 @@
             indiaNote: "This page shows only the top three states for each crop, not every state. Values are million tonnes, except cotton and jute (million bales). Percentages are shares of the all-India total.",
             indiaSource: "Source: Economic Survey of India 2023-24, Statistical Appendix, Table 1.18 (Department of Agriculture & Farmers Welfare).",
             langBtn: "🌐 हिंदी", themeToLight: "☀️ Light", themeToDark: "🌙 Dark",
+            accentTitle: "Customise colours", accentCustom: "Your own colour", accentReset: "Reset to default",
             viewGuide: "Full Growing Guide",
             searchPh: "Search crops (e.g. wheat, fruits)..."
         },
@@ -1038,6 +1160,7 @@
             indiaNote: "यह पेज हर फसल के केवल शीर्ष तीन राज्य दिखाता है, सभी राज्य नहीं। मान मिलियन टन में हैं, सिवाय कपास और जूट के (मिलियन गांठ)। प्रतिशत अखिल भारतीय कुल का हिस्सा है।",
             indiaSource: "स्रोत: आर्थिक सर्वेक्षण भारत 2023-24, सांख्यिकीय परिशिष्ट, तालिका 1.18 (कृषि एवं किसान कल्याण विभाग)।",
             langBtn: "🌐 English", themeToLight: "☀️ लाइट", themeToDark: "🌙 डार्क",
+            accentTitle: "रंग बदलें", accentCustom: "अपना रंग", accentReset: "डिफ़ॉल्ट पर लौटें",
             viewGuide: "पूरी जानकारी देखें",
             searchPh: "फसल खोजें (जैसे गेहूँ, फल)..."
         }
@@ -1054,6 +1177,18 @@
         { id: "animal-section",      icon: "🐄", en: "Livestock", hi: "पशुपालन" },
         { id: "india-section",       icon: "🇮🇳", en: "India",     hi: "भारत" }
     ];
+
+    // ---------- COLOUR THEMES (customiser) ----------
+    // hex = null means "Forest", the built-in default colours
+    const ACCENTS = [
+        { key: "forest",  hex: null,      dot: "#1f6f4a", en: "Forest",  hi: "जंगल" },
+        { key: "ocean",   hex: "#1d6fa5", dot: "#1d6fa5", en: "Ocean",   hi: "समुद्र" },
+        { key: "harvest", hex: "#b7791f", dot: "#b7791f", en: "Harvest", hi: "फसल" },
+        { key: "sunset",  hex: "#c2410c", dot: "#c2410c", en: "Sunset",  hi: "सूर्यास्त" },
+        { key: "berry",   hex: "#9d174d", dot: "#9d174d", en: "Berry",   hi: "बेरी" },
+        { key: "violet",  hex: "#6d28d9", dot: "#6d28d9", en: "Violet",  hi: "बैंगनी" }
+    ];
+    let currentAccent = { key: "forest", hex: null };
 
     const cropRegistry = [
         // --- NORMAL / FIELD CROPS (18) ---
@@ -1487,6 +1622,88 @@
         activeLayer = next;
     }
 
+    // ---------- COLOUR MATH (for the customiser) ----------
+    function hexToRgb(hex) {
+        const n = parseInt(hex.replace("#", ""), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function rgbToHex(rgb) {
+        return "#" + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+    }
+
+    // Blend a colour toward another colour by amt (0 to 1)
+    function mixHex(hex, target, amt) {
+        const a = hexToRgb(hex), b = hexToRgb(target);
+        return rgbToHex(a.map((v, i) => v + (b[i] - v) * amt));
+    }
+
+    // ---------- COLOUR CUSTOMISER ----------
+    function applyAccent(key, hex, save = true) {
+        const root = document.documentElement.style;
+
+        if (!hex) {
+            ["--green", "--green-2", "--hdr-a", "--hdr-b", "--hdr-c"].forEach(v => root.removeProperty(v));
+        } else {
+            root.setProperty("--green", hex);
+            root.setProperty("--green-2", mixHex(hex, "#ffffff", 0.15));
+            root.setProperty("--hdr-a", mixHex(hex, "#000000", 0.25));
+            root.setProperty("--hdr-b", hex);
+            root.setProperty("--hdr-c", mixHex(hex, "#ffffff", 0.12));
+        }
+
+        currentAccent = { key, hex };
+        if (save) {
+            try { localStorage.setItem("devagro-accent", JSON.stringify(currentAccent)); } catch (e) {}
+        }
+        renderSwatches();
+    }
+
+    function pickAccent(key) {
+        if (key === "custom") {
+            applyAccent("custom", document.getElementById("accent-custom").value);
+            return;
+        }
+        const a = ACCENTS.find(x => x.key === key);
+        if (a) applyAccent(a.key, a.hex);
+    }
+
+    function resetAccent() {
+        applyAccent("forest", null);
+        document.getElementById("accent-custom").value = "#1f6f4a";
+    }
+
+    function renderSwatches() {
+        const hi = lang === "hi";
+        const t = i18n[lang];
+        document.getElementById("swatches").innerHTML = ACCENTS.map(a => `
+            <button type="button" class="sw ${currentAccent.key === a.key ? "active" : ""}" onclick="pickAccent('${a.key}')">
+                <span class="dot" style="background:${a.dot}"></span>
+                <span>${hi ? a.hi : a.en}</span>
+            </button>`).join("");
+
+        if (currentAccent.hex) {
+            document.getElementById("accent-custom").value = currentAccent.hex;
+        }
+        document.getElementById("accent-btn").setAttribute("aria-label", t.accentTitle);
+        document.getElementById("accent-btn").setAttribute("title", t.accentTitle);
+    }
+
+    function toggleAccentPanel() {
+        const panel = document.getElementById("accent-panel");
+        const opening = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden");
+        if (opening) renderSwatches();
+    }
+
+    // Close the colour panel when tapping outside it
+    document.addEventListener("click", e => {
+        const panel = document.getElementById("accent-panel");
+        if (panel.classList.contains("hidden")) return;
+        if (panel.contains(e.target) || e.target.closest("#accent-btn")) return;
+        panel.classList.add("hidden");
+    });
+
     // ---------- SEARCH → THEME ----------
     function matchesQuery(c, q) {
         return c.en.toLowerCase().includes(q) ||
@@ -1794,6 +2011,7 @@
         const wasDark = isDark();
         if (wasDark) document.documentElement.removeAttribute("data-theme");
         else document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("devagro-mode", isDark() ? "dark" : "light"); } catch (e) {}
         applyThemeButton();
         refreshBackground();
     }
@@ -1802,6 +2020,19 @@
     function applyThemeButton() {
         const t = i18n[lang];
         document.getElementById("theme-btn").textContent = isDark() ? t.themeToLight : t.themeToDark;
+    }
+
+    // Restore the saved light/dark mode and colour choice from this device
+    function loadPrefs() {
+        try {
+            if (localStorage.getItem("devagro-mode") === "light") {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            const saved = JSON.parse(localStorage.getItem("devagro-accent") || "null");
+            if (saved && saved.key) {
+                applyAccent(saved.key, saved.hex, false);
+            }
+        } catch (e) {}
     }
 
     function renderAll() {
@@ -1826,6 +2057,7 @@
         renderBasics();
         renderAnimal();
         renderIndia();
+        renderSwatches();
     }
 
     // ---------- TOUCH: swipe left/right to change section (phones only) ----------
@@ -1841,6 +2073,7 @@
     document.addEventListener("touchend", e => {
         if (!isMobile()) return;
         if (document.getElementById("modal").classList.contains("open")) return;
+        if (!document.getElementById("accent-panel").classList.contains("hidden")) return;
         if (e.target.closest(".table-wrap, input, select, textarea, button")) return;
 
         const t = e.changedTouches[0];
@@ -1853,12 +2086,15 @@
         if (next >= 0 && next < SECTIONS.length) switchSection(SECTIONS[next]);
     }, { passive: true });
 
-    // Escape closes the pop-up
+    // Escape closes the pop-ups
     document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeModal();
+        if (e.key !== "Escape") return;
+        closeModal();
+        document.getElementById("accent-panel").classList.add("hidden");
     });
 
     // ---------- START ----------
+    loadPrefs();
     applyI18n();
 </script>
 </body>
