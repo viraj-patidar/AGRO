@@ -1,166 +1,47 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#14110b">
-    <title>DEVAGRO | Field Crops, Horticulture, Livestock & MSP Guide</title>
+    <meta name="theme-color" content="#1b5e20">
+    <title>BhoomiSetu | Smart Farm Guide</title>
 
     <style>
-        /* ---------- FARM PALETTE ----------
-           Light = parchment and field green. Dark = night soil and dark field.
-           Field green, wheat gold and soil brown are used throughout. */
+        /* Default colours (light mode, Green & White). Colour combinations are applied by the script. */
         :root {
-            --green: #3f7a2e;
-            --green-2: #5b9a3f;
-            --gold: #d9a441;
-            --soil: #6b4a2b;
-            --hdr-a: #4a3423;
-            --hdr-b: #3f6b2a;
-            --hdr-c: #6b8f3a;
-            --light: #efe6cf;
-            --cream: #f7f1df;
-            --white: #fffdf6;
-            --panel: rgba(255, 251, 238, 0.94);
-            --text: #2e2418;
-            --muted: #6e5d46;
-            --border: #dccfb0;
-            --crop-bg: #e7ecd0;
-            --shadow: rgba(74, 52, 35, 0.14);
+            --green: #2e7d32;
+            --green-dark: #1b5e20;
+            --green-soft: #e8f3e6;
+            --ochre: #b7862b;
+            --white: #ffffff;
+            --card: #ffffff;
+            --bg: #f5f8f2;
+            --panel: #ffffff;
+            --text: #1f2a1f;
+            --muted: #5f6b5c;
+            --border: #d6e3cf;
+            --shadow: rgba(40, 55, 35, 0.10);
+            --hdr-a: #1b5e20;
+            --hdr-b: #2e7d32;
+            --hdr-c: #4a8f3a;
         }
 
         [data-theme="dark"] {
-            --green: #7fb35a;
-            --green-2: #98c96f;
-            --gold: #e8b84a;
-            --soil: #c49a64;
-            --hdr-a: #2b1f14;
-            --hdr-b: #2f4a22;
-            --hdr-c: #4e6e2e;
-            --light: #2a2116;
-            --cream: #100d08;
-            --white: #1b160f;
-            --panel: rgba(31, 25, 17, 0.94);
-            --text: #f3ead6;
-            --muted: #bba982;
-            --border: #3d3222;
-            --crop-bg: #2a3320;
+            --green: #66bb6a;
+            --green-dark: #a5d6a7;
+            --green-soft: #1f2e21;
+            --ochre: #e0b15a;
+            --white: #1a1f18;
+            --card: #1d241b;
+            --bg: #101410;
+            --panel: #161c15;
+            --text: #eef3e6;
+            --muted: #aab79d;
+            --border: #2f3a2b;
             --shadow: rgba(0, 0, 0, 0.5);
-        }
-
-        /* ---------- EXTRA THEME COMBINATIONS (Green & White + 5 more) ---------- */
-        [data-palette="green-white"] {
-            --green: #1f7a4c;
-            --green-2: #2e9e63;
-            --gold: #84c79d;
-            --soil: #2c5e43;
-            --hdr-a: #145332;
-            --hdr-b: #1f7a4c;
-            --hdr-c: #369964;
-            --light: #edf7f1;
-            --cream: #ffffff;
-            --white: #ffffff;
-            --panel: rgba(255, 255, 255, 0.96);
-            --text: #123322;
-            --muted: #4c6e5b;
-            --border: #cfe6d8;
-            --crop-bg: #e6f4ec;
-            --shadow: rgba(20, 83, 50, 0.12);
-        }
-
-        [data-palette="terracotta-sage"] {
-            --green: #5c7a63;
-            --green-2: #76967d;
-            --gold: #c96a4b;
-            --soil: #7c4736;
-            --hdr-a: #5e3426;
-            --hdr-b: #8f4f38;
-            --hdr-c: #5c7a63;
-            --light: #f6ebe6;
-            --cream: #fcf7f4;
-            --white: #ffffff;
-            --panel: rgba(252, 247, 244, 0.95);
-            --text: #2d1e19;
-            --muted: #6e574f;
-            --border: #e5d2ca;
-            --crop-bg: #eef3ef;
-            --shadow: rgba(94, 52, 38, 0.14);
-        }
-
-        [data-palette="mustard-olive"] {
-            --green: #556b2f;
-            --green-2: #728c42;
-            --gold: #dca626;
-            --soil: #5c4b1e;
-            --hdr-a: #3f3814;
-            --hdr-b: #556b2f;
-            --hdr-c: #9e7b1c;
-            --light: #f5f2df;
-            --cream: #fbf9ee;
-            --white: #fffdf5;
-            --panel: rgba(251, 249, 238, 0.95);
-            --text: #2a2713;
-            --muted: #68623d;
-            --border: #dfd9b8;
-            --crop-bg: #eef1e1;
-            --shadow: rgba(63, 56, 20, 0.14);
-        }
-
-        [data-palette="river-teal"] {
-            --green: #1d6f72;
-            --green-2: #2d8f93;
-            --gold: #e0b15a;
-            --soil: #234e52;
-            --hdr-a: #123c42;
-            --hdr-b: #1d6f72;
-            --hdr-c: #3a8f85;
-            --light: #e6f3f3;
-            --cream: #f5faf9;
-            --white: #ffffff;
-            --panel: rgba(245, 250, 249, 0.95);
-            --text: #102a2d;
-            --muted: #46686c;
-            --border: #c5dfe1;
-            --crop-bg: #e1f0f0;
-            --shadow: rgba(18, 60, 66, 0.14);
-        }
-
-        [data-palette="berry-orchard"] {
-            --green: #4e7d4b;
-            --green-2: #689b63;
-            --gold: #c85a7c;
-            --soil: #572b3c;
-            --hdr-a: #451e2e;
-            --hdr-b: #7a334e;
-            --hdr-c: #4e7d4b;
-            --light: #f7eaef;
-            --cream: #fdf7f9;
-            --white: #ffffff;
-            --panel: rgba(253, 247, 249, 0.95);
-            --text: #2b151e;
-            --muted: #6e4e5b;
-            --border: #e8cdd7;
-            --crop-bg: #eef5ed;
-            --shadow: rgba(69, 30, 46, 0.14);
-        }
-
-        [data-palette="charcoal-lime"] {
-            --green: #65a30d;
-            --green-2: #84cc16;
-            --gold: #a3e635;
-            --soil: #3f3f46;
-            --hdr-a: #18181b;
-            --hdr-b: #27272a;
-            --hdr-c: #3f6212;
-            --light: #27272a;
-            --cream: #111113;
-            --white: #1c1c20;
-            --panel: rgba(28, 28, 32, 0.95);
-            --text: #f4f4f5;
-            --muted: #a1a1aa;
-            --border: #3f3f46;
-            --crop-bg: #232b1c;
-            --shadow: rgba(0, 0, 0, 0.55);
+            --hdr-a: #0e2a12;
+            --hdr-b: #1b4a22;
+            --hdr-c: #2e6b35;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -168,18 +49,21 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background: var(--cream);
+            background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            line-height: 1.6;
             transition: background 0.25s ease, color 0.25s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
-        h1, h2, h3, .logo, .stat-card .val {
+        h1, h2, h3, h4, .logo, .stat-card .val {
             font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            letter-spacing: -0.2px;
         }
 
-        /* ---------- BACKGROUND ---------- */
+        /* ---------- BACKGROUND (one flat colour per search category, crossfades) ---------- */
         .scene {
             position: fixed;
             inset: 0;
@@ -195,190 +79,427 @@
         }
         .bg-layer.on { opacity: 1; }
 
-        /* Ploughed furrows across the whole page (static) */
-        .furrows {
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(172deg, rgba(74, 52, 35, 0.04) 0 2px, transparent 2px 42px);
+        /* ---------- BUTTONS (one system for the whole site) ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 11px 20px;
+            border-radius: 12px;
+            border: 1.5px solid transparent;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+
+        /* Filled green: main actions */
+        .btn-primary {
+            background: var(--green);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+        }
+        .btn-primary:hover { background: var(--green-dark); }
+
+        /* White with coloured edge: secondary actions and tabs */
+        .btn-outline {
+            background: var(--card);
+            color: var(--green-dark);
+            border-color: var(--green);
+        }
+        .btn-outline:hover { background: var(--green-soft); }
+
+        /* Active tab or selected option: filled */
+        .btn-toggle.active {
+            background: var(--green);
+            color: #ffffff;
+            border-color: var(--green);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
         }
 
-        /* ---------- HEADER ---------- */
+        /* White, used on the coloured hero */
+        .btn-light {
+            background: #ffffff;
+            color: var(--hdr-a);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+        .btn-light:hover { background: #f1f8f1; }
+
+        /* Translucent white, used in the header */
+        .btn-header {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        .btn-header:hover { background: rgba(255, 255, 255, 0.24); }
+
+        .btn-block { width: 100%; }
+        .btn-icon { width: 46px; padding: 0; }
+
+        /* ---------- HEADER & LOGO ---------- */
         header {
             position: sticky;
             top: 0;
             z-index: 20;
-            background: linear-gradient(90deg, var(--hdr-a), var(--hdr-b) 55%, var(--hdr-c));
-            color: #fff;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
-            border-bottom: 4px solid transparent;
-            border-image: linear-gradient(90deg, var(--gold), var(--green-2), var(--gold)) 1;
+            background: linear-gradient(90deg, var(--hdr-a), var(--hdr-b) 60%, var(--hdr-c));
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
             padding-top: env(safe-area-inset-top, 0px);
         }
 
         nav {
             max-width: 1280px;
             margin: auto;
-            padding: 12px 20px;
+            padding: 14px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 14px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
         }
-        .tractor {
+        .logo-mark {
             width: 54px;
-            height: auto;
+            height: 54px;
             flex-shrink: 0;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
         }
+        .brand-text { display: flex; flex-direction: column; }
         .logo {
-            font-size: 24px;
+            font-size: 27px;
             font-weight: 700;
-            letter-spacing: 3px;
-            color: #f7e7b8;
+            letter-spacing: 0.3px;
+            color: #ffffff;
+            line-height: 1.1;
             white-space: nowrap;
-            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        }
+        .tagline {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #f3dc9b;
+            margin-top: 4px;
+            white-space: nowrap;
         }
 
         .nav-right, .nav-links, .controls {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        nav a {
-            color: #efe6cf;
+        .nav-links a {
+            color: #ffffff;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 600;
-            padding: 6px 2px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            transition: background 0.2s ease;
         }
-        nav a:hover { color: #fff; text-decoration: underline; }
+        .nav-links a:hover { background: rgba(255, 255, 255, 0.16); }
 
-        .ctrl-btn {
-            min-height: 40px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            border: 1px solid rgba(247, 231, 184, 0.5);
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .ctrl-btn:active { transform: scale(0.97); }
-        .ctrl-btn.icon-only { padding: 8px 12px; font-size: 16px; line-height: 1; }
-
-        /* ---------- COLOUR PANEL ---------- */
+        /* ---------- COLOUR COMBINATION PANEL ---------- */
         .accent-panel {
             position: fixed;
-            top: 74px;
-            right: 16px;
+            top: 88px;
+            right: 20px;
             z-index: 3000;
-            width: 288px;
-            background: var(--white);
+            width: 300px;
+            background: var(--card);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
         .ap-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-            font-size: 15px;
+            margin-bottom: 16px;
         }
-        .ap-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: none;
-            background: var(--light);
-            color: var(--text);
-            font-weight: 700;
-            cursor: pointer;
+        .ap-head b {
+            font-family: Georgia, serif;
+            font-size: 19px;
         }
         .swatches {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
         }
         .sw {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 6px;
-            padding: 8px 4px;
+            gap: 8px;
+            padding: 12px 6px;
             background: none;
-            border: 1px solid transparent;
-            border-radius: 14px;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
             color: var(--text);
-            font-size: 11.5px;
+            font-family: inherit;
+            font-size: 13.5px;
             font-weight: 700;
             cursor: pointer;
-            text-align: center;
         }
-        .sw:hover { background: var(--light); }
-        .sw .dot {
-            width: 40px;
-            height: 40px;
+        .sw:hover { background: var(--green-soft); }
+        .sw .dots { display: flex; gap: 4px; }
+        .sw .dots i {
+            display: block;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
-            border: 3px solid var(--white);
-            box-shadow: 0 0 0 2px var(--border);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px var(--border);
         }
-        .sw.active { border-color: var(--green); background: var(--light); }
-        .sw.active .dot { box-shadow: 0 0 0 3px var(--text); }
+        .sw.active { border-color: var(--green); background: var(--green-soft); }
 
         .ap-custom {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-top: 14px;
-            padding-top: 14px;
+            margin-top: 16px;
+            padding-top: 16px;
             border-top: 1px dashed var(--border);
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
         }
         .ap-custom input[type="color"] {
             width: 52px;
-            height: 38px;
+            height: 40px;
             border: none;
             border-radius: 10px;
             background: none;
             cursor: pointer;
             padding: 0;
         }
-        .ap-reset {
-            width: 100%;
-            margin-top: 12px;
-            min-height: 42px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: var(--light);
-            color: var(--text);
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
+        .ap-reset { margin-top: 16px; }
+
+        /* ---------- PAGE ---------- */
+        .page {
+            position: relative;
+            z-index: 1;
         }
 
-        /* ---------- CROP CARDS (lines removed from back side) ---------- */
+        .hero {
+            max-width: 1280px;
+            margin: auto;
+            padding: 36px 24px 8px;
+        }
+        .hero-card {
+            position: relative;
+            overflow: hidden;
+            color: #ffffff;
+            border-radius: 26px;
+            padding: 42px 40px 136px;
+            background: linear-gradient(180deg, var(--hdr-a) 0%, var(--hdr-b) 62%, var(--hdr-c) 100%);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+        }
+        .hero-field {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 120px;
+            pointer-events: none;
+        }
+        .hero-field svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .hero-card > *:not(.hero-field) { position: relative; z-index: 1; }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .hero-card h1 {
+            font-size: clamp(32px, 4.8vw, 50px);
+            line-height: 1.12;
+            margin: 18px 0 14px;
+            color: #ffffff;
+        }
+        .hero-card p {
+            color: #f0f6ec;
+            font-size: 17px;
+            max-width: 660px;
+            line-height: 1.7;
+        }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 22px 0 28px;
+        }
+        .chip {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 8px 15px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 1280px;
+            margin: auto;
+            padding: 30px 24px 60px;
+        }
+        #content { scroll-margin-top: 100px; }
+
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        /* ---------- PANELS & HEADINGS (plain, no patterns) ---------- */
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 34px;
+            box-shadow: 0 12px 30px var(--shadow);
+            margin-bottom: 32px;
+        }
+        .panel h2 {
+            font-size: 31px;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            padding-bottom: 16px;
+            position: relative;
+        }
+        .panel h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 68px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--ochre);
+        }
+        .panel:not(.hidden) { animation: fadeUp 0.35s ease; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .sub {
+            font-size: 24px;
+            line-height: 1.3;
+            margin: 40px 0 16px;
+        }
+
+        .intro {
+            font-size: 16px;
+            color: var(--muted);
+            margin: 12px 0 26px;
+            line-height: 1.75;
+            max-width: 860px;
+        }
+
+        .stats-line {
+            font-size: 15px;
+            color: var(--muted);
+            font-weight: 600;
+            margin: 8px 0 20px;
+        }
+
+        .source-note {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 22px;
+            line-height: 1.75;
+            max-width: 860px;
+        }
+
+        /* ---------- TOOLBAR ---------- */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 16px;
+            margin: 16px 0 28px;
+            box-shadow: 0 6px 16px var(--shadow);
+        }
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .field input, .field select, .search-input, .filter-select {
+            min-height: 46px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 15px;
+        }
+        .search-input { flex: 1; min-width: 240px; }
+        .field input:focus, .field select:focus, .search-input:focus, .filter-select:focus {
+            outline: 3px solid var(--ochre);
+            outline-offset: 1px;
+        }
+
+        /* ---------- CROP CARDS (plain colour behind each photo) ---------- */
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
+            gap: 20px;
+        }
+        .crop-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .crop-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 26px var(--shadow);
+        }
         .crop-img {
             position: relative;
             height: 150px;
-            background-color: var(--crop-bg);
-            background-image: none;
+            background: var(--green-soft);
             overflow: hidden;
-            border-bottom: 3px solid var(--gold);
         }
         .crop-emoji {
             position: absolute;
@@ -386,7 +507,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 44px;
+            font-size: 46px;
         }
         .crop-img img {
             position: absolute;
@@ -395,36 +516,439 @@
             height: 100%;
             object-fit: cover;
         }
+        .crop-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 8px;
+        }
+        .crop-body h4 { font-size: 19px; line-height: 1.3; }
+        .crop-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .cat { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+        .crop-body p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 4px; }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .s-kharif { background: #fde7d2; color: #9a4a0b; }
+        .s-rabi { background: #dbeafe; color: #1e40af; }
+        .s-zaid { background: #fef3c7; color: #92400e; }
+        .s-perennial { background: #dcfce7; color: #166534; }
+        [data-theme="dark"] .s-kharif { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
+        [data-theme="dark"] .s-rabi { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+        [data-theme="dark"] .s-zaid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+        [data-theme="dark"] .s-perennial { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+        /* ---------- STATS ---------- */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 16px;
+            margin: 18px 0 24px;
+        }
+        .stat-card {
+            background: var(--green-soft);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+        }
+        .stat-card .val { font-size: 24px; font-weight: 700; color: var(--green-dark); }
+        .stat-card .lbl { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 6px; line-height: 1.45; }
+
+        /* ---------- BASICS & ANIMAL CARDS ---------- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .info-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+        }
+        .info-card .ic { font-size: 32px; }
+        .info-card h3 { font-size: 19px; margin: 10px 0 10px; }
+        .info-card p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+        .info-card ul { padding-left: 20px; margin-top: 6px; }
+        .info-card li { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 9px; }
+
+        .topic-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 12px 0 26px;
+        }
+        .animal-head {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin: 10px 0 8px;
+        }
+        .ic-big { font-size: 52px; line-height: 1; }
+        .animal-head h3 { font-size: 26px; }
+        .animal-head p { font-size: 16px; color: var(--muted); line-height: 1.75; margin-top: 8px; }
+
+        /* ---------- FARM ADVISOR ---------- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 8px;
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .field small {
+            font-weight: 500;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 26px;
+        }
+        .form-msg {
+            color: #9a4b2f;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: 16px;
+            min-height: 22px;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .rc-top { display: flex; gap: 14px; align-items: center; }
+        .rc-icon { font-size: 38px; line-height: 1; }
+        .rc-top h4 { font-size: 19px; margin-bottom: 6px; }
+        .match {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--green-soft);
+            color: var(--green-dark);
+        }
+        .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chk {
+            font-size: 13px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+        .chk.ok { background: var(--green-soft); color: var(--green-dark); border-color: var(--green); }
+        .chk.partial { background: #f7ecd6; color: #7a5312; border-color: var(--ochre); }
+        .chk.no { background: #f3e2da; color: #8a3b25; border-color: #c58a72; }
+        [data-theme="dark"] .chk.partial { background: rgba(224, 177, 90, 0.16); color: #f0d08f; }
+        [data-theme="dark"] .chk.no { background: rgba(197, 138, 114, 0.16); color: #e7b49e; }
+
+        /* ---------- TABLES ---------- */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 15px; }
+        th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: var(--green-soft); color: var(--text); font-weight: 700; }
+        td small { color: var(--muted); display: block; }
+
+        .bars {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .bar-row {
+            display: grid;
+            grid-template-columns: 180px 1fr 210px;
+            gap: 16px;
+            align-items: center;
+            font-size: 15px;
+        }
+        .bar-track {
+            background: var(--green-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            height: 24px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+        .bar-val { text-align: right; font-weight: 700; font-size: 14px; }
+
+        /* ---------- MODAL ---------- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 14, 10, 0.72);
+            z-index: 2000;
+            padding: 18px;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-box {
+            background: var(--card);
+            color: var(--text);
+            border-radius: 22px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 26px;
+            border-top: 5px solid var(--green);
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-close-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 6px;
+        }
+        .modal-photo {
+            display: block;
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 6px 0 16px;
+        }
+        .modal-box h2 { font-size: 26px; }
+        .block {
+            background: var(--green-soft);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 14px;
+        }
+        .block h4 { color: var(--green-dark); margin-bottom: 6px; font-size: 16px; }
+        .block ul { padding-left: 20px; }
+        .block li, .block p { font-size: 15px; line-height: 1.7; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        /* ---------- MOBILE BOTTOM NAV ---------- */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1500;
+            justify-content: space-around;
+            gap: 6px;
+            background: var(--panel);
+            border-top: 3px solid var(--green);
+            padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -8px 24px var(--shadow);
+        }
+        .bnav {
+            flex: 1;
+            flex-direction: column;
+            min-height: 60px;
+            padding: 8px 4px;
+            gap: 4px;
+            font-size: 12px;
+            border-radius: 12px;
+        }
+        .bnav .bi { font-size: 20px; line-height: 1; }
 
         .hidden { display: none !important; }
+
+        /* ---------- MOBILE ---------- */
+        @media (max-width: 760px) {
+            .nav-links { display: none; }
+            .tab-bar { display: none; }
+            .bottom-nav { display: flex; }
+
+            body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+            nav { padding: 12px 16px; }
+            .logo-mark { width: 46px; height: 46px; }
+            .logo { font-size: 22px; }
+            .tagline { font-size: 9.5px; letter-spacing: 1.4px; }
+            .btn { min-height: 46px; font-size: 14px; padding: 11px 16px; }
+            .btn-icon { width: 46px; }
+
+            .accent-panel {
+                left: 12px;
+                right: 12px;
+                top: auto;
+                bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+                width: auto;
+            }
+
+            .hero { padding: 22px 14px 4px; }
+            .hero-card { padding: 30px 24px 118px; border-radius: 22px; }
+            .hero-field { height: 104px; }
+            .hero-card h1 { font-size: 30px; }
+            .hero-card p { font-size: 15.5px; }
+            .chip { font-size: 13px; padding: 7px 12px; }
+
+            main { padding: 20px 14px 28px; }
+            .panel { padding: 24px 20px; border-radius: 20px; margin-bottom: 26px; }
+            .panel h2 { font-size: 25px; }
+            .sub { font-size: 21px; margin: 32px 0 14px; }
+            .intro { font-size: 15px; }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 14px;
+                gap: 12px;
+                margin: 14px 0 22px;
+            }
+            .search-input {
+                width: 100%;
+                min-width: 0;
+                font-size: 16px; /* stops iPhone zooming in on focus */
+            }
+            .filter-group {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                width: 100%;
+            }
+            .filter-select { width: 100%; font-size: 15px; }
+
+            .crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+            .crop-img { height: 118px; }
+            .crop-emoji { font-size: 38px; }
+            .crop-body { padding: 14px; gap: 7px; }
+            .crop-body h4 { font-size: 16.5px; }
+            .crop-body p { font-size: 13px; }
+            .badge { font-size: 11px; padding: 3px 9px; }
+
+            .info-grid { grid-template-columns: 1fr; }
+            .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .stat-card { padding: 14px; }
+            .stat-card .val { font-size: 19px; }
+            .ic-big { font-size: 42px; }
+            .animal-head h3 { font-size: 23px; }
+
+            .form-grid { grid-template-columns: 1fr; gap: 16px; }
+            .form-actions .btn { flex: 1; }
+            .result-grid { grid-template-columns: 1fr; }
+
+            .bar-row { grid-template-columns: 1fr; gap: 8px; }
+            .bar-val { text-align: left; font-size: 14px; }
+
+            /* Tables become stacked cards on phones */
+            table.stack thead { display: none; }
+            table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+            table.stack tr {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 8px 16px;
+                margin-bottom: 14px;
+            }
+            table.stack td {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                border: none;
+                padding: 9px 0;
+                text-align: right;
+                font-size: 15px;
+            }
+            table.stack td::before {
+                content: attr(data-label);
+                font-weight: 700;
+                color: var(--muted);
+                text-align: left;
+                font-size: 13px;
+            }
+            table.stack td.name {
+                display: block;
+                text-align: left;
+                font-size: 16px;
+                padding-bottom: 8px;
+                border-bottom: 1px dashed var(--border);
+                margin-bottom: 4px;
+            }
+            table.stack td.name::before { content: none; }
+            table.stack td small { display: inline; }
+
+            /* Pop-up becomes a bottom sheet */
+            .modal-overlay { align-items: flex-end; padding: 0; }
+            .modal-box {
+                border-radius: 24px 24px 0 0;
+                max-height: 92vh;
+                padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+            }
+            .modal-photo { height: 180px; }
+            .modal-box h2 { font-size: 23px; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 380px) {
+            .crop-grid { gap: 10px; }
+            .btn { padding: 10px 12px; font-size: 13.5px; }
+            .logo-mark { width: 40px; height: 40px; }
+            .logo { font-size: 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body>
 
-<!-- Background: colour layers (crossfade when you search) + static ploughed furrows -->
+<!-- Background: flat colour layers (crossfade when you search) -->
 <div class="scene" aria-hidden="true">
     <div class="bg-layer" id="bg-a"></div>
     <div class="bg-layer" id="bg-b"></div>
-    <div class="furrows"></div>
 </div>
 
 <header>
     <nav>
         <div class="brand">
-            <!-- Tractor icon -->
-            <svg class="tractor" viewBox="0 0 72 44" aria-hidden="true">
-                <rect x="46" y="2" width="3" height="16" rx="1.5" fill="#f2c94c"/>
-                <rect x="36" y="8" width="20" height="16" rx="3" fill="#f2c94c"/>
-                <rect x="40" y="11" width="11" height="8" rx="1.5" fill="#3f7a2e" opacity="0.9"/>
-                <rect x="8" y="18" width="30" height="13" rx="3" fill="#f2c94c"/>
-                <rect x="8" y="30" width="48" height="3" rx="1.5" fill="#1d160d"/>
-                <rect x="31" y="4" width="8" height="5" rx="2" fill="#1d160d"/>
-                <circle cx="52" cy="32" r="11" fill="#1d160d"/>
-                <circle cx="52" cy="32" r="4.5" fill="#efe6cf"/>
-                <circle cx="16" cy="36" r="7" fill="#1d160d"/>
-                <circle cx="16" cy="36" r="2.5" fill="#efe6cf"/>
+            <!-- BhoomiSetu logo: a clear sprout on soil, inside a white badge with a gold ring -->
+            <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="31" fill="#ffffff"/>
+                <circle cx="32" cy="32" r="27" fill="none" stroke="#b7862b" stroke-width="2"/>
+                <path d="M32 47 V27" stroke="#2e7d32" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M32 31 C23 31 18 25 18 16 C27 16 32 22 32 31 Z" fill="#2e7d32"/>
+                <path d="M32 27 C32 18 37 13 46 13 C46 22 41 27 32 27 Z" fill="#66bb6a"/>
+                <path d="M12 45 Q32 37 52 45 V49 Q32 55 12 49 Z" fill="#6d4c2f"/>
             </svg>
-            <div class="logo">DEVAGRO</div>
+            <div class="brand-text">
+                <div class="logo">BhoomiSetu</div>
+                <div class="tagline" data-i18n="tagline">Smart Farm Guide</div>
+            </div>
         </div>
         <div class="nav-right">
             <div class="nav-links">
@@ -433,103 +957,1573 @@
                 <a href="#content" onclick="switchSection('msp-section')" data-i18n="navMsp">Govt Price (MSP)</a>
                 <a href="#content" onclick="switchSection('basics-section')" data-i18n="navBasics">Agriculture Basics</a>
                 <a href="#content" onclick="switchSection('animal-section')" data-i18n="navAnimal">Animal Husbandry</a>
+                <a href="#content" onclick="switchSection('advisor-section')" data-i18n="navAdvisor">Farm Advisor</a>
                 <a href="#content" onclick="switchSection('india-section')" data-i18n="navIndia">India Production</a>
             </div>
             <div class="controls">
-                <button type="button" id="lang-btn" class="ctrl-btn" onclick="toggleLang()">🌐 हिंदी</button>
-                <button type="button" id="accent-btn" class="ctrl-btn icon-only" onclick="toggleAccentPanel()" aria-label="Customise colours" title="Customise colours">🎨</button>
-                <button type="button" id="theme-btn" class="ctrl-btn" onclick="toggleTheme()">☀️ Light</button>
+                <button type="button" id="lang-btn" class="btn btn-header" onclick="toggleLang()">🌐 हिंदी</button>
+                <button type="button" id="accent-btn" class="btn btn-header btn-icon" onclick="toggleAccentPanel()" aria-label="Customise colours" title="Customise colours">🎨</button>
+                <button type="button" id="theme-btn" class="btn btn-header" onclick="toggleTheme()">🌙 Dark</button>
             </div>
         </div>
     </nav>
 </header>
 
-<!-- Colour customiser panel -->
+<!-- Colour combination panel -->
 <div class="accent-panel hidden" id="accent-panel" role="dialog" aria-label="Customise colours">
     <div class="ap-head">
         <b data-i18n="accentTitle">Customise colours</b>
-        <button type="button" class="ap-close" onclick="toggleAccentPanel()" aria-label="Close">✕</button>
+        <button type="button" class="btn btn-outline btn-icon" onclick="toggleAccentPanel()" aria-label="Close">✕</button>
     </div>
-    <div class="swatches" id="palette-swatches">
-        <button type="button" class="sw active" data-palette="green-white" onclick="setPalette('green-white', this)">
-            <span class="dot" style="background: linear-gradient(135deg, #1f7a4c 50%, #ffffff 50%);"></span>
-            <span>Green &amp; White</span>
-        </button>
-        <button type="button" class="sw" data-palette="terracotta-sage" onclick="setPalette('terracotta-sage', this)">
-            <span class="dot" style="background: linear-gradient(135deg, #8f4f38 50%, #5c7a63 50%);"></span>
-            <span>Terracotta Sage</span>
-        </button>
-        <button type="button" class="sw" data-palette="mustard-olive" onclick="setPalette('mustard-olive', this)">
-            <span class="dot" style="background: linear-gradient(135deg, #dca626 50%, #556b2f 50%);"></span>
-            <span>Mustard Olive</span>
-        </button>
-        <button type="button" class="sw" data-palette="river-teal" onclick="setPalette('river-teal', this)">
-            <span class="dot" style="background: linear-gradient(135deg, #1d6f72 50%, #e0b15a 50%);"></span>
-            <span>River Teal</span>
-        </button>
-        <button type="button" class="sw" data-palette="berry-orchard" onclick="setPalette('berry-orchard', this)">
-            <span class="dot" style="background: linear-gradient(135deg, #c85a7c 50%, #4e7d4b 50%);"></span>
-            <span>Berry Orchard</span>
-        </button>
-        <button type="button" class="sw" data-palette="charcoal-lime" onclick="setPalette('charcoal-lime', this)">
-            <span class="dot" style="background: linear-gradient(135deg, #18181b 50%, #84cc16 50%);"></span>
-            <span>Charcoal Lime</span>
-        </button>
+    <div class="swatches" id="swatches"></div>
+    <label class="ap-custom">
+        <span data-i18n="accentCustom">Your own colour</span>
+        <input type="color" id="accent-custom" value="#2e7d32" oninput="customPick()">
+    </label>
+    <button type="button" class="btn btn-outline btn-block ap-reset" onclick="resetPalette()" data-i18n="accentReset">Reset to default</button>
+</div>
+
+<div class="page">
+    <section class="hero" id="top">
+        <div class="hero-card">
+            <div class="hero-field" id="hero-field" aria-hidden="true"></div>
+            <span class="eyebrow" data-i18n="eyebrow">Smart farm guide</span>
+            <h1 data-i18n="heroTitle">Normal Crops & Horticulture Registry</h1>
+            <p data-i18n="heroDesc">Search any crop for growing notes, pest control and government MSP ranges.</p>
+            <div class="chips" id="chips"></div>
+            <button type="button" class="btn btn-light" onclick="switchSection('normal-section')" data-i18n="ctaText">Explore crops →</button>
+        </div>
+    </section>
+
+    <main id="content">
+        <div class="tab-bar">
+            <button type="button" class="btn btn-outline btn-toggle active" data-tab="normal-section" onclick="switchSection('normal-section')" data-i18n="tabNormal">🌾 Normal / Field Crops</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="horticulture-section" onclick="switchSection('horticulture-section')" data-i18n="tabHort">🍎 Horticulture Crops</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="msp-section" onclick="switchSection('msp-section')" data-i18n="tabMsp">🏛️ Govt Price / MSP Tab</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="basics-section" onclick="switchSection('basics-section')" data-i18n="tabBasics">🌱 Agriculture Basics</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="animal-section" onclick="switchSection('animal-section')" data-i18n="tabAnimal">🐄 Animal Husbandry</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="advisor-section" onclick="switchSection('advisor-section')" data-i18n="tabAdvisor">🧭 Farm Advisor</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="india-section" onclick="switchSection('india-section')" data-i18n="tabIndia">🇮🇳 India Production</button>
+        </div>
+
+        <div class="toolbar" id="toolbar">
+            <input type="text" id="crop-search" class="search-input" placeholder="Search crops (e.g. wheat, fruits)..." oninput="renderAll()">
+            <div class="filter-group" id="filter-group">
+                <select id="season-filter" class="filter-select" onchange="renderAll()">
+                    <option value="all" data-i18n="allSeasons">All Seasons</option>
+                    <option value="kharif" data-i18n="kharif">Rainy / Kharif</option>
+                    <option value="rabi" data-i18n="rabi">Winter / Rabi</option>
+                    <option value="zaid" data-i18n="zaid">Summer / Zaid</option>
+                    <option value="perennial" data-i18n="perennial">Perennial / Year-round</option>
+                </select>
+                <select id="soil-filter" class="filter-select" onchange="renderAll()">
+                    <option value="all" data-i18n="allSoils">All Soils</option>
+                    <option value="black">Black Soil</option>
+                    <option value="alluvial">Alluvial Soil</option>
+                    <option value="red">Red Soil</option>
+                    <option value="sandy">Sandy Soil</option>
+                    <option value="laterite">Laterite Soil</option>
+                    <option value="mountain">Mountain Soil</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SECTION 1: NORMAL / FIELD CROPS -->
+        <section class="panel" id="normal-section">
+            <h2 data-i18n="normalHeading">🌾 Section 1: Normal / Field Crops</h2>
+            <div class="stats-line" id="normal-stats"></div>
+            <div class="crop-grid" id="normal-grid"></div>
+        </section>
+
+        <!-- SECTION 2: HORTICULTURE CROPS -->
+        <section class="panel hidden" id="horticulture-section">
+            <h2 data-i18n="hortHeading">🍎 Section 2: Horticulture Crops (Fruits, Vegetables, Spices & Plantation)</h2>
+            <div class="stats-line" id="hort-stats"></div>
+            <div class="crop-grid" id="hort-grid"></div>
+        </section>
+
+        <!-- SECTION 3: GOVT PRICE / MSP (crop search only, no season/soil filters) -->
+        <section class="panel hidden" id="msp-section">
+            <h2 data-i18n="mspHeading">🏛️ Government Procurement Price (MSP) & Indicative Range</h2>
+            <div class="table-wrap" style="margin-top: 16px;">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colCrop">Crop</th>
+                            <th data-i18n="colSection">Section</th>
+                            <th data-i18n="colSeason">Season</th>
+                            <th data-i18n="colGovt">Govt / MSP (₹/q)</th>
+                            <th data-i18n="colMin">Min (₹/q)</th>
+                            <th data-i18n="colMax">Max (₹/q)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="msp-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 4: AGRICULTURE BASICS -->
+        <section class="panel hidden" id="basics-section">
+            <h2 data-i18n="basicsHeading">🌱 Agriculture Basics</h2>
+            <p class="intro" data-i18n="basicsIntro">Practical farming basics for growers in India.</p>
+            <div class="info-grid" id="basics-grid"></div>
+        </section>
+
+        <!-- SECTION 5: ANIMAL HUSBANDRY -->
+        <section class="panel hidden" id="animal-section">
+            <h2 data-i18n="animalHeading">🐄 Animal Husbandry: Dairy, Poultry, Goat & More</h2>
+            <p class="intro" data-i18n="animalIntro">Choose an animal to see its breeds, housing, feeding and health basics.</p>
+
+            <div class="topic-bar" id="animal-chips"></div>
+            <div id="animal-detail"></div>
+
+            <h3 class="sub" data-i18n="animalDataHeading">National production</h3>
+            <div class="table-wrap">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colIndicator">Indicator</th>
+                            <th data-i18n="col2324">2023-24</th>
+                            <th data-i18n="col2425">2024-25</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animal-prod"></tbody>
+                </table>
+            </div>
+
+            <h3 class="sub" data-i18n="animalTopHeading">Top producing states</h3>
+            <div class="info-grid" id="animal-top"></div>
+
+            <h3 class="sub" data-i18n="animalCensusHeading">Livestock census 2019 (million)</h3>
+            <div class="table-wrap">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colSpecies">Animal / bird</th>
+                            <th data-i18n="colPopulation">Population</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animal-census"></tbody>
+                </table>
+            </div>
+
+            <p class="source-note" data-i18n="animalSource">Sources</p>
+        </section>
+
+        <!-- SECTION 6: FARM ADVISOR -->
+        <section class="panel hidden" id="advisor-section">
+            <h2 data-i18n="advisorHeading">🧭 Farm Advisor: which crops suit your land?</h2>
+            <p class="intro" data-i18n="advisorIntro">Enter your village, soil and water details.</p>
+
+            <div class="form-grid">
+                <label class="field">
+                    <span data-i18n="lblDistrict">District</span>
+                    <input type="text" id="f-district" list="district-list" data-ph="districtPh" placeholder="Type your district">
+                </label>
+                <label class="field">
+                    <span data-i18n="lblVillage">Village</span>
+                    <input type="text" id="f-village" data-ph="villagePh" placeholder="Type your village">
+                </label>
+                <label class="field">
+                    <span data-i18n="lblSoil">Soil type</span>
+                    <select id="f-soil"></select>
+                </label>
+                <label class="field">
+                    <span data-i18n="lblSeason">Season</span>
+                    <select id="f-season"></select>
+                </label>
+                <label class="field">
+                    <span data-i18n="lblIrrigation">Irrigation availability</span>
+                    <select id="f-irr"></select>
+                </label>
+                <label class="field">
+                    <span data-i18n="lblRainfall">Rainfall (mm per year)</span>
+                    <input type="number" id="f-rain" min="0" max="4000" step="10" placeholder="e.g. 950">
+                </label>
+                <label class="field">
+                    <span data-i18n="lblPh">Soil pH</span>
+                    <input type="number" id="f-ph" min="3" max="10" step="0.1" placeholder="e.g. 6.8">
+                    <small data-i18n="phHint">From a soil test (7 is neutral)</small>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="runAdvisor()" data-i18n="findBtn">Find suitable crops</button>
+                <button type="button" class="btn btn-outline" onclick="clearAdvisor()" data-i18n="resetBtn">Clear form</button>
+            </div>
+            <p class="form-msg" id="advisor-msg"></p>
+
+            <datalist id="district-list">
+                <option value="Agar Malwa"><option value="Alirajpur"><option value="Anuppur"><option value="Ashoknagar">
+                <option value="Balaghat"><option value="Barwani"><option value="Betul"><option value="Bhind">
+                <option value="Bhopal"><option value="Burhanpur"><option value="Chhatarpur"><option value="Chhindwara">
+                <option value="Damoh"><option value="Datia"><option value="Dewas"><option value="Dhar">
+                <option value="Dindori"><option value="Guna"><option value="Gwalior"><option value="Harda">
+                <option value="Hoshangabad (Narmadapuram)"><option value="Indore"><option value="Jabalpur"><option value="Jhabua">
+                <option value="Katni"><option value="Khandwa"><option value="Khargone"><option value="Mandla">
+                <option value="Mandsaur"><option value="Morena"><option value="Narsinghpur"><option value="Neemuch">
+                <option value="Niwari"><option value="Panna"><option value="Raisen"><option value="Rajgarh">
+                <option value="Ratlam"><option value="Rewa"><option value="Sagar"><option value="Satna">
+                <option value="Sehore"><option value="Seoni"><option value="Shahdol"><option value="Shajapur">
+                <option value="Sheopur"><option value="Shivpuri"><option value="Sidhi"><option value="Singrauli">
+                <option value="Tikamgarh"><option value="Ujjain"><option value="Umaria"><option value="Vidisha">
+            </datalist>
+
+            <div id="advisor-results"></div>
+            <p class="source-note" data-i18n="advisorNote">Crop needs are typical values, not guarantees.</p>
+        </section>
+
+        <!-- SECTION 7: INDIA PRODUCTION (state comparison) -->
+        <section class="panel hidden" id="india-section">
+            <h2 data-i18n="indiaHeading">🇮🇳 Crop Production: India, State by State</h2>
+            <p class="intro" data-i18n="indiaIntro">Pick a crop to see its top three producing states.</p>
+
+            <h3 class="sub" data-i18n="indiaCompareHeading">Compare the top states for one crop</h3>
+            <select id="india-crop" class="filter-select" onchange="renderIndiaBars()"></select>
+            <div class="bars" id="india-bars"></div>
+
+            <h3 class="sub" data-i18n="indiaSummaryHeading">Top 3 producing states for every crop</h3>
+            <div class="table-wrap">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colCrop">Crop</th>
+                            <th data-i18n="colRank1">1st</th>
+                            <th data-i18n="colRank2">2nd</th>
+                            <th data-i18n="colRank3">3rd</th>
+                        </tr>
+                    </thead>
+                    <tbody id="india-table"></tbody>
+                </table>
+            </div>
+
+            <p class="source-note" data-i18n="indiaNote">Values are million tonnes, except cotton and jute (million bales).</p>
+            <p class="source-note" data-i18n="indiaSource">Source</p>
+        </section>
+    </main>
+</div>
+
+<!-- Mobile bottom navigation (built by script) -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Sections"></nav>
+
+<div class="modal-overlay" id="modal" onclick="if(event.target.id==='modal') closeModal()">
+    <div class="modal-box">
+        <div class="modal-close-row">
+            <button type="button" class="btn btn-outline btn-icon" onclick="closeModal()" aria-label="Close">✕</button>
+        </div>
+        <div id="modal-content"></div>
     </div>
-    <div class="ap-custom">
-        <label for="custom-green">Custom primary</label>
-        <input type="color" id="custom-green" value="#1f7a4c" onchange="setCustomAccent(this.value)">
-    </div>
-    <button type="button" class="ap-reset" onclick="resetPalette()">Reset to default</button>
 </div>
 
 <script>
-    function toggleAccentPanel() {
-        document.getElementById('accent-panel').classList.toggle('hidden');
+    let lang = "en";
+    let currentAnimal = "dairy";
+    let advisorBuilt = false;
+    let farmState = {};
+
+    // ---------- PHOTO SETTINGS ----------
+    // Put photos in this folder, next to index.html, named by crop id (e.g. images/wheat.jpg)
+    const PHOTO_FOLDER = "images";
+    const PHOTO_EXT = "jpg";   // change to "png" if your photos are PNG
+
+    function photoSrc(c) {
+        return `${PHOTO_FOLDER}/${c.id}.${PHOTO_EXT}`;
     }
 
-    function setPalette(name, btnEl) {
-        document.documentElement.setAttribute('data-palette', name);
-        // Light-based palettes pair best with light mode unless user picked charcoal-lime
-        if (name === 'charcoal-lime') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-        } else if (name === 'green-white' || name === 'terracotta-sage' || name === 'mustard-olive' || name === 'river-teal' || name === 'berry-orchard') {
-            document.documentElement.setAttribute('data-theme', 'light');
+    const i18n = {
+        en: {
+            navNormal: "Normal Crops", navHort: "Horticulture", navMsp: "Govt Price (MSP)",
+            navBasics: "Agriculture Basics", navAnimal: "Animal Husbandry", navAdvisor: "Farm Advisor", navIndia: "India Production",
+            tagline: "Smart Farm Guide",
+            eyebrow: "Smart farm guide",
+            heroTitle: "Normal Crops & Horticulture Registry",
+            heroDesc: "Search any crop for growing notes, pest control and government MSP ranges.",
+            ctaText: "Explore crops →",
+            chipField: "field crops", chipHort: "horticulture", chipMsp: "MSP & prices", chipAnimal: "livestock", chipIndia: "state data",
+            tabNormal: "🌾 Normal / Field Crops", tabHort: "🍎 Horticulture Crops", tabMsp: "🏛️ Govt Price / MSP Tab",
+            tabBasics: "🌱 Agriculture Basics", tabAnimal: "🐄 Animal Husbandry", tabAdvisor: "🧭 Farm Advisor", tabIndia: "🇮🇳 India Production",
+            allSeasons: "All Seasons", kharif: "Rainy / Kharif", rabi: "Winter / Rabi", zaid: "Summer / Zaid", perennial: "Perennial / Year-round",
+            sKharif: "Kharif", sRabi: "Rabi", sZaid: "Zaid", sPerennial: "Perennial",
+            allSoils: "All Soils",
+            normalHeading: "🌾 Section 1: Normal / Field Crops",
+            hortHeading: "🍎 Section 2: Horticulture Crops (Fruits, Vegetables, Spices & Plantation)",
+            mspHeading: "🏛️ Government Procurement Price (MSP) & Indicative Range",
+            colCrop: "Crop", colSection: "Section", colSeason: "Season", colGovt: "Govt / MSP (₹/q)", colMin: "Min (₹/q)", colMax: "Max (₹/q)",
+            basicsHeading: "🌱 Agriculture Basics",
+            basicsIntro: "Practical farming basics for growers in India.",
+            animalHeading: "🐄 Animal Husbandry: Dairy, Poultry, Goat & More",
+            animalIntro: "Choose an animal to see its breeds, housing, feeding and health basics. National figures are below.",
+            animalDataHeading: "National production",
+            animalTopHeading: "Top producing states",
+            animalCensusHeading: "Livestock census 2019 (million)",
+            colIndicator: "Indicator", col2324: "2023-24", col2425: "2024-25",
+            colSpecies: "Animal / bird", colPopulation: "Population",
+            animalSource: "Sources: Basic Animal Husbandry Statistics 2024 and 2025 (Department of Animal Husbandry & Dairying); 20th Livestock Census 2019. Figures are national; state-wise animal counts are not shown here. This is general guidance, so confirm vaccines and doses with a local veterinarian.",
+            advisorHeading: "🧭 Farm Advisor: which crops suit your land?",
+            advisorIntro: "Enter your village, soil and water details. Crops are ranked by how well they fit typical crop needs. Use a soil test for an accurate pH.",
+            lblDistrict: "District", lblVillage: "Village", lblSoil: "Soil type", lblSeason: "Season",
+            lblIrrigation: "Irrigation availability", lblRainfall: "Rainfall (mm per year)", lblPh: "Soil pH",
+            phHint: "From a soil test (7 is neutral)",
+            districtPh: "Type your district", villagePh: "Type your village",
+            findBtn: "Find suitable crops", resetBtn: "Clear form", chooseOpt: "Choose…",
+            soilBlack: "Black", soilRed: "Red", soilAlluvial: "Alluvial", soilSandy: "Sandy",
+            irrAssured: "Assured (canal / borewell)", irrPartial: "Partial (some seasons)", irrRainfed: "Rainfed only",
+            resultsHeading: "Suggested crops", resultsFor: "Location",
+            matchBest: "Best match", matchGood: "Good match", matchPossible: "Possible",
+            noMatch: "No strong match. Try a soil test, or change the season or irrigation.",
+            checkSoil: "Soil", checkSeason: "Season", checkWater: "Water", checkRain: "Rain", checkPh: "pH",
+            advisorMissing: "Please fill in soil type, season, irrigation, rainfall and pH.",
+            advisorBadPh: "Soil pH must be between 3 and 10.",
+            advisorNote: "Crop needs are typical values, not guarantees. Confirm with your local agriculture office and a soil health card test.",
+            indiaHeading: "🇮🇳 Crop Production: India, State by State",
+            indiaIntro: "Pick a crop to see its top three producing states, or scroll the table for every crop's leaders. Figures are for 2023-24.",
+            indiaCompareHeading: "Compare the top states for one crop",
+            indiaSummaryHeading: "Top 3 producing states for every crop",
+            colRank1: "1st", colRank2: "2nd", colRank3: "3rd",
+            indiaNote: "This page shows only the top three states for each crop, not every state. Values are million tonnes, except cotton and jute (million bales). Percentages are shares of the all-India total.",
+            indiaSource: "Source: Economic Survey of India 2023-24, Statistical Appendix, Table 1.18 (Department of Agriculture & Farmers Welfare).",
+            langBtn: "🌐 हिंदी", themeToLight: "☀️ Light", themeToDark: "🌙 Dark",
+            accentTitle: "Colour combinations", accentCustom: "Custom primary colour", accentReset: "Reset to default",
+            viewGuide: "Full Growing Guide",
+            searchPh: "Search crops (e.g. wheat, fruits)..."
+        },
+        hi: {
+            navNormal: "सामान्य फसलें", navHort: "बागवानी (Horticulture)", navMsp: "सरकारी भाव (MSP)",
+            navBasics: "खेती की मूल बातें", navAnimal: "पशुपालन", navAdvisor: "खेत सलाहकार", navIndia: "भारत उत्पादन",
+            tagline: "स्मार्ट खेती गाइड",
+            eyebrow: "स्मार्ट खेती गाइड",
+            heroTitle: "सामान्य फसल और बागवानी रजिस्ट्री",
+            heroDesc: "किसी भी फसल को खोजें: उगाने की जानकारी, कीट नियंत्रण और सरकारी MSP रेंज।",
+            ctaText: "फसलें देखें →",
+            chipField: "फसलें", chipHort: "बागवानी", chipMsp: "MSP व भाव", chipAnimal: "पशुपालन", chipIndia: "राज्य आँकड़े",
+            tabNormal: "🌾 सामान्य फसलें", tabHort: "🍎 बागवानी फसलें", tabMsp: "🏛️ सरकारी भाव / MSP",
+            tabBasics: "🌱 खेती की मूल बातें", tabAnimal: "🐄 पशुपालन", tabAdvisor: "🧭 खेत सलाहकार", tabIndia: "🇮🇳 भारत उत्पादन",
+            allSeasons: "सभी मौसम", kharif: "बारिश / खरीफ", rabi: "सर्दी / रबी", zaid: "गर्मी / जायद", perennial: "बारहमासी",
+            sKharif: "खरीफ", sRabi: "रबी", sZaid: "जायद", sPerennial: "बारहमासी",
+            allSoils: "सभी मिट्टियाँ",
+            normalHeading: "🌾 सेक्शन 1: सामान्य / मैदानी फसलें",
+            hortHeading: "🍎 सेक्शन 2: बागवानी फसलें (फल, सब्ज़ियाँ, मसाले व बागान)",
+            mspHeading: "🏛️ सरकारी खरीद मूल्य (MSP) और रेंज",
+            colCrop: "फसल", colSection: "सेक्शन", colSeason: "मौसम", colGovt: "सरकारी / MSP (₹/q)", colMin: "न्यूनतम (₹/q)", colMax: "अधिकतम (₹/q)",
+            basicsHeading: "🌱 खेती की मूल बातें",
+            basicsIntro: "भारत में किसानों के लिए व्यावहारिक खेती की बुनियादी जानकारी।",
+            animalHeading: "🐄 पशुपालन: डेयरी, मुर्गी पालन, बकरी और अन्य",
+            animalIntro: "कोई पशु चुनें और उसकी नस्लें, आवास, चारा और स्वास्थ्य की बुनियादी जानकारी देखें। राष्ट्रीय आँकड़े नीचे हैं।",
+            animalDataHeading: "राष्ट्रीय उत्पादन",
+            animalTopHeading: "शीर्ष उत्पादक राज्य",
+            animalCensusHeading: "पशुगणना 2019 (मिलियन में)",
+            colIndicator: "सूचक", col2324: "2023-24", col2425: "2024-25",
+            colSpecies: "पशु / पक्षी", colPopulation: "संख्या",
+            animalSource: "स्रोत: मूलभूत पशुपालन सांख्यिकी 2024 और 2025 (पशुपालन एवं डेयरी विभाग); 20वीं पशुगणना 2019। आँकड़े राष्ट्रीय हैं; राज्यवार पशु संख्या यहाँ नहीं दिखाई गई है। यह सामान्य मार्गदर्शन है, टीके और खुराक की पुष्टि स्थानीय पशु चिकित्सक से करें।",
+            advisorHeading: "🧭 खेत सलाहकार: आपकी ज़मीन पर कौन-सी फसल ठीक है?",
+            advisorIntro: "अपने गाँव, मिट्टी और सिंचाई की जानकारी भरें। फसलें विशिष्ट फसल-ज़रूरतों के आधार पर उनके अनुकूल होने के क्रम में दिखाई जाती हैं। सटीक pH के लिए मृदा परीक्षण करवाएँ।",
+            lblDistrict: "ज़िला", lblVillage: "गाँव", lblSoil: "मिट्टी का प्रकार", lblSeason: "मौसम",
+            lblIrrigation: "सिंचाई की उपलब्धता", lblRainfall: "वर्षा (मिमी प्रति वर्ष)", lblPh: "मिट्टी का pH",
+            phHint: "मृदा परीक्षण से (7 उदासीन है)",
+            districtPh: "अपना ज़िला लिखें", villagePh: "अपना गाँव लिखें",
+            findBtn: "उपयुक्त फसलें खोजें", resetBtn: "फ़ॉर्म साफ करें", chooseOpt: "चुनें…",
+            soilBlack: "काली", soilRed: "लाल", soilAlluvial: "जलोढ़", soilSandy: "रेतीली",
+            irrAssured: "निश्चित (नहर / बोरवेल)", irrPartial: "आंशिक (कुछ मौसम में)", irrRainfed: "केवल वर्षा आधारित",
+            resultsHeading: "सुझाई गई फसलें", resultsFor: "स्थान",
+            matchBest: "सबसे उपयुक्त", matchGood: "अच्छा मेल", matchPossible: "संभव",
+            noMatch: "कोई मज़बूत मेल नहीं मिला। मृदा परीक्षण करें, या मौसम या सिंचाई बदलकर देखें।",
+            checkSoil: "मिट्टी", checkSeason: "मौसम", checkWater: "पानी", checkRain: "वर्षा", checkPh: "pH",
+            advisorMissing: "कृपया मिट्टी, मौसम, सिंचाई, वर्षा और pH भरें।",
+            advisorBadPh: "मिट्टी का pH 3 और 10 के बीच होना चाहिए।",
+            advisorNote: "फसल की ज़रूरतें सामान्य मान हैं, गारंटी नहीं। अपने कृषि कार्यालय और मृदा स्वास्थ्य कार्ड की जाँच से पुष्टि करें।",
+            indiaHeading: "🇮🇳 फसल उत्पादन: भारत, राज्यवार",
+            indiaIntro: "कोई फसल चुनें और उसके शीर्ष तीन उत्पादक राज्य देखें, या तालिका में सभी फसलों के अग्रणी राज्य देखें। आँकड़े 2023-24 के हैं।",
+            indiaCompareHeading: "एक फसल के शीर्ष राज्यों की तुलना",
+            indiaSummaryHeading: "हर फसल के शीर्ष 3 उत्पादक राज्य",
+            colRank1: "पहला", colRank2: "दूसरा", colRank3: "तीसरा",
+            indiaNote: "यह पेज हर फसल के केवल शीर्ष तीन राज्य दिखाता है, सभी राज्य नहीं। मान मिलियन टन में हैं, सिवाय कपास और जूट के (मिलियन गांठ)। प्रतिशत अखिल भारतीय कुल का हिस्सा है।",
+            indiaSource: "स्रोत: आर्थिक सर्वेक्षण भारत 2023-24, सांख्यिकीय परिशिष्ट, तालिका 1.18 (कृषि एवं किसान कल्याण विभाग)।",
+            langBtn: "🌐 English", themeToLight: "☀️ लाइट", themeToDark: "🌙 डार्क",
+            accentTitle: "रंग संयोजन", accentCustom: "अपना मुख्य रंग", accentReset: "डिफ़ॉल्ट पर लौटें",
+            viewGuide: "पूरी जानकारी देखें",
+            searchPh: "फसल खोजें (जैसे गेहूँ, फल)..."
         }
-        document.querySelectorAll('#palette-swatches .sw').forEach(el => el.classList.remove('active'));
-        if (btnEl) btnEl.classList.add('active');
-        try { localStorage.setItem('devagro_palette', name); } catch (e) {}
+    };
+
+    const SEASON_KEY = { kharif: "sKharif", rabi: "sRabi", zaid: "sZaid", perennial: "sPerennial" };
+
+    // Bottom navigation for phones (order = swipe order)
+    const NAV = [
+        { id: "normal-section",      icon: "🌾", en: "Normal",    hi: "सामान्य" },
+        { id: "horticulture-section", icon: "🍎", en: "Horti",     hi: "बागवानी" },
+        { id: "msp-section",         icon: "🏛️", en: "MSP",       hi: "MSP" },
+        { id: "basics-section",      icon: "🌱", en: "Basics",    hi: "मूल बातें" },
+        { id: "animal-section",      icon: "🐄", en: "Livestock", hi: "पशुपालन" },
+        { id: "advisor-section",     icon: "🧭", en: "Advisor",   hi: "सलाहकार" },
+        { id: "india-section",       icon: "🇮🇳", en: "India",     hi: "भारत" }
+    ];
+
+    // ---------- COLOUR COMBINATIONS ----------
+    // primary = main green/colour, accent = gold/earth highlight, bg/card/text/border = light-mode surfaces.
+    // Dark mode keeps the same primary and accent, with a dark surface.
+    const PALETTES = [
+        { key:"green",  en:"Green & White",   hi:"हरा और सफ़ेद",     primary:"#2e7d32", accent:"#b7862b", bg:"#f5f8f2", card:"#ffffff", text:"#1f2a1f", border:"#d6e3cf" },
+        { key:"mint",   en:"Mint & White",    hi:"पुदीना और सफ़ेद",  primary:"#00796b", accent:"#c9a227", bg:"#f2faf8", card:"#ffffff", text:"#17302b", border:"#cbe6df" },
+        { key:"earth",  en:"Earth & Cream",   hi:"मिट्टी और क्रीम",  primary:"#6d4c2f", accent:"#b7862b", bg:"#faf5ea", card:"#fffdf7", text:"#2e2418", border:"#e6d9c0" },
+        { key:"olive",  en:"Olive & Ivory",   hi:"जैतून और आइवरी",   primary:"#5f7a22", accent:"#c08a2e", bg:"#f8f8ee", card:"#fffff7", text:"#2a2e18", border:"#dfe2c4" },
+        { key:"wheat",  en:"Wheat & White",   hi:"गेहूँ और सफ़ेद",   primary:"#9a6b1f", accent:"#2e7d32", bg:"#fdf8ec", card:"#ffffff", text:"#2e2410", border:"#ecdcb8" },
+        { key:"sage",   en:"Sage & Clay",     hi:"सेज और मिट्टी",    primary:"#5f7d5a", accent:"#a0522d", bg:"#f5f2ec", card:"#fffdf9", text:"#2b2a24", border:"#e2dccf" }
+    ];
+
+    let currentPalette = { key: "green", hex: null };
+
+    const cropRegistry = [
+        // --- NORMAL / FIELD CROPS (18) ---
+        { id:"wheat", section:"normal", category:"Cereal", icon:"🌾", en:"Wheat", hi:"गेहूँ", season:"rabi", soils:["black","alluvial"], msp:2425, min:2250, max:2780, pest:"Propiconazole (rust), Imidacloprid (aphids)" },
+        { id:"rice", section:"normal", category:"Cereal", icon:"🌾", en:"Rice (Paddy)", hi:"धान", season:"kharif", soils:["alluvial","red","laterite"], msp:2300, min:2050, max:2750, pest:"Cartap Hydrochloride / Chlorantraniliprole" },
+        { id:"maize", section:"normal", category:"Cereal", icon:"🌽", en:"Maize", hi:"मक्का", season:"kharif", soils:["black","alluvial","red","mountain"], msp:2225, min:1900, max:2650, pest:"Neem oil / Spinetoram (Fall Armyworm)" },
+        { id:"bajra", section:"normal", category:"Millet", icon:"🌾", en:"Pearl Millet (Bajra)", hi:"बाजरा", season:"kharif", soils:["sandy","red","black"], msp:2625, min:2150, max:2950, pest:"Seed treatment + Mancozeb if downy mildew" },
+        { id:"jowar", section:"normal", category:"Millet", icon:"🌾", en:"Sorghum (Jowar)", hi:"ज्वार", season:"kharif", soils:["black","red"], msp:3371, min:2900, max:3800, pest:"Neem-based spray for shoot fly" },
+        { id:"ragi", section:"normal", category:"Millet", icon:"🌾", en:"Finger Millet (Ragi)", hi:"रागी / मंडुआ", season:"kharif", soils:["red","laterite","mountain"], msp:4290, min:3600, max:4700, pest:"Blast-resistant seed + Tricyclazole if needed" },
+        { id:"barley", section:"normal", category:"Cereal", icon:"🌾", en:"Barley", hi:"जौ", season:"rabi", soils:["alluvial","sandy","mountain"], msp:1980, min:1750, max:2350, pest:"Propiconazole for stripe rust" },
+        { id:"soybean", section:"normal", category:"Oilseed", icon:"🌱", en:"Soybean", hi:"सोयाबीन", season:"kharif", soils:["black","alluvial"], msp:4892, min:4200, max:5400, pest:"Emamectin Benzoate / Neem oil" },
+        { id:"cotton", section:"normal", category:"Fibre", icon:"🌿", en:"Cotton", hi:"कपास", season:"kharif", soils:["black","red"], msp:7121, min:6400, max:7900, pest:"Pheromone traps, Profenofos / Spinosad" },
+        { id:"pigeonpea", section:"normal", category:"Pulse", icon:"🫘", en:"Pigeon Pea (Tur)", hi:"अरहर", season:"kharif", soils:["black","red","alluvial"], msp:7550, min:6900, max:9200, pest:"Indoxacarb / Neem extract for pod borer" },
+        { id:"chickpea", section:"normal", category:"Pulse", icon:"🫘", en:"Chickpea (Chana)", hi:"चना", season:"rabi", soils:["black","alluvial"], msp:5650, min:5100, max:6600, pest:"Bird perches, Emamectin Benzoate" },
+        { id:"mustard", section:"normal", category:"Oilseed", icon:"🌼", en:"Mustard", hi:"सरसों", season:"rabi", soils:["alluvial","sandy","black"], msp:5950, min:5300, max:6500, pest:"Thiamethoxam / Neem oil for aphids" },
+        { id:"groundnut", section:"normal", category:"Oilseed", icon:"🥜", en:"Groundnut", hi:"मूंगफली", season:"kharif", soils:["red","sandy","black"], msp:6783, min:5600, max:7400, pest:"Mancozeb/Carbendazim for Tikka spot" },
+        { id:"moong", section:"normal", category:"Pulse", icon:"🫛", en:"Summer Moong", hi:"ग्रीष्म मूंग", season:"zaid", soils:["black","alluvial","sandy"], msp:8682, min:7600, max:9600, pest:"Neem oil / Dimethoate for whitefly" },
+        { id:"urad", section:"normal", category:"Pulse", icon:"🫘", en:"Black Gram (Urad)", hi:"उड़द", season:"kharif", soils:["black","alluvial"], msp:7400, min:6700, max:8900, pest:"Vector control for YMV + Neem oil" },
+        { id:"sunflower", section:"normal", category:"Oilseed", icon:"🌻", en:"Sunflower", hi:"सूरजमुखी", season:"zaid", soils:["black","red","alluvial"], msp:7280, min:5900, max:7800, pest:"Capitulum borer management + Neem" },
+        { id:"sesame", section:"normal", category:"Oilseed", icon:"⚪", en:"Sesame (Til)", hi:"तिल", season:"zaid", soils:["sandy","red","black"], msp:9267, min:8500, max:11800, pest:"Leaf webber control with Neem/BT" },
+        { id:"sugarcane", section:"normal", category:"Cash Crop", icon:"🎋", en:"Sugarcane", hi:"गन्ना", season:"perennial", soils:["alluvial","black"], msp:340, min:315, max:410, pest:"Trichogramma cards + Chlorantraniliprole" },
+
+        // --- HORTICULTURE CROPS (18) ---
+        { id:"onion", section:"horticulture", category:"Vegetable", icon:"🧅", en:"Onion", hi:"प्याज", season:"rabi", soils:["black","alluvial"], msp:0, min:900, max:3800, pest:"Mancozeb (purple blotch), Thrips spray" },
+        { id:"potato", section:"horticulture", category:"Vegetable", icon:"🥔", en:"Potato", hi:"आलू", season:"rabi", soils:["alluvial","mountain"], msp:0, min:800, max:2600, pest:"Mancozeb/Metalaxyl for late blight" },
+        { id:"tomato", section:"horticulture", category:"Vegetable", icon:"🍅", en:"Tomato", hi:"टमाटर", season:"rabi", soils:["red","black","alluvial"], msp:0, min:700, max:4500, pest:"Pheromone traps, Spinosad (fruit borer)" },
+        { id:"chilli", section:"horticulture", category:"Spice", icon:"🌶️", en:"Green/Red Chilli", hi:"मिर्च", season:"kharif", soils:["black","red"], msp:0, min:3500, max:18000, pest:"Sticky traps, Neem oil for mites/thrips" },
+        { id:"garlic", section:"horticulture", category:"Spice", icon:"🧄", en:"Garlic", hi:"लहसुन", season:"rabi", soils:["black","alluvial"], msp:0, min:4500, max:22000, pest:"Sulfur/Mancozeb for fungal leaf spots" },
+        { id:"turmeric", section:"horticulture", category:"Spice", icon:"🟡", en:"Turmeric", hi:"हल्दी", season:"kharif", soils:["red","alluvial","black"], msp:0, min:8500, max:19500, pest:"Rhizome treatment + Carbendazim" },
+        { id:"ginger", section:"horticulture", category:"Spice", icon:"🫚", en:"Ginger", hi:"अदरक", season:"kharif", soils:["laterite","mountain","red"], msp:0, min:5000, max:16000, pest:"Drainage + Trichoderma for soft rot" },
+        { id:"coriander", section:"horticulture", category:"Spice", icon:"🌿", en:"Coriander Seed", hi:"धनिया", season:"rabi", soils:["black","alluvial"], msp:0, min:5500, max:9800, pest:"Powdery mildew sulfur dust/spray" },
+        { id:"banana", section:"horticulture", category:"Fruit", icon:"🍌", en:"Banana", hi:"केला", season:"perennial", soils:["alluvial","black","laterite"], msp:0, min:1100, max:2800, pest:"Tissue culture suckers, Sigatoka control" },
+        { id:"mango", section:"horticulture", category:"Fruit", icon:"🥭", en:"Mango", hi:"आम", season:"perennial", soils:["alluvial","laterite","red"], msp:0, min:2500, max:9500, pest:"Fruit fly traps, Imidacloprid (hoppers)" },
+        { id:"guava", section:"horticulture", category:"Fruit", icon:"🍈", en:"Guava", hi:"अमरूद", season:"perennial", soils:["alluvial","black","red"], msp:0, min:1400, max:4200, pest:"Bagging fruits + Methyl eugenol traps" },
+        { id:"pomegranate", section:"horticulture", category:"Fruit", icon:"🍎", en:"Pomegranate", hi:"अनार", season:"perennial", soils:["black","sandy","red"], msp:0, min:4500, max:12500, pest:"Bacterial blight sanitation + Copper spray" },
+        { id:"papaya", section:"horticulture", category:"Fruit", icon:"🥭", en:"Papaya", hi:"पपीता", season:"perennial", soils:["alluvial","red"], msp:0, min:900, max:2400, pest:"Mealybug & viral vector control" },
+        { id:"citrus", section:"horticulture", category:"Fruit", icon:"🍊", en:"Orange / Citrus", hi:"संतरा", season:"perennial", soils:["black","laterite"], msp:0, min:2200, max:6200, pest:"Psylla control + Bordeaux mixture" },
+        { id:"apple", section:"horticulture", category:"Fruit", icon:"🍏", en:"Apple", hi:"सेब", season:"perennial", soils:["mountain"], msp:0, min:4500, max:12000, pest:"Scab fungicide schedule + pruning" },
+        { id:"brinjal", section:"horticulture", category:"Vegetable", icon:"🍆", en:"Brinjal", hi:"बैंगन", season:"kharif", soils:["alluvial","red","black"], msp:0, min:800, max:3000, pest:"Shoot & fruit borer traps + BT spray" },
+        { id:"okra", section:"horticulture", category:"Vegetable", icon:"🥬", en:"Okra (Bhindi)", hi:"भिंडी", season:"zaid", soils:["alluvial","black"], msp:0, min:1200, max:3800, pest:"YVMV resistant seed + Neem oil" },
+        { id:"tea", section:"horticulture", category:"Plantation", icon:"🍵", en:"Tea", hi:"चाय", season:"perennial", soils:["laterite","mountain"], msp:0, min:14000, max:28000, pest:"Organic neem sprays & regular pruning" }
+    ];
+
+    // ---------- FARM ADVISOR: typical crop needs ----------
+    // water: "low" | "medium" | "high"   rain: 0 = under 600 mm, 1 = 600-1000 mm, 2 = over 1000 mm
+    // ph: typical [min, max] soil pH range. These are general values, not guarantees.
+    const REQ = {
+        wheat:{water:"medium",rain:0,ph:[6.0,7.5]},     rice:{water:"high",rain:2,ph:[5.0,7.5]},
+        maize:{water:"medium",rain:1,ph:[5.8,7.5]},      bajra:{water:"low",rain:0,ph:[6.5,8.0]},
+        jowar:{water:"low",rain:1,ph:[6.0,8.5]},         ragi:{water:"low",rain:1,ph:[5.0,7.0]},
+        barley:{water:"low",rain:0,ph:[6.5,8.0]},        soybean:{water:"low",rain:1,ph:[6.0,7.0]},
+        cotton:{water:"medium",rain:1,ph:[6.0,8.0]},     pigeonpea:{water:"low",rain:1,ph:[6.0,7.5]},
+        chickpea:{water:"low",rain:0,ph:[6.0,7.5]},      mustard:{water:"low",rain:0,ph:[6.0,7.5]},
+        groundnut:{water:"low",rain:1,ph:[5.5,7.0]},     moong:{water:"medium",rain:1,ph:[6.2,7.2]},
+        urad:{water:"low",rain:1,ph:[6.0,7.5]},          sunflower:{water:"low",rain:0,ph:[6.0,8.0]},
+        sesame:{water:"low",rain:0,ph:[5.5,8.0]},        sugarcane:{water:"high",rain:2,ph:[6.0,7.5]},
+        onion:{water:"medium",rain:0,ph:[6.0,7.5]},      potato:{water:"high",rain:1,ph:[5.2,6.5]},
+        tomato:{water:"medium",rain:1,ph:[6.0,7.0]},     chilli:{water:"medium",rain:1,ph:[6.0,7.0]},
+        garlic:{water:"medium",rain:0,ph:[6.0,7.0]},     turmeric:{water:"high",rain:2,ph:[5.5,7.5]},
+        ginger:{water:"high",rain:2,ph:[5.5,6.5]},       coriander:{water:"low",rain:0,ph:[6.5,7.5]},
+        banana:{water:"high",rain:2,ph:[6.0,7.5]},       mango:{water:"low",rain:1,ph:[5.5,7.5]},
+        guava:{water:"low",rain:1,ph:[6.0,7.5]},         pomegranate:{water:"low",rain:0,ph:[6.5,7.5]},
+        papaya:{water:"medium",rain:1,ph:[6.0,7.0]},     citrus:{water:"medium",rain:1,ph:[6.0,7.5]},
+        apple:{water:"medium",rain:1,ph:[6.0,7.0]},      brinjal:{water:"medium",rain:1,ph:[5.5,6.8]},
+        okra:{water:"medium",rain:1,ph:[6.0,7.0]},       tea:{water:"high",rain:2,ph:[4.5,6.0]}
+    };
+    const MAX_PART = { soil:3, season:3, water:2, rain:2, ph:2 };   // total = 12
+
+    // ---------- AGRICULTURE BASICS (general information) ----------
+    const BASICS = [
+        { icon:"🌱",
+          en:{ t:"What is agriculture?", d:"Agriculture is growing crops and raising animals for food, fibre and fuel. It supports most rural livelihoods in India." },
+          hi:{ t:"खेती क्या है?", d:"खेती का मतलब है भोजन, रेशे और ईंधन के लिए फसल उगाना और पशुपालन करना। भारत में ग्रामीण आजीविका का बड़ा हिस्सा इसी पर टिका है।" } },
+        { icon:"🗓️",
+          en:{ t:"Three farming seasons", d:"Kharif (monsoon, sown June–July): rice, soybean, maize, cotton, groundnut. Rabi (winter, sown Oct–Nov): wheat, mustard, chickpea, barley. Zaid (short summer, Mar–Jun): moong, cucumber, watermelon, vegetables." },
+          hi:{ t:"खेती के तीन मौसम", d:"खरीफ (मानसून, जून–जुलाई में बुवाई): धान, सोयाबीन, मक्का, कपास, मूंगफली। रबी (सर्दी, अक्टूबर–नवंबर में बुवाई): गेहूँ, सरसों, चना, जौ। जायद (छोटी गर्मी, मार्च–जून): मूंग, खीरा, तरबूज, सब्ज़ियाँ।" } },
+        { icon:"🧪",
+          en:{ t:"Test your soil", d:"Check soil pH and nutrients before each major season. The government Soil Health Card scheme offers soil testing through agriculture offices." },
+          hi:{ t:"मिट्टी की जाँच करें", d:"हर मुख्य मौसम से पहले मिट्टी की pH और पोषक तत्वों की जाँच कराएँ। सरकार की मृदा स्वास्थ्य कार्ड (Soil Health Card) योजना कृषि कार्यालय के माध्यम से मिट्टी जाँच की सुविधा देती है।" } },
+        { icon:"💧",
+          en:{ t:"Save water", d:"Drip and sprinkler irrigation use far less water than flood irrigation. Mulching keeps the soil moist and reduces weeds." },
+          hi:{ t:"पानी बचाएँ", d:"ड्रिप और स्प्रिंकलर सिंचाई में फ्लड सिंचाई से बहुत कम पानी लगता है। मल्चिंग से मिट्टी में नमी बनी रहती है और खरपतवार कम होते हैं।" } },
+        { icon:"🔄",
+          en:{ t:"Rotate your crops", d:"Alternate cereals with legumes such as pulses. Legumes add nitrogen to the soil and break pest cycles." },
+          hi:{ t:"फसल चक्र अपनाएँ", d:"अनाज और दलहन की फसलें बदल-बदल कर बोएँ। दलहन मिट्टी में नाइट्रोजन बढ़ाती है और कीटों का चक्र तोड़ती है।" } },
+        { icon:"🐞",
+          en:{ t:"Integrated pest management", d:"Check fields regularly, use traps and natural predators first, and spray chemicals only when pest levels cross the safe limit." },
+          hi:{ t:"एकीकृत कीट प्रबंधन (IPM)", d:"खेत की नियमित जाँच करें, पहले ट्रैप और प्राकृतिक शत्रु कीटों का उपयोग करें, और रसायन तभी छिड़कें जब कीटों की संख्या सीमा पार कर जाए।" } },
+        { icon:"♻️",
+          en:{ t:"Add organic matter", d:"Compost, farmyard manure and green manure feed the soil and help it hold water." },
+          hi:{ t:"जैविक खाद डालें", d:"कम्पोस्ट, गोबर खाद और हरी खाद मिट्टी को पोषण देती है और उसकी पानी रोकने की क्षमता बढ़ाती है।" } },
+        { icon:"🏛️",
+          en:{ t:"What MSP means", d:"MSP (Minimum Support Price) is the price the government announces before each season for notified crops. It is a floor price, not a guaranteed sale price in every market." },
+          hi:{ t:"MSP का मतलब", d:"MSP (न्यूनतम समर्थन मूल्य) वह कीमत है जिसकी घोषणा सरकार हर मौसम से पहले अधिसूचित फसलों के लिए करती है। यह न्यूनतम मूल्य है, हर मंडी में बिक्री की गारंटी नहीं।" } }
+    ];
+
+    // ---------- ANIMAL HUSBANDRY ----------
+    // Facts: BAHS 2024/2025 (DAHD) and 20th Livestock Census 2019.
+    // Care notes are general guidance; confirm vaccines and doses with a local vet.
+    const ANIMALS = [
+        { id:"dairy", icon:"🐄", en:"Dairy", hi:"डेयरी",
+          summary:{
+              en:"India is the world's largest milk producer. Dairy gives farmers a steady income every month, and milk can be sold to a cooperative or a local dairy.",
+              hi:"भारत दुनिया का सबसे बड़ा दूध उत्पादक देश है। डेयरी से किसानों को हर महीने नियमित आमदनी होती है, और दूध सहकारी समिति या स्थानीय डेयरी को बेचा जा सकता है।" },
+          facts:[
+              { v_en:"239.3 million t", v_hi:"239.3 मिलियन टन", en:"Milk, 2023-24", hi:"दूध, 2023-24" },
+              { v_en:"247.87 million t", v_hi:"247.87 मिलियन टन", en:"Milk, 2024-25", hi:"दूध, 2024-25" },
+              { v_en:"485 g a day", v_hi:"485 ग्राम रोज़", en:"Milk per person, 2024-25", hi:"प्रति व्यक्ति दूध, 2024-25" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Indigenous cows: Gir (Gujarat), Sahiwal, Red Sindhi, Tharparkar. They are hardy and disease-resistant.",
+                       "Buffaloes: Murrah (Haryana), Mehsana (Gujarat), Nili-Ravi (Punjab). Buffalo milk is richer in fat.",
+                       "Housing: keep the shed dry, airy and well drained, with shade in summer and bedding changed regularly."],
+                    hi:["देसी गायें: गिर (गुजरात), साहीवाल, रेड सिंधी, थारपारकर। ये सख्त और रोग-प्रतिरोधी होती हैं।",
+                       "भैंसें: मुर्रा (हरियाणा), मेहसाणा (गुजरात), नीली-रावी (पंजाब)। भैंस के दूध में वसा अधिक होती है।",
+                       "आवास: शेड सूखा, हवादार और अच्छी ढलान वाला हो। गर्मी में छाँव रखें और बिछावन नियमित बदलें।"] } },
+              { title:{ en:"Feeding and milking", hi:"चारा और दूध दोहना" },
+                items:{
+                    en:["Feed green fodder, dry fodder and concentrate (grain and oilcake) in a balanced way. Give more concentrate as milk yield rises.",
+                       "Always give clean water and a mineral mixture.",
+                       "Milk at the same times every day, wash the udder and your hands first, and cool the milk quickly."],
+                    hi:["हरा चारा, सूखा चारा और दाना (अनाज व खली) संतुलित मात्रा में दें। दूध बढ़ने पर दाना बढ़ाएँ।",
+                       "हमेशा साफ पानी और मिनरल मिक्सचर दें।",
+                       "रोज़ एक ही समय पर दूध निकालें, पहले थन और हाथ धोएँ, और दूध को जल्दी ठंडा करें।"] } },
+              { title:{ en:"Health and records", hi:"स्वास्थ्य और रिकॉर्ड" },
+                items:{
+                    en:["Vaccinate against foot-and-mouth disease (FMD), Haemorrhagic Septicaemia (HS) and Black Quarter (BQ) on your vet's schedule.",
+                       "A hot, swollen or painful udder, or clotted milk, can mean mastitis. Call a vet quickly.",
+                       "Keep records of milk per animal, feed cost and breeding dates. This shows which animals earn their keep."],
+                    hi:["खुरपका-मुंहपका (FMD), गलघोंटू (HS) और लंगड़ा बुखार (BQ) का टीका पशु चिकित्सक के बताए समय पर लगवाएँ।",
+                       "थन गर्म, सूजा या दर्द वाला हो, या दूध में थक्के हों, तो यह मास्टाइटिस हो सकता है। तुरंत डॉक्टर को दिखाएँ।",
+                       "हर पशु का दूध, चारे का खर्च और गर्भाधान की तारीख लिखें। इससे पता चलता है कि कौन-सा पशु फायदेमंद है।"] } }
+          ]
+        },
+        { id:"poultry", icon:"🐔", en:"Poultry", hi:"मुर्गी पालन",
+          summary:{
+              en:"Poultry is the fastest way to produce eggs and meat. Layers produce eggs, and broilers reach market weight in about 5 to 7 weeks.",
+              hi:"मुर्गी पालन अंडा और मांस पैदा करने का सबसे तेज़ तरीका है। लेयर मुर्गी अंडे देती है, और ब्रॉयलर लगभग 5 से 7 हफ्तों में बिक्री लायक हो जाता है।" },
+          facts:[
+              { v_en:"149.11 billion", v_hi:"149.11 अरब", en:"Eggs, 2024-25", hi:"अंडे, 2024-25" },
+              { v_en:"106 a year", v_hi:"106 प्रति वर्ष", en:"Eggs per person", hi:"प्रति व्यक्ति अंडे" },
+              { v_en:"851.81 million", v_hi:"851.81 मिलियन", en:"Poultry birds, 2019 census", hi:"पोल्ट्री पक्षी, 2019 जनगणना" }
+          ],
+          sections:[
+              { title:{ en:"Types and housing", hi:"प्रकार और आवास" },
+                items:{
+                    en:["Layers (egg birds) and broilers (meat birds) need different feed and care. Desi breeds such as Kadaknath and Aseel often sell at higher prices.",
+                       "Broilers: keep about 8 to 10 birds per square metre, and fewer in hot weather.",
+                       "The house must be dry and well ventilated. Replace litter (rice husk, wood shavings) when it gets wet."],
+                    hi:["लेयर (अंडा देने वाली) और ब्रॉयलर (मांस वाली) मुर्गियों का चारा और प्रबंधन अलग होता है। कड़कनाथ और असील जैसी देसी नस्लें अक्सर ऊँचे दाम पर बिकती हैं।",
+                       "ब्रॉयलर के लिए लगभग 8 से 10 पक्षी प्रति वर्ग मीटर रखें, गर्मी में कम।",
+                       "घर सूखा और हवादार हो। बिछावन (धान की भूसी, लकड़ी का बुरादा) गीला होने पर बदलें।"] } },
+              { title:{ en:"Feeding and brooding", hi:"चारा और ब्रूडिंग" },
+                items:{
+                    en:["Use the right feed for each stage: starter, grower and finisher for broilers, and layer feed with calcium for strong shells.",
+                       "Chicks need heat in week one, usually about 32 to 35°C, lowered slowly each week.",
+                       "Clean water must always be available. Check feed and water every day."],
+                    hi:["हर अवस्था का सही चारा दें: ब्रॉयलर के लिए स्टार्टर, ग्रोवर और फिनिशर; लेयर के लिए कैल्शियम वाला चारा, ताकि अंडे का छिलका मज़बूत रहे।",
+                       "चूज़ों को पहले हफ्ते में गर्मी चाहिए, आमतौर पर 32 से 35°C, जिसे हर हफ्ते धीरे-धीरे घटाएँ।",
+                       "साफ पानी हमेशा उपलब्ध रहे। रोज़ चारा और पानी जाँचें।"] } },
+              { title:{ en:"Health and biosecurity", hi:"स्वास्थ्य और जैव-सुरक्षा" },
+                items:{
+                    en:["Vaccinate on schedule as your vet advises: Marek's (day-old chicks), Ranikhet (Newcastle), Gumboro (IBD) and fowl pox.",
+                       "Biosecurity: limit visitors, keep a footbath at the gate, and keep wild birds away from feed and water.",
+                       "Track feed conversion, mortality and sale price per bird. Feed is usually the biggest cost in poultry."],
+                    hi:["पशु चिकित्सक की सलाह से समय पर टीके लगवाएँ: मेरेक्स (एक दिन के चूज़े), रानीखेत (न्यूकैसल), गम्बोरो (IBD) और फाउल पॉक्स।",
+                       "जैव-सुरक्षा: बाहरी लोगों को सीमित रखें, गेट पर फुट-बाथ रखें, और जंगली पक्षियों को चारे-पानी से दूर रखें।",
+                       "फीड कन्वर्ज़न, मृत्यु दर और प्रति पक्षी बिक्री भाव का हिसाब रखें। मुर्गी पालन में आमतौर पर सबसे बड़ा खर्च चारे का होता है।"] } }
+          ]
+        },
+        { id:"goat", icon:"🐐", en:"Goat", hi:"बकरी पालन",
+          summary:{
+              en:"Goats are often called the poor farmer's cow. They need little space, eat a wide range of plants, breed well and suit small and landless families.",
+              hi:"बकरी को अक्सर गरीब किसान की गाय कहा जाता है। इसे कम जगह चाहिए, यह कई तरह की पत्तियाँ खाती है, जल्दी बढ़ती है और छोटे व भूमिहीन परिवारों के लिए उपयुक्त है।" },
+          facts:[
+              { v_en:"148.88 million", v_hi:"148.88 मिलियन", en:"Goats, 2019 census", hi:"बकरियाँ, 2019 जनगणना" },
+              { v_en:"+10.1%", v_hi:"+10.1%", en:"Growth since 2012", hi:"2012 से वृद्धि" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Breeds: Jamunapari (Uttar Pradesh, Madhya Pradesh), Barbari (Rajasthan, Uttar Pradesh), Sirohi (Rajasthan), Beetal (Punjab), Black Bengal (West Bengal, Odisha, Bihar; meat-type).",
+                       "A raised slatted floor keeps goats dry and reduces worm problems. Give each adult about 1 to 1.5 square metres indoors.",
+                       "Protect them from rain, wind and heat, and keep bedding clean and dry."],
+                    hi:["नस्लें: जमुनापारी (उत्तर प्रदेश, मध्य प्रदेश), बरबरी (राजस्थान, उत्तर प्रदेश), सिरोही (राजस्थान), बीटल (पंजाब), ब्लैक बंगाल (पश्चिम बंगाल, ओडिशा, बिहार; मांस के लिए)।",
+                       "ऊँचे जाली वाले फर्श से बकरियाँ सूखी रहती हैं और कीड़े कम होते हैं। हर बड़ी बकरी को अंदर लगभग 1 से 1.5 वर्ग मीटर जगह दें।",
+                       "बारिश, हवा और गर्मी से बचाव करें, और बिछावन साफ व सूखा रखें।"] } },
+              { title:{ en:"Feeding", hi:"चारा" },
+                items:{
+                    en:["Goats browse leaves, shrubs and grass. Give green fodder, dry fodder, a little concentrate and a mineral block.",
+                       "Avoid mouldy feed and wet grass, which can cause bloating and digestive trouble.",
+                       "Always give clean water. Goats drink less when water is dirty."],
+                    hi:["बकरियाँ पत्तियाँ, झाड़ियाँ और घास चरती हैं। हरा चारा, सूखा चारा, थोड़ा दाना और मिनरल ब्लॉक दें।",
+                       "फफूंद लगा चारा और गीली घास न दें, इससे पेट फूलना और पाचन की समस्या हो सकती है।",
+                       "हमेशा साफ पानी दें; गंदा पानी हो तो बकरियाँ कम पीती हैं।"] } },
+              { title:{ en:"Health and breeding", hi:"स्वास्थ्य और प्रजनन" },
+                items:{
+                    en:["Deworm regularly, because worms are a major cause of loss in goats. Vaccinate against PPR (peste des petits ruminants), enterotoxemia and FMD as your vet advises.",
+                       "Watch for diarrhoea, weight loss, a rough coat or swelling under the jaw, and call a vet early.",
+                       "Kids are born about 5 months after mating. Keep breeding records and separate young males from females."],
+                    hi:["नियमित कृमिनाशक दवा दें, क्योंकि कीड़े बकरियों में नुकसान का बड़ा कारण हैं। PPR (पेस्ट डेस पेटिट्स रुमिनेंट्स), एंटरोटॉक्सीमिया और FMD के टीके पशु चिकित्सक की सलाह से लगवाएँ।",
+                       "दस्त, वज़न घटना, बाल सूखे होना या जबड़े के नीचे सूजन दिखे तो जल्दी पशु चिकित्सक को दिखाएँ।",
+                       "बच्चे (किड्स) लगभग 5 महीने के गर्भ के बाद जन्म लेते हैं। गर्भाधान का रिकॉर्ड रखें और छोटे नर बकरों को मादाओं से अलग रखें।"] } }
+          ]
+        },
+        { id:"sheep", icon:"🐑", en:"Sheep", hi:"भेड़ पालन",
+          summary:{
+              en:"Sheep give meat, wool and manure. They do well on grazing land and dry areas, and many families keep them alongside other animals.",
+              hi:"भेड़ से मांस, ऊन और खाद मिलती है। ये चरागाह और सूखे इलाकों में अच्छी तरह पलती हैं, और कई परिवार इन्हें दूसरे पशुओं के साथ रखते हैं।" },
+          facts:[
+              { v_en:"74.26 million", v_hi:"74.26 मिलियन", en:"Sheep, 2019 census", hi:"भेड़ें, 2019 जनगणना" },
+              { v_en:"+14.1%", v_hi:"+14.1%", en:"Growth since 2012", hi:"2012 से वृद्धि" },
+              { v_en:"34.57 million kg", v_hi:"34.57 मिलियन किग्रा", en:"Wool, 2024-25", hi:"ऊन, 2024-25" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Breeds: Nellore (Andhra Pradesh), Deccani (Maharashtra, Karnataka), Marwari (Rajasthan), Mandya (Karnataka).",
+                       "Use a dry, airy shed with a raised floor, protected from rain and cold wind.",
+                       "Plan breeding so lambs are born when feed is good."],
+                    hi:["नस्लें: नेल्लोर (आंध्र प्रदेश), दक्खिनी (महाराष्ट्र, कर्नाटक), मारवाड़ी (राजस्थान), मांड्या (कर्नाटक)।",
+                       "सूखा, हवादार शेड रखें, जिसका फर्श ऊँचा हो और जो बारिश व ठंडी हवा से बचाए।",
+                       "ऐसा प्रजनन समय रखें कि मेमने तब पैदा हों जब चारा अच्छा हो।"] } },
+              { title:{ en:"Feeding and shearing", hi:"चारा और ऊन कतरना" },
+                items:{
+                    en:["Graze daily where it is safe, and add green and dry fodder with concentrate for lambs and pregnant ewes.",
+                       "Provide a mineral mix and clean water at all times.",
+                       "Shear once a year, usually before the hot season, to keep the animals cool and clean."],
+                    hi:["सुरक्षित जगह पर रोज़ चराएँ, और मेमनों व गर्भवती भेड़ों को हरा-सूखा चारा व दाना दें।",
+                       "मिनरल मिक्सचर और साफ पानी हमेशा उपलब्ध रखें।",
+                       "साल में एक बार, आमतौर पर गर्मी से पहले, ऊन उतरवाएँ, ताकि पशु ठंडे और साफ रहें।"] } },
+              { title:{ en:"Health and records", hi:"स्वास्थ्य और रिकॉर्ड" },
+                items:{
+                    en:["Deworm regularly and check hooves. Trim overgrown hooves and keep the floor dry to prevent foot rot.",
+                       "Vaccinate against PPR, enterotoxemia and FMD as your vet advises.",
+                       "Record lambing dates, weights and wool yield for each animal, so you can pick the best breeders."],
+                    hi:["नियमित कृमिनाशक दें और खुर जाँचें; बढ़े हुए खुर काटें और फर्श सूखा रखें ताकि खुरों की सड़न न हो।",
+                       "पशु चिकित्सक की सलाह से PPR, एंटरोटॉक्सीमिया और FMD के टीके लगवाएँ।",
+                       "हर पशु का मेमना जन्म, वज़न और ऊन की मात्रा लिखें, ताकि अच्छे प्रजनन पशु चुने जा सकें।"] } }
+          ]
+        },
+        { id:"pig", icon:"🐖", en:"Pig", hi:"सूअर पालन",
+          summary:{
+              en:"Pigs grow fast and turn feed into meat efficiently. They need strict hygiene, because diseases such as African Swine Fever can wipe out a herd.",
+              hi:"सूअर तेज़ी से बढ़ते हैं और चारे को मांस में अच्छी तरह बदलते हैं। पर उन्हें सख्त स्वच्छता चाहिए, क्योंकि अफ्रीकन स्वाइन फीवर जैसी बीमारियाँ पूरा झुंड खत्म कर सकती हैं।" },
+          facts:[
+              { v_en:"9.06 million", v_hi:"9.06 मिलियन", en:"Pigs, 2019 census", hi:"सूअर, 2019 जनगणना" },
+              { v_en:"−12.03%", v_hi:"−12.03%", en:"Change since 2012", hi:"2012 से बदलाव" }
+          ],
+          sections:[
+              { title:{ en:"Breeds and housing", hi:"नस्लें और आवास" },
+                items:{
+                    en:["Breeds: Large White Yorkshire and Hampshire (improved, meat), Ghungroo (West Bengal), Niang Megh (Meghalaya), and local desi pigs.",
+                       "Use clean, dry pens with concrete floors, drainage and shade to avoid heat stress.",
+                       "Keep sows and piglets in a farrowing pen so the piglets are protected."],
+                    hi:["नस्लें: लार्ज व्हाइट यॉर्कशायर और हैम्पशायर (सुधरी नस्ल, मांस के लिए), घुंघरू (पश्चिम बंगाल), नियांग मेघ (मेघालय), और देसी सूअर।",
+                       "साफ, सूखे बाड़े रखें जिनका फर्श पक्का और ढलान वाला हो, और गर्मी से बचाने के लिए छाँव दें।",
+                       "सूअरी और उसके बच्चों को अलग प्रसव-बाड़े में रखें, ताकि बच्चे सुरक्षित रहें।"] } },
+              { title:{ en:"Feeding", hi:"चारा" },
+                items:{
+                    en:["Use balanced pig feed for each stage: sow, grower and finisher.",
+                       "Never feed raw or unboiled kitchen waste or meat scraps. This is a major way African Swine Fever spreads.",
+                       "Give clean water all day, because pigs need plenty of it."],
+                    hi:["हर अवस्था के लिए संतुलित चारा दें: सूअरी, ग्रोवर और फिनिशर।",
+                       "कच्चा या बिना उबला घरेलू बचा हुआ खाना या मांस के टुकड़े कभी न दें। अफ्रीकन स्वाइन फीवर फैलने का यह बड़ा कारण है।",
+                       "पूरे दिन साफ पानी दें; सूअरों को काफी पानी चाहिए।"] } },
+              { title:{ en:"Health and biosecurity", hi:"स्वास्थ्य और जैव-सुरक्षा" },
+                items:{
+                    en:["African Swine Fever has no vaccine. Keep the farm closed to outsiders, clean footwear and vehicles at the gate, and buy only from healthy sources.",
+                       "Report sudden deaths, fever or red patches on the skin to a vet immediately.",
+                       "Vaccinate against classical swine fever and deworm as advised locally."],
+                    hi:["अफ्रीकन स्वाइन फीवर का कोई टीका नहीं है। फार्म में बाहरी लोगों का आना सीमित रखें, गेट पर जूते और गाड़ियाँ साफ करें, और केवल स्वस्थ स्रोत से पशु खरीदें।",
+                       "अचानक मौत, बुखार या त्वचा पर लाल धब्बे दिखें तो तुरंत पशु चिकित्सक को बताएँ।",
+                       "स्थानीय सलाह से क्लासिकल स्वाइन फीवर का टीका और कृमिनाशक दवा दें।"] } }
+          ]
+        },
+        { id:"others", icon:"🦆", en:"Duck & Rabbit", hi:"बत्तख और खरगोश",
+          summary:{
+              en:"Ducks and rabbits are low-cost add-ons. Ducks give eggs and meat and handle wet areas well. Rabbits breed fast and give meat, fur and manure in small spaces.",
+              hi:"बत्तख और खरगोश कम लागत वाले अतिरिक्त पशु हैं। बत्तख अंडे और मांस देती है और गीले इलाके में अच्छी रहती है। खरगोश जल्दी बढ़ते हैं और कम जगह में मांस, फर और खाद देते हैं।" },
+          facts:[
+              { v_en:"317.07 million", v_hi:"317.07 मिलियन", en:"Backyard poultry, 2019", hi:"देसी पोल्ट्री, 2019" },
+              { v_en:"+45.8%", v_hi:"+45.8%", en:"Backyard growth since 2012", hi:"2012 से देसी पोल्ट्री वृद्धि" }
+          ],
+          sections:[
+              { title:{ en:"Ducks", hi:"बत्तख" },
+                items:{
+                    en:["Breeds: Khaki Campbell (egg layers), Indian Runner (egg layers, good foragers), Pekin (meat).",
+                       "Give water for drinking and cleaning. A large swimming pond is not always needed.",
+                       "Feed balanced duck feed or layer feed with extra greens, and keep the house dry at night."],
+                    hi:["नस्लें: खाकी कैंपबेल (अंडा देने वाली), इंडियन रनर (अंडा देने वाली, चारा ढूंढने में माहिर), पेकिन (मांस के लिए)।",
+                       "पीने और सफाई के लिए पानी दें। तैरने के लिए हमेशा बड़ा तालाब ज़रूरी नहीं।",
+                       "संतुलित बत्तख चारा दें और साथ में हरी सब्ज़ी। रात में घर सूखा रखें।"] } },
+              { title:{ en:"Rabbits", hi:"खरगोश" },
+                items:{
+                    en:["Breeds: New Zealand White and Soviet Chinchilla (meat and fur), Grey Giant (meat).",
+                       "Keep rabbits in dry, airy hutches raised off damp ground, with shade and protection from dogs and rats.",
+                       "Feed pellets with fresh green fodder and clean water daily. Rabbits also need dry hay for healthy digestion."],
+                    hi:["नस्लें: न्यूज़ीलैंड व्हाइट और सोवियत चिंचिला (मांस व फर के लिए), ग्रे जायंट (मांस के लिए)।",
+                       "खरगोश सूखे, हवादार पिंजरों में रखें, जो नम ज़मीन से ऊपर हों, और कुत्तों व चूहों से बचाएँ।",
+                       "रोज़ पेलेट चारा, ताज़ा हरा चारा और साफ पानी दें। पाचन के लिए सूखी घास भी ज़रूरी है।"] } },
+              { title:{ en:"Health and desi birds", hi:"स्वास्थ्य और देसी पक्षी" },
+                items:{
+                    en:["Keep rabbit and duck pens clean. Damp conditions cause most problems in both.",
+                       "Desi birds such as Kadaknath (Madhya Pradesh, black meat) and Aseel (Andhra Pradesh and Telangana, hardy) suit small backyard flocks.",
+                       "Ask a vet which vaccines your local flock needs, especially against Ranikhet disease."],
+                    hi:["खरगोश और बत्तख के बाड़े साफ रखें; दोनों में ज़्यादातर समस्या नमी से होती है।",
+                       "कड़कनाथ (मध्य प्रदेश, काला मांस) और असील (आंध्र प्रदेश व तेलंगाना, मज़बूत और सख्त) छोटे देसी झुंड के लिए अच्छे हैं।",
+                       "अपने इलाके के झुंड के लिए ज़रूरी टीकों के बारे में पशु चिकित्सक से पूछें, खासकर रानीखेत रोग के लिए।"] } }
+          ]
+        }
+    ];
+
+    // National figures (BAHS 2024 and 2025; 20th Livestock Census 2019)
+    const ANIMAL_PROD = [
+        { en:"Milk production (million tonnes)", hi:"दूध उत्पादन (मिलियन टन)", a:"239.30", b:"247.87" },
+        { en:"Milk per person (g/day)", hi:"प्रति व्यक्ति दूध (ग्राम/दिन)", a:"471", b:"485" },
+        { en:"Egg production (billion)", hi:"अंडा उत्पादन (अरब)", a:"142.77", b:"149.11" },
+        { en:"Eggs per person (per year)", hi:"प्रति व्यक्ति अंडे (प्रति वर्ष)", a:"103", b:"106" },
+        { en:"Meat production (million tonnes)", hi:"मांस उत्पादन (मिलियन टन)", a:"10.25", b:"10.50" }
+    ];
+
+    const ANIMAL_CENSUS = [
+        { en:"Goat", hi:"बकरी", v:"148.88" },
+        { en:"Buffalo", hi:"भैंस", v:"109.85" },
+        { en:"Sheep", hi:"भेड़", v:"74.26" },
+        { en:"Pig", hi:"सूअर", v:"9.06" },
+        { en:"Total poultry", hi:"कुल पोल्ट्री", v:"851.81" },
+        { en:"Commercial poultry", hi:"व्यावसायिक पोल्ट्री", v:"534.74" },
+        { en:"Backyard poultry", hi:"देसी / बैकयार्ड पोल्ट्री", v:"317.07" }
+    ];
+
+    const ANIMAL_TOP = [
+        { t:{ en:"Milk", hi:"दूध" },
+          x:{ en:"Top three in 2023-24: Uttar Pradesh, Rajasthan and Madhya Pradesh. Uttar Pradesh alone gave 15.66% of India's milk in 2024-25.",
+              hi:"2023-24 के शीर्ष तीन: उत्तर प्रदेश, राजस्थान और मध्य प्रदेश। 2024-25 में अकेले उत्तर प्रदेश का हिस्सा भारत के दूध का 15.66% रहा।" } },
+        { t:{ en:"Eggs", hi:"अंडे" },
+          x:{ en:"Top five in 2024-25: Andhra Pradesh (18.37% of India's eggs), Tamil Nadu, Telangana, West Bengal and Karnataka.",
+              hi:"2024-25 के शीर्ष पाँच: आंध्र प्रदेश (भारत के अंडों का 18.37%), तमिलनाडु, तेलंगाना, पश्चिम बंगाल और कर्नाटक।" } },
+        { t:{ en:"Meat", hi:"मांस" },
+          x:{ en:"Top three in 2023-24: West Bengal, Uttar Pradesh and Maharashtra.",
+              hi:"2023-24 के शीर्ष तीन: पश्चिम बंगाल, उत्तर प्रदेश और महाराष्ट्र।" } }
+    ];
+
+    // ---------- SEARCH → BACKGROUND TINT (one flat colour, no gradients) ----------
+    const TINTS = {
+        Fruit:"#ea580c", Vegetable:"#65a30d", Cereal:"#d9a441", Pulse:"#84821e", Oilseed:"#eab308",
+        Spice:"#991b1b", Fibre:"#64748b", Plantation:"#2f6f5e"
+    };
+
+    const CATEGORY_THEME = {
+        Fruit:"Fruit", Vegetable:"Vegetable", Cereal:"Cereal", Millet:"Cereal", Pulse:"Pulse",
+        Oilseed:"Oilseed", Spice:"Spice", Fibre:"Fibre", "Cash Crop":"Fibre", Plantation:"Plantation"
+    };
+
+    // Search words (English and Hindi) that point to a category
+    const KEYWORD_CATEGORY = {
+        fruit:"Fruit", fruits:"Fruit", "फल":"Fruit",
+        vegetable:"Vegetable", vegetables:"Vegetable", "सब्ज़ी":"Vegetable", "सब्जी":"Vegetable",
+        cereal:"Cereal", cereals:"Cereal", grain:"Cereal", grains:"Cereal", "अनाज":"Cereal",
+        millet:"Millet", millets:"Millet",
+        pulse:"Pulse", pulses:"Pulse", "दाल":"Pulse",
+        oilseed:"Oilseed", oilseeds:"Oilseed", "तिलहन":"Oilseed",
+        spice:"Spice", spices:"Spice", "मसाला":"Spice", "मसाले":"Spice",
+        plantation:"Plantation", "बागान":"Plantation",
+        fibre:"Fibre", fiber:"Fibre"
+    };
+
+    // ---------- INDIA PRODUCTION (Economic Survey 2023-24, Table 1.18) ----------
+    // Each entry: [state (en), state (hi), production, share of all-India %]
+    // Units: million tonnes, except cotton and jute (million bales)
+    const INDIA_CROPS = [
+        { id:"rice", icon:"🌾", en:"Rice", hi:"धान", unit:"mt",
+          top:[["Telangana","तेलंगाना",16.63,12.17],["Uttar Pradesh","उत्तर प्रदेश",15.72,11.50],["West Bengal","पश्चिम बंगाल",15.12,11.06]] },
+        { id:"wheat", icon:"🌾", en:"Wheat", hi:"गेहूँ", unit:"mt",
+          top:[["Uttar Pradesh","उत्तर प्रदेश",35.43,31.38],["Madhya Pradesh","मध्य प्रदेश",21.28,18.84],["Punjab","पंजाब",17.78,15.75]] },
+        { id:"maize", icon:"🌽", en:"Maize", hi:"मक्का", unit:"mt",
+          top:[["Karnataka","कर्नाटक",5.49,15.39],["Bihar","बिहार",4.61,12.93],["Madhya Pradesh","मध्य प्रदेश",4.33,12.14]] },
+        { id:"coarse", icon:"🌾", en:"Nutri / Coarse Cereals", hi:"पोषक / मोटे अनाज", unit:"mt",
+          top:[["Rajasthan","राजस्थान",8.03,14.66],["Karnataka","कर्नाटक",7.61,13.90],["Madhya Pradesh","मध्य प्रदेश",5.49,10.02]] },
+        { id:"tur", icon:"🫘", en:"Tur (Pigeon Pea)", hi:"अरहर (तुअर)", unit:"mt",
+          top:[["Karnataka","कर्नाटक",1.02,30.13],["Maharashtra","महाराष्ट्र",0.86,25.41],["Uttar Pradesh","उत्तर प्रदेश",0.38,11.23]] },
+        { id:"gram", icon:"🫘", en:"Gram (Chana)", hi:"चना", unit:"mt",
+          top:[["Madhya Pradesh","मध्य प्रदेश",3.19,27.52],["Maharashtra","महाराष्ट्र",2.86,24.72],["Rajasthan","राजस्थान",2.23,19.31]] },
+        { id:"pulses", icon:"🫘", en:"Total Pulses", hi:"कुल दालें", unit:"mt",
+          top:[["Madhya Pradesh","मध्य प्रदेश",6.18,25.23],["Maharashtra","महाराष्ट्र",4.00,16.33],["Rajasthan","राजस्थान",3.63,14.83]] },
+        { id:"foodgrains", icon:"🌾", en:"Total Foodgrains", hi:"कुल खाद्यान्न", unit:"mt",
+          top:[["Uttar Pradesh","उत्तर प्रदेश",59.29,18.03],["Madhya Pradesh","मध्य प्रदेश",39.84,12.12],["Punjab","पंजाब",32.59,9.91]] },
+        { id:"groundnut", icon:"🥜", en:"Groundnut", hi:"मूंगफली", unit:"mt",
+          top:[["Gujarat","गुजरात",4.64,45.12],["Rajasthan","राजस्थान",2.02,19.59],["Madhya Pradesh","मध्य प्रदेश",0.99,9.63]] },
+        { id:"mustard", icon:"🌼", en:"Rapeseed & Mustard", hi:"सरसों", unit:"mt",
+          top:[["Rajasthan","राजस्थान",5.98,45.40],["Uttar Pradesh","उत्तर प्रदेश",1.87,14.24],["Madhya Pradesh","मध्य प्रदेश",1.75,13.28]] },
+        { id:"soybean", icon:"🌱", en:"Soybean", hi:"सोयाबीन", unit:"mt",
+          top:[["Madhya Pradesh","मध्य प्रदेश",5.47,41.92],["Maharashtra","महाराष्ट्र",5.23,40.09],["Rajasthan","राजस्थान",1.17,8.96]] },
+        { id:"sunflower", icon:"🌻", en:"Sunflower", hi:"सूरजमुखी", unit:"mt",
+          top:[["Karnataka","कर्नाटक",0.07,40.72],["Haryana","हरियाणा",0.03,17.37],["Odisha","ओडिशा",0.02,13.77]] },
+        { id:"oilseeds", icon:"🌿", en:"Total Oilseeds", hi:"कुल तिलहन", unit:"mt",
+          top:[["Rajasthan","राजस्थान",9.57,24.17],["Madhya Pradesh","मध्य प्रदेश",8.37,21.15],["Gujarat","गुजरात",7.19,18.15]] },
+        { id:"sugarcane", icon:"🎋", en:"Sugarcane", hi:"गन्ना", unit:"mt",
+          top:[["Uttar Pradesh","उत्तर प्रदेश",205.56,46.45],["Maharashtra","महाराष्ट्र",112.09,25.33],["Karnataka","कर्नाटक",41.81,9.45]] },
+        { id:"cotton", icon:"🌿", en:"Cotton", hi:"कपास", unit:"mb",
+          top:[["Gujarat","गुजरात",9.06,27.86],["Maharashtra","महाराष्ट्र",8.05,24.74],["Telangana","तेलंगाना",5.08,15.62]] },
+        { id:"jute", icon:"🧵", en:"Jute & Mesta", hi:"जूट व मेस्ता", unit:"mb",
+          top:[["West Bengal","पश्चिम बंगाल",7.87,80.97],["Bihar","बिहार",0.99,10.15],["Assam","असम",0.68,7.05]] }
+    ];
+
+    const bgLayers = [document.getElementById("bg-a"), document.getElementById("bg-b")];
+    let activeLayer = 1;
+    let currentTheme = null;
+    let currentSection = "normal-section";
+    const SECTIONS = NAV.map(n => n.id);
+    const CROP_SECTIONS = ["normal-section", "horticulture-section", "msp-section"];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function isMobile() {
+        return window.matchMedia("(max-width: 760px)").matches;
     }
 
-    function setCustomAccent(hex) {
-        document.documentElement.style.setProperty('--green', hex);
-        document.documentElement.style.setProperty('--green-2', hex);
-        try { localStorage.setItem('devagro_custom_green', hex); } catch (e) {}
+    function isDark() {
+        return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    // ---------- COLOUR MATH ----------
+    function hexToRgb(hex) {
+        const n = parseInt(hex.replace("#", ""), 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function rgbToHex(rgb) {
+        return "#" + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+    }
+
+    // Blend a colour toward another colour by amt (0 to 1)
+    function mixHex(hex, target, amt) {
+        const a = hexToRgb(hex), b = hexToRgb(target);
+        return rgbToHex(a.map((v, i) => v + (b[i] - v) * amt));
+    }
+
+    // ---------- COLOUR COMBINATIONS ----------
+    function currentBase() {
+        const key = currentPalette.key;
+        return PALETTES.find(p => p.key === key) || PALETTES[0];
+    }
+
+    // Build every CSS colour variable for a combination, in light or dark mode
+    function buildVars(base, pri, dark) {
+        const hdr = [
+            mixHex(pri, "#000000", dark ? 0.55 : 0.40),
+            mixHex(pri, "#000000", dark ? 0.35 : 0.20),
+            mixHex(pri, "#000000", dark ? 0.15 : 0.00)
+        ];
+
+        if (!dark) {
+            return {
+                "--green": pri,
+                "--green-dark": mixHex(pri, "#000000", 0.20),
+                "--green-soft": mixHex(pri, "#ffffff", 0.88),
+                "--ochre": base.accent,
+                "--white": "#ffffff",
+                "--card": base.card,
+                "--bg": base.bg,
+                "--panel": base.card,
+                "--text": base.text,
+                "--muted": mixHex(base.text, "#888888", 0.40),
+                "--border": base.border,
+                "--shadow": "rgba(40, 55, 35, 0.10)",
+                "--hdr-a": hdr[0], "--hdr-b": hdr[1], "--hdr-c": hdr[2]
+            };
+        }
+
+        return {
+            "--green": mixHex(pri, "#ffffff", 0.12),
+            "--green-dark": mixHex(pri, "#ffffff", 0.35),
+            "--green-soft": mixHex(pri, "#000000", 0.72),
+            "--ochre": base.accent,
+            "--white": "#1a1f18",
+            "--card": "#1d241b",
+            "--bg": "#101410",
+            "--panel": "#161c15",
+            "--text": "#eef3e6",
+            "--muted": "#aab79d",
+            "--border": "#2f3a2b",
+            "--shadow": "rgba(0, 0, 0, 0.5)",
+            "--hdr-a": hdr[0], "--hdr-b": hdr[1], "--hdr-c": hdr[2]
+        };
+    }
+
+    function applyPalette(key, hex = null, save = true) {
+        currentPalette = { key, hex: key === "custom" ? hex : null };
+        const base = currentBase();
+        const pri = key === "custom" && hex ? hex : base.primary;
+        const vars = buildVars(base, pri, isDark());
+        const root = document.documentElement.style;
+        Object.keys(vars).forEach(k => root.setProperty(k, vars[k]));
+
+        if (save) {
+            try { localStorage.setItem("bhoomisetu-palette", JSON.stringify(currentPalette)); } catch (e) {}
+        }
+        refreshBackground();
+        renderPalettes();
+    }
+
+    function pickPalette(key) {
+        applyPalette(key, null, true);
+    }
+
+    function customPick() {
+        applyPalette("custom", document.getElementById("accent-custom").value, true);
     }
 
     function resetPalette() {
-        document.documentElement.removeAttribute('data-palette');
-        document.documentElement.style.removeProperty('--green');
-        document.documentElement.style.removeProperty('--green-2');
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.querySelectorAll('#palette-swatches .sw').forEach(el => el.classList.remove('active'));
-        try {
-            localStorage.removeItem('devagro_palette');
-            localStorage.removeItem('devagro_custom_green');
-        } catch (e) {}
+        document.getElementById("accent-custom").value = "#2e7d32";
+        applyPalette("green", null, true);
     }
 
-    (function restorePalette() {
+    function renderPalettes() {
+        const hi = lang === "hi";
+        const t = i18n[lang];
+        document.getElementById("swatches").innerHTML = PALETTES.map(p => `
+            <button type="button" class="sw ${currentPalette.key === p.key ? "active" : ""}" onclick="pickPalette('${p.key}')">
+                <span class="dots">
+                    <i style="background:${p.primary}"></i>
+                    <i style="background:${p.accent}"></i>
+                    <i style="background:${p.bg}"></i>
+                </span>
+                <span>${hi ? p.hi : p.en}</span>
+            </button>`).join("");
+
+        if (currentPalette.hex) {
+            document.getElementById("accent-custom").value = currentPalette.hex;
+        }
+        document.getElementById("accent-btn").setAttribute("aria-label", t.accentTitle);
+        document.getElementById("accent-btn").setAttribute("title", t.accentTitle);
+    }
+
+    function toggleAccentPanel() {
+        const panel = document.getElementById("accent-panel");
+        const opening = panel.classList.contains("hidden");
+        panel.classList.toggle("hidden");
+        if (opening) renderPalettes();
+    }
+
+    // Close the colour panel when tapping outside it
+    document.addEventListener("click", e => {
+        const panel = document.getElementById("accent-panel");
+        if (panel.classList.contains("hidden")) return;
+        if (panel.contains(e.target) || e.target.closest("#accent-btn")) return;
+        panel.classList.add("hidden");
+    });
+
+    // ---------- BACKGROUND (one flat colour per search category) ----------
+    function sceneColour(key) {
+        const base = isDark() ? "#101410" : currentBase().bg;
+        const tint = TINTS[key];
+        if (!tint) return base;
+        return mixHex(base, tint, isDark() ? 0.10 : 0.07);
+    }
+
+    function refreshBackground() {
+        bgLayers.forEach(layer => {
+            if (layer.dataset.theme) layer.style.background = sceneColour(layer.dataset.theme);
+        });
+    }
+
+    // Crossfade: the hidden layer takes the new flat colour, then fades in
+    function setTheme(key) {
+        if (key === currentTheme) return;
+        currentTheme = key;
+
+        const next = 1 - activeLayer;
+        bgLayers[next].dataset.theme = key;
+        bgLayers[next].style.background = sceneColour(key);
+        bgLayers[next].classList.add("on");
+        bgLayers[activeLayer].classList.remove("on");
+        activeLayer = next;
+    }
+
+    // ---------- HERO WHEAT FIELD (gold stalks on one green hill, colour follows the palette) ----------
+    function buildHeroField() {
+        const el = document.getElementById("hero-field");
+        const hill = `<path d="M0 84 Q180 40 360 78 T720 70 T1080 82 T1200 74 L1200 120 L0 120 Z" style="fill:var(--hdr-b);fill-opacity:0.9"/>`;
+        let stalks = "";
+        for (let i = 0; i < 46; i++) {
+            const x = 6 + i * 26 + (i % 3) * 4;
+            const top = 46 + ((i * 37) % 28);
+            stalks += `<path d="M${x} 120 Q${x + 3} ${top + 30} ${x} ${top}" stroke="#e0b353" stroke-width="2" fill="none"/>`
+                    + `<ellipse cx="${x}" cy="${top - 6}" rx="3" ry="7" fill="#e0b353"/>`
+                    + `<ellipse cx="${x - 3}" cy="${top + 2}" rx="2.5" ry="5.5" fill="#e0b353" transform="rotate(-18 ${x - 3} ${top + 2})"/>`
+                    + `<ellipse cx="${x + 3}" cy="${top + 2}" rx="2.5" ry="5.5" fill="#e0b353" transform="rotate(18 ${x + 3} ${top + 2})"/>`;
+        }
+        el.innerHTML = `<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice">${stalks}${hill}</svg>`;
+    }
+
+    // ---------- SEARCH → THEME ----------
+    function matchesQuery(c, q) {
+        return c.en.toLowerCase().includes(q) ||
+               c.hi.toLowerCase().includes(q) ||
+               c.category.toLowerCase().includes(q);
+    }
+
+    function themeKeyFor(q) {
+        if (!q) return "default";
+
+        if (KEYWORD_CATEGORY[q]) return CATEGORY_THEME[KEYWORD_CATEGORY[q]] || "default";
+
+        const matches = cropRegistry.filter(c => matchesQuery(c, q));
+        if (!matches.length) return "default";
+
+        // Pick the category that appears most in the matches
+        const counts = {};
+        matches.forEach(c => {
+            const t = CATEGORY_THEME[c.category] || "default";
+            counts[t] = (counts[t] || 0) + 1;
+        });
+        return Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+    }
+
+    function updateScene() {
+        const q = (document.getElementById("crop-search").value || "").trim().toLowerCase();
+        setTheme(themeKeyFor(q));
+    }
+
+    // ---------- SECTIONS ----------
+    function switchSection(id) {
+        currentSection = id;
+        SECTIONS.forEach(sec => {
+            document.getElementById(sec).classList.toggle("hidden", sec !== id);
+        });
+        document.querySelectorAll(".btn-toggle").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.tab === id);
+        });
+        // Search bar only applies to the crop sections
+        document.getElementById("toolbar").classList.toggle("hidden", !CROP_SECTIONS.includes(id));
+        // Government section: crop search only, no season/soil filters
+        document.getElementById("filter-group").classList.toggle("hidden", id === "msp-section");
+
+        document.getElementById("content").scrollIntoView({
+            behavior: reduceMotion ? "auto" : "smooth",
+            block: "start"
+        });
+    }
+
+    function getFilteredCrops(sectionName) {
+        const q = (document.getElementById("crop-search").value || "").trim().toLowerCase();
+        const sFilter = document.getElementById("season-filter").value;
+        const soilFilter = document.getElementById("soil-filter").value;
+
+        return cropRegistry.filter(c => {
+            if (c.section !== sectionName) return false;
+            if (sFilter !== "all" && c.season !== sFilter) return false;
+            if (soilFilter !== "all" && !c.soils.includes(soilFilter)) return false;
+            if (q && !matchesQuery(c, q)) return false;
+            return true;
+        });
+    }
+
+    function renderGrid(gridId, statsId, sectionName) {
+        const list = getFilteredCrops(sectionName);
+        const t = i18n[lang];
+        document.getElementById(statsId).textContent =
+            lang === "hi" ? `कुल ${list.length} फसलें मिलीं` : `${list.length} registered crop(s) shown`;
+
+        // Photo sits over the emoji; if the photo file is missing, onerror removes it and the emoji shows
+        document.getElementById(gridId).innerHTML = list.map(c => `
+            <article class="crop-card">
+                <div class="crop-img">
+                    <span class="crop-emoji">${c.icon}</span>
+                    <img src="${photoSrc(c)}" alt="${c.en}" loading="lazy" onerror="this.remove()">
+                </div>
+                <div class="crop-body">
+                    <div class="crop-meta">
+                        <span class="badge s-${c.season}">${t[SEASON_KEY[c.season]]}</span>
+                        <span class="cat">${c.category}</span>
+                    </div>
+                    <h4>${c[lang]}</h4>
+                    <p>${c.msp ? `MSP: ₹${c.msp}/q • ` : ""}₹${c.min}–₹${c.max}/q</p>
+                    <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    function renderMspTable() {
+        const q = (document.getElementById("crop-search").value || "").trim().toLowerCase();
+        const rows = cropRegistry.filter(c => !q || matchesQuery(c, q));
+        const t = i18n[lang];
+        const hi = lang === "hi";
+        document.getElementById("msp-tbody").innerHTML = rows.map(c => `
+            <tr>
+                <td class="name"><b>${c.icon} ${c[lang]}</b></td>
+                <td data-label="${t.colSection}">${c.section === "horticulture" ? (hi ? "बागवानी" : "Horticulture") : (hi ? "सामान्य" : "Normal")}</td>
+                <td data-label="${t.colSeason}">${t[SEASON_KEY[c.season]]}</td>
+                <td data-label="${t.colGovt}">${c.msp ? `<b>₹${c.msp}</b>` : (hi ? "बाज़ार आधारित" : "Market-based")}</td>
+                <td data-label="${t.colMin}">₹${c.min}</td>
+                <td data-label="${t.colMax}">₹${c.max}</td>
+            </tr>
+        `).join("");
+    }
+
+    // ---------- AGRICULTURE BASICS RENDER ----------
+    function renderBasics() {
+        const hi = lang === "hi";
+        document.getElementById("basics-grid").innerHTML = BASICS.map(b => {
+            const x = hi ? b.hi : b.en;
+            return `
+                <article class="info-card">
+                    <div class="ic">${b.icon}</div>
+                    <h3>${x.t}</h3>
+                    <p>${x.d}</p>
+                </article>`;
+        }).join("");
+    }
+
+    // ---------- FARM ADVISOR ----------
+    function renderAdvisorOptions() {
+        const t = i18n[lang];
+        const current = advisorBuilt ? readFarmForm() : farmState;
+
+        const opts = (list, selected) => list.map(o =>
+            `<option value="${o.v}" ${o.v === (selected || "") ? "selected" : ""}>${o.l}</option>`).join("");
+
+        document.getElementById("f-soil").innerHTML = opts([
+            { v: "", l: t.chooseOpt }, { v: "black", l: t.soilBlack }, { v: "red", l: t.soilRed },
+            { v: "alluvial", l: t.soilAlluvial }, { v: "sandy", l: t.soilSandy }
+        ], current.soil);
+
+        document.getElementById("f-season").innerHTML = opts([
+            { v: "", l: t.chooseOpt }, { v: "kharif", l: t[SEASON_KEY.kharif] },
+            { v: "rabi", l: t[SEASON_KEY.rabi] }, { v: "zaid", l: t[SEASON_KEY.zaid] }
+        ], current.season);
+
+        document.getElementById("f-irr").innerHTML = opts([
+            { v: "", l: t.chooseOpt }, { v: "assured", l: t.irrAssured },
+            { v: "partial", l: t.irrPartial }, { v: "rainfed", l: t.irrRainfed }
+        ], current.irr);
+
+        document.querySelectorAll("[data-ph]").forEach(el => {
+            el.placeholder = t[el.dataset.ph];
+        });
+
+        if (!advisorBuilt) {
+            document.getElementById("f-district").value = current.district || "";
+            document.getElementById("f-village").value = current.village || "";
+            document.getElementById("f-rain").value = current.rain || "";
+            document.getElementById("f-ph").value = current.ph || "";
+            advisorBuilt = true;
+        }
+    }
+
+    function readFarmForm() {
+        return {
+            district: document.getElementById("f-district").value.trim(),
+            village: document.getElementById("f-village").value.trim(),
+            soil: document.getElementById("f-soil").value,
+            season: document.getElementById("f-season").value,
+            irr: document.getElementById("f-irr").value,
+            rain: document.getElementById("f-rain").value,
+            ph: document.getElementById("f-ph").value
+        };
+    }
+
+    // Score one crop against the farm. Max total is 12.
+    function scoreCrop(c, f) {
+        const r = REQ[c.id];
+        const soil = c.soils.includes(f.soil) ? 3 : 0;
+        const season = (c.season === f.season || c.season === "perennial") ? 3 : 0;
+
+        let water;
+        if (f.irr === "assured") water = 2;
+        else if (f.irr === "partial") water = r.water === "high" ? 1 : 2;
+        else water = r.water === "low" ? 2 : r.water === "medium" ? 1 : 0;
+
+        const diff = Math.abs(f.band - r.rain);
+        const rain = diff === 0 ? 2 : diff === 1 ? 1 : 0;
+
+        const [lo, hi] = r.ph;
+        const ph = (f.ph >= lo && f.ph <= hi) ? 2 : (f.ph >= lo - 0.5 && f.ph <= hi + 0.5) ? 1 : 0;
+
+        return { parts: { soil, season, water, rain, ph }, total: soil + season + water + rain + ph };
+    }
+
+    function partClass(key, value) {
+        if (value === MAX_PART[key]) return "ok";
+        if (value > 0) return "partial";
+        return "no";
+    }
+
+    function runAdvisor() {
+        const t = i18n[lang];
+        const msg = document.getElementById("advisor-msg");
+        const form = readFarmForm();
+        const rain = parseFloat(form.rain);
+        const ph = parseFloat(form.ph);
+
+        if (!form.soil || !form.season || !form.irr || isNaN(rain) || isNaN(ph)) {
+            msg.textContent = t.advisorMissing;
+            document.getElementById("advisor-results").innerHTML = "";
+            return;
+        }
+        if (ph < 3 || ph > 10) {
+            msg.textContent = t.advisorBadPh;
+            document.getElementById("advisor-results").innerHTML = "";
+            return;
+        }
+        msg.textContent = "";
+
+        try { localStorage.setItem("bhoomisetu-farm", JSON.stringify(form)); } catch (e) {}
+        farmState = form;
+
+        const f = {
+            soil: form.soil,
+            season: form.season,
+            irr: form.irr,
+            ph: ph,
+            band: rain < 600 ? 0 : rain <= 1000 ? 1 : 2
+        };
+
+        const ranked = cropRegistry
+            .map(c => ({ c, s: scoreCrop(c, f) }))
+            .filter(x => x.s.total >= 6)            // at least half the points
+            .sort((a, b) => b.s.total - a.s.total)
+            .slice(0, 12);
+
+        const out = document.getElementById("advisor-results");
+        if (!ranked.length) {
+            out.innerHTML = `<p class="intro">${t.noMatch}</p>`;
+            return;
+        }
+
+        const where = [form.village, form.district].filter(Boolean).join(", ") || "—";
+
+        out.innerHTML = `
+            <h3 class="sub">${t.resultsHeading}</h3>
+            <p class="intro">${t.resultsFor}: ${where}</p>
+            <div class="result-grid">
+                ${ranked.map(({ c, s }) => {
+                    const label = s.total >= 10 ? t.matchBest : s.total >= 8 ? t.matchGood : t.matchPossible;
+                    const pct = Math.round((s.total / 12) * 100);
+                    const checks = [
+                        ["checkSoil", "soil"], ["checkSeason", "season"], ["checkWater", "water"],
+                        ["checkRain", "rain"], ["checkPh", "ph"]
+                    ].map(([label2, key]) => {
+                        const cls = partClass(key, s.parts[key]);
+                        return `<span class="chk ${cls}">${t[label2]} ${cls === "ok" ? "✓" : cls === "partial" ? "~" : "✗"}</span>`;
+                    }).join("");
+                    return `
+                        <article class="result-card">
+                            <div class="rc-top">
+                                <span class="rc-icon">${c.icon}</span>
+                                <div>
+                                    <h4>${c[lang]}</h4>
+                                    <span class="match">${label} · ${pct}%</span>
+                                </div>
+                            </div>
+                            <div class="checks">${checks}</div>
+                            <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
+                        </article>`;
+                }).join("")}
+            </div>`;
+    }
+
+    function clearAdvisor() {
+        ["f-district", "f-village", "f-rain", "f-ph"].forEach(id => document.getElementById(id).value = "");
+        ["f-soil", "f-season", "f-irr"].forEach(id => document.getElementById(id).value = "");
+        document.getElementById("advisor-msg").textContent = "";
+        document.getElementById("advisor-results").innerHTML = "";
+        farmState = {};
+        try { localStorage.removeItem("bhoomisetu-farm"); } catch (e) {}
+    }
+
+    // ---------- ANIMAL HUSBANDRY RENDER ----------
+    function renderAnimalChips() {
+        const hi = lang === "hi";
+        document.getElementById("animal-chips").innerHTML = ANIMALS.map(a => `
+            <button type="button" class="btn btn-outline btn-toggle ${a.id === currentAnimal ? "active" : ""}" onclick="selectAnimal('${a.id}')">
+                ${a.icon} ${hi ? a.hi : a.en}
+            </button>`).join("");
+    }
+
+    function renderAnimalDetail() {
+        const hi = lang === "hi";
+        const a = ANIMALS.find(x => x.id === currentAnimal) || ANIMALS[0];
+
+        const facts = a.facts.map(f => `
+            <div class="stat-card">
+                <div class="val">${hi ? f.v_hi : f.v_en}</div>
+                <div class="lbl">${hi ? f.hi : f.en}</div>
+            </div>`).join("");
+
+        const secs = a.sections.map(s => `
+            <article class="info-card">
+                <h3>${hi ? s.title.hi : s.title.en}</h3>
+                <ul>${(hi ? s.items.hi : s.items.en).map(i => `<li>${i}</li>`).join("")}</ul>
+            </article>`).join("");
+
+        document.getElementById("animal-detail").innerHTML = `
+            <div class="animal-head">
+                <div class="ic-big">${a.icon}</div>
+                <div>
+                    <h3>${hi ? a.hi : a.en}</h3>
+                    <p>${hi ? a.summary.hi : a.summary.en}</p>
+                </div>
+            </div>
+            <div class="stat-grid">${facts}</div>
+            <div class="info-grid">${secs}</div>`;
+    }
+
+    function selectAnimal(id) {
+        currentAnimal = id;
+        renderAnimalChips();
+        renderAnimalDetail();
+    }
+
+    function renderAnimalData() {
+        const hi = lang === "hi";
+        const t = i18n[lang];
+
+        document.getElementById("animal-prod").innerHTML = ANIMAL_PROD.map(r => `
+            <tr>
+                <td class="name"><b>${hi ? r.hi : r.en}</b></td>
+                <td data-label="${t.col2324}">${r.a}</td>
+                <td data-label="${t.col2425}">${r.b}</td>
+            </tr>`).join("");
+
+        document.getElementById("animal-census").innerHTML = ANIMAL_CENSUS.map(r => `
+            <tr>
+                <td class="name"><b>${hi ? r.hi : r.en}</b></td>
+                <td data-label="${t.colPopulation}">${r.v}</td>
+            </tr>`).join("");
+
+        document.getElementById("animal-top").innerHTML = ANIMAL_TOP.map(x => `
+            <article class="info-card">
+                <h3>${hi ? x.t.hi : x.t.en}</h3>
+                <p>${hi ? x.x.hi : x.x.en}</p>
+            </article>`).join("");
+    }
+
+    function renderAnimal() {
+        renderAnimalChips();
+        renderAnimalDetail();
+        renderAnimalData();
+    }
+
+    // ---------- INDIA PRODUCTION RENDER ----------
+    // Rebuilds the crop dropdown, keeping the current choice when the language changes
+    function buildIndiaSelect() {
+        const sel = document.getElementById("india-crop");
+        const prev = sel.value;
+        sel.innerHTML = INDIA_CROPS.map(c =>
+            `<option value="${c.id}">${c.icon} ${lang === "hi" ? c.hi : c.en}</option>`
+        ).join("");
+        sel.value = INDIA_CROPS.some(c => c.id === prev) ? prev : INDIA_CROPS[0].id;
+    }
+
+    function renderIndiaBars() {
+        const hi = lang === "hi";
+        const sel = document.getElementById("india-crop");
+        const c = INDIA_CROPS.find(x => x.id === sel.value) || INDIA_CROPS[0];
+        const max = Math.max(...c.top.map(t => t[2]));
+        const unit = c.unit === "mb"
+            ? (hi ? "मिलियन गांठ" : "million bales")
+            : (hi ? "मिलियन टन" : "million tonnes");
+
+        document.getElementById("india-bars").innerHTML = c.top.map(t => {
+            const name = hi ? t[1] : t[0];
+            const width = ((t[2] / max) * 100).toFixed(1);
+            return `
+                <div class="bar-row">
+                    <div>${name}</div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
+                    <div class="bar-val">${t[2]} ${unit} · ${t[3]}%</div>
+                </div>`;
+        }).join("");
+    }
+
+    function renderIndiaTable() {
+        const hi = lang === "hi";
+        const t = i18n[lang];
+        const ranks = [t.colRank1, t.colRank2, t.colRank3];
+        document.getElementById("india-table").innerHTML = INDIA_CROPS.map(c => `
+            <tr>
+                <td class="name"><b>${c.icon} ${hi ? c.hi : c.en}</b></td>
+                ${c.top.map((x, i) => `
+                    <td data-label="${ranks[i]}">${hi ? x[1] : x[0]}<small>${x[2]} · ${x[3]}%</small></td>
+                `).join("")}
+            </tr>
+        `).join("");
+    }
+
+    function renderIndia() {
+        buildIndiaSelect();
+        renderIndiaBars();
+        renderIndiaTable();
+    }
+
+    // ---------- HERO CHIPS & BOTTOM NAV ----------
+    function renderChips() {
+        const t = i18n[lang];
+        const n1 = cropRegistry.filter(c => c.section === "normal").length;
+        const n2 = cropRegistry.filter(c => c.section === "horticulture").length;
+        document.getElementById("chips").innerHTML = `
+            <span class="chip">🌾 ${n1} ${t.chipField}</span>
+            <span class="chip">🍎 ${n2} ${t.chipHort}</span>
+            <span class="chip">🏛️ ${t.chipMsp}</span>
+            <span class="chip">🐄 ${t.chipAnimal}</span>
+            <span class="chip">🇮🇳 ${t.chipIndia}</span>`;
+    }
+
+    function renderBottomNav() {
+        const hi = lang === "hi";
+        document.getElementById("bottom-nav").innerHTML = NAV.map(n => `
+            <button type="button" class="btn btn-outline btn-toggle bnav ${n.id === currentSection ? "active" : ""}" data-tab="${n.id}" onclick="switchSection('${n.id}')">
+                <span class="bi">${n.icon}</span>
+                <span>${hi ? n.hi : n.en}</span>
+            </button>`).join("");
+    }
+
+    // ---------- MODAL ----------
+    function openModal(id) {
+        const c = cropRegistry.find(x => x.id === id);
+        if (!c) return;
+        const hi = lang === "hi";
+        document.getElementById("modal-content").innerHTML = `
+            <img class="modal-photo" src="${photoSrc(c)}" alt="${c.en}" onerror="this.remove()">
+            <h2>${c.icon} ${c[lang]}</h2>
+            <p style="color:var(--muted); margin-top:6px;">${c.category} • ${c.section.toUpperCase()} • ${i18n[lang][SEASON_KEY[c.season]]}</p>
+            <div class="block"><h4>${hi ? "सरकारी / बाज़ार भाव" : "Govt MSP & Indicative Range"}</h4><p>${c.msp ? `MSP: ₹${c.msp}/q • ` : ""}Min: ₹${c.min}/q • Max: ₹${c.max}/q</p></div>
+            <div class="block"><h4>${hi ? "कैसे उगाना है" : "How to Grow"}</h4><p>${hi ? "मिट्टी की नमी, सही दूरी और रोग-मुक्त बीज/पौध से बुवाई करें।" : "Sow at recommended spacing with healthy seeds/planting material and proper drainage."}</p></div>
+            <div class="grid-2">
+                <div class="block"><h4>${hi ? "क्या डालना चाहिए" : "What to Add"}</h4><ul><li>${hi ? "गोबर खाद / कम्पोस्ट" : "FYM / compost"}</li><li>${hi ? "संतुलित NPK व सूक्ष्म तत्व" : "Balanced NPK & micronutrients"}</li></ul></div>
+                <div class="block"><h4>${hi ? "क्या नहीं डालना चाहिए" : "What to Avoid"}</h4><ul><li>${hi ? "जलभराव" : "Waterlogging"}</li><li>${hi ? "अधिक रासायनिक खाद" : "Excessive chemical fertilizers"}</li></ul></div>
+            </div>
+            <div class="grid-2">
+                <div class="block"><h4>${hi ? "फ़ायदे" : "Advantages"}</h4><ul><li>${hi ? "अच्छी माँग व आय की संभावना" : "Strong demand & income potential"}</li></ul></div>
+                <div class="block"><h4>${hi ? "नुकसान" : "Disadvantages"}</h4><ul><li>${hi ? "मौसम, भंडारण और कीट जोखिम" : "Weather, storage & pest risks"}</li></ul></div>
+            </div>
+            <div class="block"><h4>${hi ? "कीटनाशक" : "Pesticides / Pest Management"}</h4><p>${c.pest}</p></div>
+        `;
+        document.getElementById("modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        document.getElementById("modal").classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    // ---------- CONTROLS ----------
+    function toggleLang() {
+        lang = lang === "en" ? "hi" : "en";
+        applyI18n();
+    }
+
+    function toggleTheme() {
+        const wasDark = isDark();
+        if (wasDark) document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("bhoomisetu-mode", isDark() ? "dark" : "light"); } catch (e) {}
+        // Re-apply the current combination so its light or dark version is used
+        applyPalette(currentPalette.key, currentPalette.hex, false);
+        applyThemeButton();
+    }
+
+    // The button shows the theme you will switch to
+    function applyThemeButton() {
+        const t = i18n[lang];
+        document.getElementById("theme-btn").textContent = isDark() ? t.themeToLight : t.themeToDark;
+    }
+
+    // Restore the saved light/dark mode, colour combination and farm details from this device
+    function loadPrefs() {
         try {
-            const saved = localStorage.getItem('devagro_palette');
-            const custom = localStorage.getItem('devagro_custom_green');
-            if (saved) {
-                const btn = document.querySelector(`#palette-swatches .sw[data-palette="${saved}"]`);
-                setPalette(saved, btn);
+            if (localStorage.getItem("bhoomisetu-mode") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
             }
-            if (custom) setCustomAccent(custom);
         } catch (e) {}
-    })();
+
+        let saved = null, farm = null;
+        try {
+            saved = JSON.parse(localStorage.getItem("bhoomisetu-palette") || "null");
+            farm = JSON.parse(localStorage.getItem("bhoomisetu-farm") || "null");
+        } catch (e) {}
+
+        if (farm) farmState = farm;
+        if (saved && saved.key) applyPalette(saved.key, saved.hex || null, false);
+        else applyPalette("green", null, false);
+    }
+
+    function renderAll() {
+        renderGrid("normal-grid", "normal-stats", "normal");
+        renderGrid("hort-grid", "hort-stats", "horticulture");
+        renderMspTable();
+        updateScene();
+    }
+
+    function applyI18n() {
+        const t = i18n[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n];
+        });
+        document.getElementById("crop-search").placeholder = t.searchPh;
+        document.getElementById("lang-btn").textContent = t.langBtn;
+        applyThemeButton();
+        renderChips();
+        renderBottomNav();
+        renderAll();
+        renderBasics();
+        renderAnimal();
+        renderAdvisorOptions();
+        renderIndia();
+        renderPalettes();
+    }
+
+    // ---------- TOUCH: swipe left/right to change section (phones only) ----------
+    let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
+
+    document.addEventListener("touchstart", e => {
+        const t = e.touches[0];
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+        touchStartTime = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", e => {
+        if (!isMobile()) return;
+        if (document.getElementById("modal").classList.contains("open")) return;
+        if (!document.getElementById("accent-panel").classList.contains("hidden")) return;
+        if (e.target.closest(".table-wrap, input, select, textarea, button")) return;
+
+        const t = e.changedTouches[0];
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        if (Date.now() - touchStartTime > 700 || Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
+
+        const idx = SECTIONS.indexOf(currentSection);
+        const next = dx < 0 ? idx + 1 : idx - 1;
+        if (next >= 0 && next < SECTIONS.length) switchSection(SECTIONS[next]);
+    }, { passive: true });
+
+    // Escape closes the pop-ups
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        closeModal();
+        document.getElementById("accent-panel").classList.add("hidden");
+    });
+
+    // ---------- START ----------
+    buildHeroField();
+    loadPrefs();
+    applyI18n();
 </script>
 </body>
 </html>
