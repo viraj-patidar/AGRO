@@ -1,51 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#14110b">
-    <title>DEVAGRO | Field Crops, Horticulture, Livestock & MSP Guide</title>
+    <meta name="theme-color" content="#1b5e20">
+    <title>BhoomiSetu | Smart Farm Guide</title>
 
     <style>
-        /* ---------- FARM PALETTE ----------
-           Light = parchment and field green. Dark = night soil and dark field.
-           Field green, wheat gold and soil brown are used throughout. */
+        /* ---------- BRAND PALETTE: green, white and earth ---------- */
         :root {
-            --green: #3f7a2e;
-            --green-2: #5b9a3f;
-            --gold: #d9a441;
-            --soil: #6b4a2b;
-            --hdr-a: #4a3423;
-            --hdr-b: #3f6b2a;
-            --hdr-c: #6b8f3a;
-            --light: #efe6cf;
-            --cream: #f7f1df;
-            --white: #fffdf6;
-            --panel: rgba(255, 251, 238, 0.94);
-            --text: #2e2418;
-            --muted: #6e5d46;
-            --border: #dccfb0;
-            --crop-bg: #e7ecd0;
-            --shadow: rgba(74, 52, 35, 0.14);
+            --green: #2e7d32;
+            --green-dark: #1b5e20;
+            --green-soft: #e8f3e6;
+            --earth: #6d4c2f;
+            --earth-soft: #efe6d6;
+            --ochre: #b7862b;
+            --white: #ffffff;
+            --card: #ffffff;
+            --bg: #f6f3ea;
+            --panel: #ffffff;
+            --text: #2b2118;
+            --muted: #6b5d4c;
+            --border: #e0d6c2;
+            --shadow: rgba(60, 45, 25, 0.10);
+            --hdr-a: #1b5e20;
+            --hdr-b: #2e7d32;
+            --hdr-c: #4a8f3a;
         }
 
         [data-theme="dark"] {
-            --green: #7fb35a;
-            --green-2: #98c96f;
-            --gold: #e8b84a;
-            --soil: #c49a64;
-            --hdr-a: #2b1f14;
-            --hdr-b: #2f4a22;
-            --hdr-c: #4e6e2e;
-            --light: #2a2116;
-            --cream: #100d08;
-            --white: #1b160f;
-            --panel: rgba(31, 25, 17, 0.94);
-            --text: #f3ead6;
-            --muted: #bba982;
-            --border: #3d3222;
-            --crop-bg: #2a3320;
+            --green: #66bb6a;
+            --green-dark: #4caf50;
+            --green-soft: #1f2e21;
+            --earth: #c9a77a;
+            --earth-soft: #2a2319;
+            --ochre: #e0b15a;
+            --white: #1a1f18;
+            --card: #1d241b;
+            --bg: #101410;
+            --panel: #161c15;
+            --text: #eef3e6;
+            --muted: #aab79d;
+            --border: #2f3a2b;
             --shadow: rgba(0, 0, 0, 0.5);
+            --hdr-a: #0e2a12;
+            --hdr-b: #1b4a22;
+            --hdr-c: #2e6b35;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,15 +53,18 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background: var(--cream);
+            background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+            line-height: 1.6;
             transition: background 0.25s ease, color 0.25s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
-        h1, h2, h3, .logo, .stat-card .val {
+        h1, h2, h3, h4, .logo, .stat-card .val {
             font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            letter-spacing: -0.2px;
         }
 
         /* ---------- BACKGROUND ---------- */
@@ -80,30 +83,86 @@
         }
         .bg-layer.on { opacity: 1; }
 
-        /* Ploughed furrows across the whole page (static) */
         .furrows {
             position: absolute;
             inset: 0;
-            background: repeating-linear-gradient(172deg, rgba(74, 52, 35, 0.04) 0 2px, transparent 2px 42px);
+            background: repeating-linear-gradient(172deg, rgba(109, 76, 47, 0.04) 0 2px, transparent 2px 42px);
         }
 
-        /* ---------- HEADER ---------- */
+        /* ---------- BUTTONS (one system for the whole site) ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            border: 1.5px solid transparent;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.2;
+            cursor: pointer;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+
+        .btn-primary {
+            background: var(--green);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(27, 94, 32, 0.18);
+        }
+        .btn-primary:hover { background: var(--green-dark); }
+
+        .btn-outline {
+            background: var(--card);
+            color: var(--green);
+            border-color: var(--green);
+        }
+        .btn-outline:hover { background: var(--green-soft); }
+
+        .btn-light {
+            background: #ffffff;
+            color: var(--green-dark);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+        .btn-light:hover { background: #f1f8f1; }
+
+        .btn-header {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-header:hover { background: rgba(255, 255, 255, 0.22); }
+
+        .btn-toggle.active {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+        }
+
+        .btn-block { width: 100%; }
+        .btn-icon { width: 44px; padding: 0; }
+
+        /* ---------- HEADER & BRAND ---------- */
         header {
             position: sticky;
             top: 0;
             z-index: 20;
-            background: linear-gradient(90deg, var(--hdr-a), var(--hdr-b) 55%, var(--hdr-c));
+            background: linear-gradient(90deg, var(--hdr-a), var(--hdr-b) 60%, var(--hdr-c));
             color: #fff;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
-            border-bottom: 4px solid transparent;
-            border-image: linear-gradient(90deg, #d9a441, #9cc26a, #d9a441) 1;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
             padding-top: env(safe-area-inset-top, 0px);
         }
 
         nav {
             max-width: 1280px;
             margin: auto;
-            padding: 12px 20px;
+            padding: 12px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -114,83 +173,75 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
-        .tractor {
-            width: 54px;
-            height: auto;
+        .logo-mark {
+            width: 46px;
+            height: 46px;
             flex-shrink: 0;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+            border-radius: 13px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
+        .brand-text { display: flex; flex-direction: column; }
         .logo {
-            font-size: 24px;
+            font-size: 23px;
             font-weight: 700;
-            letter-spacing: 3px;
-            color: #f7e7b8;
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            line-height: 1.1;
             white-space: nowrap;
-            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        }
+        .tagline {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.82);
+            margin-top: 3px;
+            white-space: nowrap;
         }
 
         .nav-right, .nav-links, .controls {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        nav a {
-            color: #efe6cf;
+        .nav-links a {
+            color: #e8f5e9;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
-            padding: 6px 2px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            transition: background 0.2s ease;
         }
-        nav a:hover { color: #fff; text-decoration: underline; }
-
-        .ctrl-btn {
-            min-height: 40px;
-            padding: 8px 14px;
-            border-radius: 999px;
-            border: 1px solid rgba(247, 231, 184, 0.5);
-            background: rgba(255, 255, 255, 0.12);
-            color: #fff;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .ctrl-btn:active { transform: scale(0.97); }
-        .ctrl-btn.icon-only { padding: 8px 12px; font-size: 16px; line-height: 1; }
+        .nav-links a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
 
         /* ---------- COLOUR PANEL ---------- */
         .accent-panel {
             position: fixed;
-            top: 74px;
-            right: 16px;
+            top: 82px;
+            right: 20px;
             z-index: 3000;
-            width: 268px;
-            background: var(--white);
+            width: 280px;
+            background: var(--card);
             color: var(--text);
             border: 1px solid var(--border);
             border-radius: 18px;
-            padding: 16px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            padding: 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
         .ap-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-            font-size: 15px;
+            margin-bottom: 14px;
         }
-        .ap-close {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: none;
-            background: var(--light);
-            color: var(--text);
-            font-weight: 700;
-            cursor: pointer;
+        .ap-head b {
+            font-family: Georgia, serif;
+            font-size: 17px;
         }
         .swatches {
             display: grid;
@@ -202,16 +253,17 @@
             flex-direction: column;
             align-items: center;
             gap: 6px;
-            padding: 8px 4px;
+            padding: 10px 4px;
             background: none;
-            border: 1px solid transparent;
-            border-radius: 14px;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
             color: var(--text);
-            font-size: 12px;
+            font-family: inherit;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
         }
-        .sw:hover { background: var(--light); }
+        .sw:hover { background: var(--green-soft); }
         .sw .dot {
             width: 42px;
             height: 42px;
@@ -219,7 +271,7 @@
             border: 3px solid var(--white);
             box-shadow: 0 0 0 2px var(--border);
         }
-        .sw.active { border-color: var(--green); background: var(--light); }
+        .sw.active { border-color: var(--green); background: var(--green-soft); }
         .sw.active .dot { box-shadow: 0 0 0 3px var(--text); }
 
         .ap-custom {
@@ -235,25 +287,14 @@
         }
         .ap-custom input[type="color"] {
             width: 52px;
-            height: 38px;
+            height: 40px;
             border: none;
             border-radius: 10px;
             background: none;
             cursor: pointer;
             padding: 0;
         }
-        .ap-reset {
-            width: 100%;
-            margin-top: 12px;
-            min-height: 42px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: var(--light);
-            color: var(--text);
-            font-weight: 700;
-            font-size: 13px;
-            cursor: pointer;
-        }
+        .ap-reset { margin-top: 14px; }
 
         /* ---------- PAGE ---------- */
         .page {
@@ -264,27 +305,26 @@
         .hero {
             max-width: 1280px;
             margin: auto;
-            padding: 26px 20px 4px;
+            padding: 32px 24px 6px;
         }
         .hero-card {
             position: relative;
             overflow: hidden;
             color: #fff;
-            border-radius: 24px;
-            padding: 28px 28px 118px;
+            border-radius: 26px;
+            padding: 36px 36px 132px;
             background:
-                radial-gradient(circle at 82% 18%, rgba(255, 226, 140, 0.55), transparent 38%),
-                radial-gradient(circle at 10% 0%, rgba(255, 255, 255, 0.10), transparent 40%),
+                radial-gradient(circle at 84% 16%, rgba(255, 226, 140, 0.45), transparent 38%),
+                radial-gradient(circle at 8% 0%, rgba(255, 255, 255, 0.10), transparent 40%),
                 linear-gradient(180deg, var(--hdr-a) 0%, var(--hdr-b) 62%, var(--hdr-c) 100%);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
         }
-        /* Wheat field scene along the bottom of the hero */
         .hero-field {
             position: absolute;
             left: 0;
             right: 0;
             bottom: 0;
-            height: 112px;
+            height: 118px;
             pointer-events: none;
         }
         .hero-field svg {
@@ -296,104 +336,73 @@
 
         .eyebrow {
             display: inline-block;
-            font-size: 11.5px;
+            font-size: 12px;
             font-weight: 800;
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
             text-transform: uppercase;
-            background: rgba(232, 184, 74, 0.28);
-            color: #fff6d6;
-            padding: 5px 11px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            padding: 6px 13px;
             border-radius: 999px;
-            border: 1px solid rgba(232, 184, 74, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
         }
         .hero-card h1 {
-            font-size: 30px;
-            line-height: 1.2;
-            margin: 12px 0 8px;
+            font-size: clamp(30px, 4.2vw, 44px);
+            line-height: 1.15;
+            margin: 16px 0 12px;
             color: #fff;
         }
         .hero-card p {
-            color: #f1e8cf;
-            font-size: 15px;
-            max-width: 620px;
-            line-height: 1.6;
+            color: #eef6e8;
+            font-size: 16px;
+            max-width: 640px;
+            line-height: 1.7;
         }
         .chips {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin: 16px 0 18px;
+            gap: 10px;
+            margin: 20px 0 24px;
         }
         .chip {
-            background: rgba(255, 246, 214, 0.16);
-            border: 1px solid rgba(255, 246, 214, 0.3);
-            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 7px 14px;
             border-radius: 999px;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 700;
         }
-        .cta {
-            background: var(--gold);
-            color: #2b1f14;
-            border: none;
-            border-radius: 999px;
-            padding: 12px 20px;
-            min-height: 44px;
-            font-weight: 800;
-            font-size: 14px;
-            cursor: pointer;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-        }
-        .cta:active { transform: scale(0.98); }
 
         main {
             max-width: 1280px;
             margin: auto;
-            padding: 18px 20px 40px;
+            padding: 26px 24px 56px;
         }
-        #content { scroll-margin-top: 80px; }
+        #content { scroll-margin-top: 90px; }
 
         .tab-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 24px;
         }
 
-        .main-tab {
-            min-height: 44px;
-            padding: 11px 18px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--panel);
-            color: var(--text);
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .main-tab.active {
-            background: var(--green);
-            color: #fff;
-            border-color: var(--green);
-            box-shadow: inset 0 -3px 0 var(--gold), 0 6px 14px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Barn-wood panels with a faint grain */
+        /* ---------- PANELS & HEADINGS ---------- */
         .panel {
             background-color: var(--panel);
-            background-image: repeating-linear-gradient(90deg, rgba(110, 80, 40, 0.035) 0 1px, transparent 1px 7px);
+            background-image: repeating-linear-gradient(90deg, rgba(109, 76, 47, 0.03) 0 1px, transparent 1px 7px);
             border: 1px solid var(--border);
             border-radius: 22px;
-            padding: 22px;
+            padding: 30px;
             box-shadow: 0 12px 30px var(--shadow);
-            margin-bottom: 22px;
+            margin-bottom: 28px;
             backdrop-filter: blur(6px);
         }
         .panel h2 {
-            font-size: 22px;
-            line-height: 1.3;
-            margin-bottom: 4px;
-            padding-bottom: 10px;
+            font-size: 27px;
+            line-height: 1.25;
+            margin-bottom: 10px;
+            padding-bottom: 14px;
             position: relative;
         }
         .panel h2::after {
@@ -401,10 +410,10 @@
             position: absolute;
             left: 0;
             bottom: 0;
-            width: 56px;
-            height: 3px;
+            width: 64px;
+            height: 4px;
             border-radius: 2px;
-            background: var(--gold);
+            background: var(--ochre);
         }
         .panel:not(.hidden) { animation: fadeUp 0.35s ease; }
         @keyframes fadeUp {
@@ -412,70 +421,78 @@
             to { opacity: 1; transform: none; }
         }
 
+        .sub {
+            font-size: 21px;
+            line-height: 1.3;
+            margin: 34px 0 14px;
+        }
+
+        .intro {
+            font-size: 15px;
+            color: var(--muted);
+            margin: 10px 0 22px;
+            line-height: 1.7;
+            max-width: 840px;
+        }
+
+        .stats-line {
+            font-size: 14px;
+            color: var(--muted);
+            font-weight: 600;
+            margin: 6px 0 16px;
+        }
+
+        .source-note {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-top: 18px;
+            line-height: 1.7;
+            max-width: 840px;
+        }
+
+        /* ---------- TOOLBAR ---------- */
         .toolbar {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             align-items: center;
             background: var(--panel);
             border: 1px solid var(--border);
-            padding: 12px 14px;
+            padding: 14px;
             border-radius: 16px;
-            margin: 12px 0 18px;
+            margin: 14px 0 24px;
             box-shadow: 0 6px 16px var(--shadow);
         }
-
         .filter-group {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
         }
 
-        .search-input, .filter-select {
+        .field input, .field select, .search-input, .filter-select {
             min-height: 44px;
             padding: 10px 14px;
             border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--white);
             color: var(--text);
+            font-family: inherit;
             font-size: 14px;
         }
         .search-input { flex: 1; min-width: 220px; }
-        .search-input:focus, .filter-select:focus {
-            outline: 2px solid var(--gold);
+        .field input:focus, .field select:focus, .search-input:focus, .filter-select:focus {
+            outline: 3px solid var(--ochre);
             outline-offset: 1px;
         }
 
-        .stats-line {
-            font-size: 13.5px;
-            color: var(--muted);
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .intro {
-            font-size: 14px;
-            color: var(--muted);
-            margin: 6px 0 16px;
-            line-height: 1.6;
-            max-width: 820px;
-        }
-
-        .sub {
-            font-size: 18px;
-            margin: 22px 0 10px;
-            color: var(--text);
-        }
-
+        /* ---------- CROP CARDS ---------- */
         .crop-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
         }
-
-        /* Crop cards look like seed packets */
         .crop-card {
-            background: var(--white);
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
@@ -487,15 +504,12 @@
             transform: translateY(-3px);
             box-shadow: 0 14px 26px var(--shadow);
         }
-
-        /* Photo area: emoji sits behind, the photo covers it when the file exists */
         .crop-img {
             position: relative;
             height: 150px;
-            background-color: var(--crop-bg);
-            background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px);
+            background-color: var(--green-soft);
             overflow: hidden;
-            border-bottom: 3px solid var(--gold);
+            border-bottom: 3px solid var(--ochre);
         }
         .crop-emoji {
             position: absolute;
@@ -512,18 +526,23 @@
             height: 100%;
             object-fit: cover;
         }
-
-        .crop-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
-        .crop-body h4 { font-size: 17px; line-height: 1.3; }
+        .crop-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 8px;
+        }
+        .crop-body h4 { font-size: 18px; line-height: 1.3; }
         .crop-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .cat { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-        .crop-body p { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+        .cat { font-size: 12px; color: var(--muted); font-weight: 700; }
+        .crop-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
         .badge {
             display: inline-block;
-            padding: 3px 10px;
+            padding: 4px 11px;
             border-radius: 999px;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 800;
         }
         .s-kharif { background: #fde7d2; color: #9a4a0b; }
@@ -535,106 +554,153 @@
         [data-theme="dark"] .s-zaid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
         [data-theme="dark"] .s-perennial { background: rgba(34, 197, 94, 0.18); color: #86efac; }
 
-        .btn {
-            margin-top: auto;
-            min-height: 42px;
-            padding: 9px 12px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, var(--green), var(--green-2));
-            color: #fff;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 13px;
-            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15);
-        }
-        .btn:active { transform: scale(0.98); }
-
         /* ---------- STATS ---------- */
         .stat-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-            gap: 12px;
-            margin: 14px 0 16px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+            margin: 16px 0 20px;
         }
         .stat-card {
-            background: var(--light);
+            background: var(--green-soft);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 14px;
+            padding: 16px;
         }
-        .stat-card .val { font-size: 22px; font-weight: 700; color: var(--green); }
-        .stat-card .lbl { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 4px; line-height: 1.35; }
+        .stat-card .val { font-size: 23px; font-weight: 700; color: var(--green-dark); }
+        .stat-card .lbl { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 4px; line-height: 1.4; }
 
-        /* ---------- AGRICULTURE BASICS ---------- */
+        /* ---------- BASICS & ANIMAL CARDS ---------- */
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 18px;
         }
         .info-card {
-            background: var(--white);
+            background: var(--card);
             border: 1px solid var(--border);
-            border-left: 4px solid var(--gold);
+            border-left: 4px solid var(--ochre);
             border-radius: 16px;
-            padding: 18px;
+            padding: 20px;
         }
         .info-card .ic { font-size: 30px; }
-        .info-card h3 { font-size: 17px; margin: 8px 0 6px; color: var(--text); }
-        .info-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-        .info-card ul { padding-left: 18px; margin-top: 4px; }
-        .info-card li { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 7px; }
+        .info-card h3 { font-size: 18px; margin: 10px 0 8px; }
+        .info-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+        .info-card ul { padding-left: 20px; margin-top: 6px; }
+        .info-card li { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 8px; }
 
-        /* ---------- ANIMAL HUSBANDRY ---------- */
         .topic-bar {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin: 8px 0 16px;
-        }
-        .topic-btn {
-            min-height: 44px;
-            padding: 10px 16px;
-            border-radius: 999px;
-            border: 1px solid var(--border);
-            background: var(--white);
-            color: var(--text);
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .topic-btn.active {
-            background: var(--green);
-            color: #fff;
-            border-color: var(--green);
-            box-shadow: inset 0 -3px 0 var(--gold);
+            margin: 10px 0 22px;
         }
         .animal-head {
             display: flex;
-            gap: 14px;
+            gap: 16px;
             align-items: center;
-            margin: 6px 0 4px;
+            margin: 8px 0 6px;
         }
-        .ic-big { font-size: 46px; line-height: 1; }
-        .animal-head h3 { font-size: 22px; color: var(--text); }
-        .animal-head p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+        .ic-big { font-size: 48px; line-height: 1; }
+        .animal-head h3 { font-size: 24px; }
+        .animal-head p { font-size: 15px; color: var(--muted); line-height: 1.7; margin-top: 6px; }
 
-        /* ---------- INDIA PRODUCTION ---------- */
-        .bars {
-            margin-top: 12px;
+        /* ---------- FARM ADVISOR ---------- */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 18px;
+            margin-top: 6px;
+        }
+        .field {
             display: flex;
             flex-direction: column;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .field small {
+            font-weight: 500;
+            color: var(--muted);
+            font-size: 12.5px;
+        }
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
             gap: 12px;
+            margin-top: 22px;
+        }
+        .form-msg {
+            color: #9a4b2f;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: 14px;
+            min-height: 20px;
+        }
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 14px;
+        }
+        .result-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .rc-top { display: flex; gap: 14px; align-items: center; }
+        .rc-icon { font-size: 36px; line-height: 1; }
+        .rc-top h4 { font-size: 18px; margin-bottom: 6px; }
+        .match {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--green-soft);
+            color: var(--green-dark);
+        }
+        .checks { display: flex; flex-wrap: wrap; gap: 7px; }
+        .chk {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
+        .chk.ok { background: var(--green-soft); color: var(--green-dark); border-color: var(--green); }
+        .chk.partial { background: #f7ecd6; color: #7a5312; border-color: var(--ochre); }
+        .chk.no { background: #f3e2da; color: #8a3b25; border-color: #c58a72; }
+        [data-theme="dark"] .chk.partial { background: rgba(224, 177, 90, 0.16); color: #f0d08f; }
+        [data-theme="dark"] .chk.no { background: rgba(197, 138, 114, 0.16); color: #e7b49e; }
+
+        /* ---------- TABLES ---------- */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+        th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+        th { background: var(--green-soft); color: var(--text); font-weight: 700; }
+        td small { color: var(--muted); display: block; }
+
+        .bars {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
         }
         .bar-row {
             display: grid;
-            grid-template-columns: 170px 1fr 190px;
-            gap: 12px;
+            grid-template-columns: 170px 1fr 200px;
+            gap: 14px;
             align-items: center;
-            font-size: 14px;
+            font-size: 14.5px;
         }
         .bar-track {
-            background: var(--light);
+            background: var(--green-soft);
             border: 1px solid var(--border);
             border-radius: 10px;
             height: 22px;
@@ -642,30 +708,11 @@
         }
         .bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, var(--gold), var(--green));
+            background: linear-gradient(90deg, var(--ochre), var(--green));
             border-radius: 10px;
             transition: width 0.6s ease;
         }
-        .bar-val {
-            text-align: right;
-            font-weight: 700;
-            color: var(--text);
-            font-size: 13px;
-        }
-
-        .source-note {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 14px;
-            line-height: 1.6;
-            max-width: 820px;
-        }
-
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-        th { background: var(--light); color: var(--text); }
-        td small { color: var(--muted); display: block; }
+        .bar-val { text-align: right; font-weight: 700; font-size: 13.5px; }
 
         /* ---------- MODAL ---------- */
         .modal-overlay {
@@ -680,28 +727,21 @@
         }
         .modal-overlay.open { display: flex; }
         .modal-box {
-            background: var(--white);
+            background: var(--card);
             color: var(--text);
             border-radius: 22px;
             max-width: 720px;
             width: 100%;
             max-height: 88vh;
             overflow-y: auto;
-            padding: 22px;
-            border-top: 5px solid var(--gold);
+            padding: 24px;
+            border-top: 5px solid var(--ochre);
             -webkit-overflow-scrolling: touch;
         }
-        .modal-close {
-            float: right;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: var(--light);
-            color: var(--text);
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
+        .modal-close-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 6px;
         }
         .modal-photo {
             display: block;
@@ -709,13 +749,19 @@
             height: 200px;
             object-fit: cover;
             border-radius: 14px;
-            margin: 6px 0 12px;
+            margin: 6px 0 14px;
         }
-        .block { background: var(--light); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-top: 10px; }
-        .block h4 { color: var(--green); margin-bottom: 5px; font-size: 14px; }
-        .block ul { padding-left: 18px; }
-        .block li, .block p { font-size: 13.5px; line-height: 1.55; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .block {
+            background: var(--green-soft);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .block h4 { color: var(--green-dark); margin-bottom: 6px; font-size: 15px; }
+        .block ul { padding-left: 20px; }
+        .block li, .block p { font-size: 14px; line-height: 1.65; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
         /* ---------- MOBILE BOTTOM NAV ---------- */
         .bottom-nav {
@@ -726,35 +772,23 @@
             bottom: 0;
             z-index: 1500;
             justify-content: space-around;
-            gap: 4px;
+            gap: 6px;
             background: var(--panel);
             backdrop-filter: blur(8px);
-            border-top: 3px solid var(--gold);
-            padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+            border-top: 3px solid var(--ochre);
+            padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
             box-shadow: 0 -8px 24px var(--shadow);
         }
-        .bnav-btn {
+        .bnav {
             flex: 1;
-            min-height: 54px;
-            background: none;
-            border: none;
-            color: var(--muted);
-            display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
+            min-height: 58px;
             padding: 6px 2px;
+            gap: 3px;
             font-size: 11px;
-            font-weight: 700;
-            border-radius: 14px;
-            cursor: pointer;
+            border-radius: 12px;
         }
-        .bnav-btn .bi { font-size: 20px; line-height: 1; }
-        .bnav-btn.active {
-            color: var(--green);
-            background: var(--light);
-        }
+        .bnav .bi { font-size: 19px; line-height: 1; }
 
         .hidden { display: none !important; }
 
@@ -764,85 +798,85 @@
             .tab-bar { display: none; }
             .bottom-nav { display: flex; }
 
-            body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+            body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 
             nav { padding: 10px 16px; }
-            .tractor { width: 44px; }
-            .logo { font-size: 18px; letter-spacing: 2px; }
-            .ctrl-btn { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
+            .logo-mark { width: 40px; height: 40px; border-radius: 11px; }
+            .logo { font-size: 19px; }
+            .tagline { font-size: 9.5px; letter-spacing: 1.2px; }
+            .btn { min-height: 44px; font-size: 13.5px; padding: 10px 14px; }
 
             .accent-panel {
                 left: 12px;
                 right: 12px;
                 top: auto;
-                bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+                bottom: calc(96px + env(safe-area-inset-bottom, 0px));
                 width: auto;
             }
 
-            .hero { padding: 16px 14px 2px; }
-            .hero-card { padding: 22px 22px 96px; border-radius: 20px; }
-            .hero-field { height: 90px; }
-            .hero-card h1 { font-size: 25px; }
-            .hero-card p { font-size: 14px; }
-            .chip { font-size: 12px; padding: 5px 10px; }
+            .hero { padding: 20px 14px 4px; }
+            .hero-card { padding: 26px 22px 110px; border-radius: 22px; }
+            .hero-field { height: 98px; }
+            .hero-card p { font-size: 15px; }
+            .chip { font-size: 12.5px; padding: 6px 11px; }
 
-            main { padding: 12px 14px 20px; }
-            .panel { padding: 16px; border-radius: 20px; margin-bottom: 16px; }
-            .panel h2 { font-size: 19px; }
+            main { padding: 16px 14px 24px; }
+            .panel { padding: 20px 18px; border-radius: 20px; margin-bottom: 20px; }
+            .panel h2 { font-size: 22px; }
+            .sub { font-size: 19px; margin: 28px 0 12px; }
+            .intro { font-size: 14.5px; }
 
             .toolbar {
                 flex-direction: column;
                 align-items: stretch;
-                padding: 10px;
-                gap: 8px;
-                margin: 10px 0 14px;
+                padding: 12px;
+                gap: 10px;
+                margin: 12px 0 18px;
             }
             .search-input {
                 width: 100%;
                 min-width: 0;
-                min-height: 48px;
                 font-size: 16px; /* stops iPhone zooming in on focus */
             }
             .filter-group {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 8px;
+                gap: 10px;
                 width: 100%;
             }
-            .filter-select {
-                width: 100%;
-                min-height: 46px;
-                font-size: 14px;
-            }
+            .filter-select { width: 100%; font-size: 14px; }
 
             .crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-            .crop-img { height: 112px; }
+            .crop-img { height: 116px; }
             .crop-emoji { font-size: 36px; }
-            .crop-body { padding: 11px; gap: 5px; }
-            .crop-body h4 { font-size: 15px; }
-            .crop-body p { font-size: 11.5px; }
-            .badge { font-size: 10px; padding: 2px 8px; }
-            .btn { font-size: 12.5px; min-height: 44px; }
+            .crop-body { padding: 12px; gap: 6px; }
+            .crop-body h4 { font-size: 15.5px; }
+            .crop-body p { font-size: 12px; }
+            .badge { font-size: 10.5px; padding: 3px 9px; }
 
             .info-grid { grid-template-columns: 1fr; }
-            .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .stat-card { padding: 12px; }
             .stat-card .val { font-size: 18px; }
-            .ic-big { font-size: 38px; }
-            .animal-head h3 { font-size: 19px; }
-            .topic-btn { font-size: 13px; padding: 9px 13px; }
+            .ic-big { font-size: 40px; }
+            .animal-head h3 { font-size: 21px; }
+
+            .form-grid { grid-template-columns: 1fr; gap: 14px; }
+            .form-actions .btn { flex: 1; }
+            .result-grid { grid-template-columns: 1fr; }
 
             .bar-row { grid-template-columns: 1fr; gap: 6px; }
-            .bar-val { text-align: left; font-size: 12.5px; }
+            .bar-val { text-align: left; font-size: 13px; }
 
             /* Tables become stacked cards on phones */
             table.stack thead { display: none; }
             table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
             table.stack tr {
-                background: var(--white);
+                background: var(--card);
                 border: 1px solid var(--border);
                 border-radius: 16px;
-                padding: 6px 12px;
-                margin-bottom: 10px;
+                padding: 8px 14px;
+                margin-bottom: 12px;
             }
             table.stack td {
                 display: flex;
@@ -850,22 +884,22 @@
                 align-items: center;
                 gap: 12px;
                 border: none;
-                padding: 7px 0;
+                padding: 8px 0;
                 text-align: right;
-                font-size: 13.5px;
+                font-size: 14px;
             }
             table.stack td::before {
                 content: attr(data-label);
                 font-weight: 700;
                 color: var(--muted);
                 text-align: left;
-                font-size: 12px;
+                font-size: 12.5px;
             }
             table.stack td.name {
                 display: block;
                 text-align: left;
-                font-size: 15px;
-                padding-bottom: 4px;
+                font-size: 15.5px;
+                padding-bottom: 6px;
                 border-bottom: 1px dashed var(--border);
                 margin-bottom: 4px;
             }
@@ -877,7 +911,7 @@
             .modal-box {
                 border-radius: 24px 24px 0 0;
                 max-height: 92vh;
-                padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+                padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
             }
             .modal-photo { height: 170px; }
             .grid-2 { grid-template-columns: 1fr; }
@@ -885,8 +919,8 @@
 
         @media (max-width: 380px) {
             .crop-grid { gap: 10px; }
-            .ctrl-btn { padding: 7px 10px; font-size: 12px; }
-            .tractor { width: 38px; }
+            .btn { padding: 9px 11px; font-size: 13px; }
+            .logo-mark { width: 36px; height: 36px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -910,20 +944,18 @@
 <header>
     <nav>
         <div class="brand">
-            <!-- Tractor icon -->
-            <svg class="tractor" viewBox="0 0 72 44" aria-hidden="true">
-                <rect x="46" y="2" width="3" height="16" rx="1.5" fill="#f2c94c"/>
-                <rect x="36" y="8" width="20" height="16" rx="3" fill="#f2c94c"/>
-                <rect x="40" y="11" width="11" height="8" rx="1.5" fill="#3f7a2e" opacity="0.9"/>
-                <rect x="8" y="18" width="30" height="13" rx="3" fill="#f2c94c"/>
-                <rect x="8" y="30" width="48" height="3" rx="1.5" fill="#1d160d"/>
-                <rect x="31" y="4" width="8" height="5" rx="2" fill="#1d160d"/>
-                <circle cx="52" cy="32" r="11" fill="#1d160d"/>
-                <circle cx="52" cy="32" r="4.5" fill="#efe6cf"/>
-                <circle cx="16" cy="36" r="7" fill="#1d160d"/>
-                <circle cx="16" cy="36" r="2.5" fill="#efe6cf"/>
+            <!-- BhoomiSetu logo: a sprout over the soil -->
+            <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="13" fill="#ffffff"/>
+                <path d="M6 33 Q24 26 42 33 V40 Q24 45 6 40 Z" fill="#6d4c2f"/>
+                <path d="M24 34 V21" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>
+                <path d="M24 25 C17 25 13 20 13 13 C20 13 24 18 24 25 Z" fill="#2e7d32"/>
+                <path d="M24 21 C24 14 28 10 35 10 C35 17 31 21 24 21 Z" fill="#66bb6a"/>
             </svg>
-            <div class="logo">DEVAGRO</div>
+            <div class="brand-text">
+                <div class="logo">BhoomiSetu</div>
+                <div class="tagline" data-i18n="tagline">Smart Farm Guide</div>
+            </div>
         </div>
         <div class="nav-right">
             <div class="nav-links">
@@ -932,12 +964,13 @@
                 <a href="#content" onclick="switchSection('msp-section')" data-i18n="navMsp">Govt Price (MSP)</a>
                 <a href="#content" onclick="switchSection('basics-section')" data-i18n="navBasics">Agriculture Basics</a>
                 <a href="#content" onclick="switchSection('animal-section')" data-i18n="navAnimal">Animal Husbandry</a>
+                <a href="#content" onclick="switchSection('advisor-section')" data-i18n="navAdvisor">Farm Advisor</a>
                 <a href="#content" onclick="switchSection('india-section')" data-i18n="navIndia">India Production</a>
             </div>
             <div class="controls">
-                <button type="button" id="lang-btn" class="ctrl-btn" onclick="toggleLang()">🌐 हिंदी</button>
-                <button type="button" id="accent-btn" class="ctrl-btn icon-only" onclick="toggleAccentPanel()" aria-label="Customise colours" title="Customise colours">🎨</button>
-                <button type="button" id="theme-btn" class="ctrl-btn" onclick="toggleTheme()">☀️ Light</button>
+                <button type="button" id="lang-btn" class="btn btn-header" onclick="toggleLang()">🌐 हिंदी</button>
+                <button type="button" id="accent-btn" class="btn btn-header btn-icon" onclick="toggleAccentPanel()" aria-label="Customise colours" title="Customise colours">🎨</button>
+                <button type="button" id="theme-btn" class="btn btn-header" onclick="toggleTheme()">🌙 Dark</button>
             </div>
         </div>
     </nav>
@@ -947,14 +980,14 @@
 <div class="accent-panel hidden" id="accent-panel" role="dialog" aria-label="Customise colours">
     <div class="ap-head">
         <b data-i18n="accentTitle">Customise colours</b>
-        <button type="button" class="ap-close" onclick="toggleAccentPanel()" aria-label="Close">✕</button>
+        <button type="button" class="btn btn-outline btn-icon" onclick="toggleAccentPanel()" aria-label="Close">✕</button>
     </div>
     <div class="swatches" id="swatches"></div>
     <label class="ap-custom">
         <span data-i18n="accentCustom">Your own colour</span>
-        <input type="color" id="accent-custom" value="#3f7a2e" oninput="pickAccent('custom')">
+        <input type="color" id="accent-custom" value="#2e7d32" oninput="pickAccent('custom')">
     </label>
-    <button type="button" class="ap-reset" onclick="resetAccent()" data-i18n="accentReset">Reset to default</button>
+    <button type="button" class="btn btn-outline btn-block ap-reset" onclick="resetAccent()" data-i18n="accentReset">Reset to default</button>
 </div>
 
 <div class="page">
@@ -965,18 +998,19 @@
             <h1 data-i18n="heroTitle">Normal Crops & Horticulture Registry</h1>
             <p data-i18n="heroDesc">Search any crop for growing notes, pest control and government MSP ranges.</p>
             <div class="chips" id="chips"></div>
-            <button type="button" class="cta" onclick="switchSection('normal-section')" data-i18n="ctaText">Explore crops →</button>
+            <button type="button" class="btn btn-light" onclick="switchSection('normal-section')" data-i18n="ctaText">Explore crops →</button>
         </div>
     </section>
 
     <main id="content">
         <div class="tab-bar">
-            <button type="button" class="main-tab active" data-tab="normal-section" onclick="switchSection('normal-section')" data-i18n="tabNormal">🌾 Normal / Field Crops</button>
-            <button type="button" class="main-tab" data-tab="horticulture-section" onclick="switchSection('horticulture-section')" data-i18n="tabHort">🍎 Horticulture Crops</button>
-            <button type="button" class="main-tab" data-tab="msp-section" onclick="switchSection('msp-section')" data-i18n="tabMsp">🏛️ Govt Price / MSP Tab</button>
-            <button type="button" class="main-tab" data-tab="basics-section" onclick="switchSection('basics-section')" data-i18n="tabBasics">🌱 Agriculture Basics</button>
-            <button type="button" class="main-tab" data-tab="animal-section" onclick="switchSection('animal-section')" data-i18n="tabAnimal">🐄 Animal Husbandry</button>
-            <button type="button" class="main-tab" data-tab="india-section" onclick="switchSection('india-section')" data-i18n="tabIndia">🇮🇳 India Production</button>
+            <button type="button" class="btn btn-outline btn-toggle active" data-tab="normal-section" onclick="switchSection('normal-section')" data-i18n="tabNormal">🌾 Normal / Field Crops</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="horticulture-section" onclick="switchSection('horticulture-section')" data-i18n="tabHort">🍎 Horticulture Crops</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="msp-section" onclick="switchSection('msp-section')" data-i18n="tabMsp">🏛️ Govt Price / MSP Tab</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="basics-section" onclick="switchSection('basics-section')" data-i18n="tabBasics">🌱 Agriculture Basics</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="animal-section" onclick="switchSection('animal-section')" data-i18n="tabAnimal">🐄 Animal Husbandry</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="advisor-section" onclick="switchSection('advisor-section')" data-i18n="tabAdvisor">🧭 Farm Advisor</button>
+            <button type="button" class="btn btn-outline btn-toggle" data-tab="india-section" onclick="switchSection('india-section')" data-i18n="tabIndia">🇮🇳 India Production</button>
         </div>
 
         <div class="toolbar" id="toolbar">
@@ -1018,7 +1052,7 @@
         <!-- SECTION 3: GOVT PRICE / MSP (crop search only, no season/soil filters) -->
         <section class="panel hidden" id="msp-section">
             <h2 data-i18n="mspHeading">🏛️ Government Procurement Price (MSP) & Indicative Range</h2>
-            <div class="table-wrap" style="margin-top: 12px;">
+            <div class="table-wrap" style="margin-top: 14px;">
                 <table class="stack">
                     <thead>
                         <tr>
@@ -1083,7 +1117,70 @@
             <p class="source-note" data-i18n="animalSource">Sources</p>
         </section>
 
-        <!-- SECTION 6: INDIA PRODUCTION (state comparison) -->
+        <!-- SECTION 6: FARM ADVISOR -->
+        <section class="panel hidden" id="advisor-section">
+            <h2 data-i18n="advisorHeading">🧭 Farm Advisor: which crops suit your land?</h2>
+            <p class="intro" data-i18n="advisorIntro">Enter your village, soil and water details.</p>
+
+            <div class="form-grid">
+                <label class="field">
+                    <span data-i18n="lblDistrict">District</span>
+                    <input type="text" id="f-district" list="district-list" data-ph="districtPh" placeholder="Type your district">
+                </label>
+                <label class="field">
+                    <span data-i18n="lblVillage">Village</span>
+                    <input type="text" id="f-village" data-ph="villagePh" placeholder="Type your village">
+                </label>
+                <label class="field">
+                    <span data-i18n="lblSoil">Soil type</span>
+                    <select id="f-soil"></select>
+                </label>
+                <label class="field">
+                    <span data-i18n="lblSeason">Season</span>
+                    <select id="f-season"></select>
+                </label>
+                <label class="field">
+                    <span data-i18n="lblIrrigation">Irrigation availability</span>
+                    <select id="f-irr"></select>
+                </label>
+                <label class="field">
+                    <span data-i18n="lblRainfall">Rainfall (mm per year)</span>
+                    <input type="number" id="f-rain" min="0" max="4000" step="10" placeholder="e.g. 950">
+                </label>
+                <label class="field">
+                    <span data-i18n="lblPh">Soil pH</span>
+                    <input type="number" id="f-ph" min="3" max="10" step="0.1" placeholder="e.g. 6.8">
+                    <small data-i18n="phHint">From a soil test (7 is neutral)</small>
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" onclick="runAdvisor()" data-i18n="findBtn">Find suitable crops</button>
+                <button type="button" class="btn btn-outline" onclick="clearAdvisor()" data-i18n="resetBtn">Clear form</button>
+            </div>
+            <p class="form-msg" id="advisor-msg"></p>
+
+            <datalist id="district-list">
+                <option value="Agar Malwa"><option value="Alirajpur"><option value="Anuppur"><option value="Ashoknagar">
+                <option value="Balaghat"><option value="Barwani"><option value="Betul"><option value="Bhind">
+                <option value="Bhopal"><option value="Burhanpur"><option value="Chhatarpur"><option value="Chhindwara">
+                <option value="Damoh"><option value="Datia"><option value="Dewas"><option value="Dhar">
+                <option value="Dindori"><option value="Guna"><option value="Gwalior"><option value="Harda">
+                <option value="Hoshangabad (Narmadapuram)"><option value="Indore"><option value="Jabalpur"><option value="Jhabua">
+                <option value="Katni"><option value="Khandwa"><option value="Khargone"><option value="Mandla">
+                <option value="Mandsaur"><option value="Morena"><option value="Narsinghpur"><option value="Neemuch">
+                <option value="Niwari"><option value="Panna"><option value="Raisen"><option value="Rajgarh">
+                <option value="Ratlam"><option value="Rewa"><option value="Sagar"><option value="Satna">
+                <option value="Sehore"><option value="Seoni"><option value="Shahdol"><option value="Shajapur">
+                <option value="Sheopur"><option value="Shivpuri"><option value="Sidhi"><option value="Singrauli">
+                <option value="Tikamgarh"><option value="Ujjain"><option value="Umaria"><option value="Vidisha">
+            </datalist>
+
+            <div id="advisor-results"></div>
+            <p class="source-note" data-i18n="advisorNote">Crop needs are typical values, not guarantees.</p>
+        </section>
+
+        <!-- SECTION 7: INDIA PRODUCTION (state comparison) -->
         <section class="panel hidden" id="india-section">
             <h2 data-i18n="indiaHeading">🇮🇳 Crop Production: India, State by State</h2>
             <p class="intro" data-i18n="indiaIntro">Pick a crop to see its top three producing states.</p>
@@ -1118,7 +1215,9 @@
 
 <div class="modal-overlay" id="modal" onclick="if(event.target.id==='modal') closeModal()">
     <div class="modal-box">
-        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+        <div class="modal-close-row">
+            <button type="button" class="btn btn-outline btn-icon" onclick="closeModal()" aria-label="Close">✕</button>
+        </div>
         <div id="modal-content"></div>
     </div>
 </div>
@@ -1126,6 +1225,8 @@
 <script>
     let lang = "en";
     let currentAnimal = "dairy";
+    let advisorBuilt = false;
+    let farmState = {};
 
     // ---------- PHOTO SETTINGS ----------
     // Put photos in this folder, next to index.html, named by crop id (e.g. images/wheat.jpg)
@@ -1139,14 +1240,15 @@
     const i18n = {
         en: {
             navNormal: "Normal Crops", navHort: "Horticulture", navMsp: "Govt Price (MSP)",
-            navBasics: "Agriculture Basics", navAnimal: "Animal Husbandry", navIndia: "India Production",
+            navBasics: "Agriculture Basics", navAnimal: "Animal Husbandry", navAdvisor: "Farm Advisor", navIndia: "India Production",
+            tagline: "Smart Farm Guide",
             eyebrow: "Smart farm guide",
             heroTitle: "Normal Crops & Horticulture Registry",
             heroDesc: "Search any crop for growing notes, pest control and government MSP ranges.",
             ctaText: "Explore crops →",
             chipField: "field crops", chipHort: "horticulture", chipMsp: "MSP & prices", chipAnimal: "livestock", chipIndia: "state data",
             tabNormal: "🌾 Normal / Field Crops", tabHort: "🍎 Horticulture Crops", tabMsp: "🏛️ Govt Price / MSP Tab",
-            tabBasics: "🌱 Agriculture Basics", tabAnimal: "🐄 Animal Husbandry", tabIndia: "🇮🇳 India Production",
+            tabBasics: "🌱 Agriculture Basics", tabAnimal: "🐄 Animal Husbandry", tabAdvisor: "🧭 Farm Advisor", tabIndia: "🇮🇳 India Production",
             allSeasons: "All Seasons", kharif: "Rainy / Kharif", rabi: "Winter / Rabi", zaid: "Summer / Zaid", perennial: "Perennial / Year-round",
             sKharif: "Kharif", sRabi: "Rabi", sZaid: "Zaid", sPerennial: "Perennial",
             allSoils: "All Soils",
@@ -1164,6 +1266,22 @@
             colIndicator: "Indicator", col2324: "2023-24", col2425: "2024-25",
             colSpecies: "Animal / bird", colPopulation: "Population",
             animalSource: "Sources: Basic Animal Husbandry Statistics 2024 and 2025 (Department of Animal Husbandry & Dairying); 20th Livestock Census 2019. Figures are national; state-wise animal counts are not shown here. This is general guidance, so confirm vaccines and doses with a local veterinarian.",
+            advisorHeading: "🧭 Farm Advisor: which crops suit your land?",
+            advisorIntro: "Enter your village, soil and water details. Crops are ranked by how well they fit typical crop needs. Use a soil test for an accurate pH.",
+            lblDistrict: "District", lblVillage: "Village", lblSoil: "Soil type", lblSeason: "Season",
+            lblIrrigation: "Irrigation availability", lblRainfall: "Rainfall (mm per year)", lblPh: "Soil pH",
+            phHint: "From a soil test (7 is neutral)",
+            districtPh: "Type your district", villagePh: "Type your village",
+            findBtn: "Find suitable crops", resetBtn: "Clear form", chooseOpt: "Choose…",
+            soilBlack: "Black", soilRed: "Red", soilAlluvial: "Alluvial", soilSandy: "Sandy",
+            irrAssured: "Assured (canal / borewell)", irrPartial: "Partial (some seasons)", irrRainfed: "Rainfed only",
+            resultsHeading: "Suggested crops", resultsFor: "Location",
+            matchBest: "Best match", matchGood: "Good match", matchPossible: "Possible",
+            noMatch: "No strong match. Try a soil test, or change the season or irrigation.",
+            checkSoil: "Soil", checkSeason: "Season", checkWater: "Water", checkRain: "Rain", checkPh: "pH",
+            advisorMissing: "Please fill in soil type, season, irrigation, rainfall and pH.",
+            advisorBadPh: "Soil pH must be between 3 and 10.",
+            advisorNote: "Crop needs are typical values, not guarantees. Confirm with your local agriculture office and a soil health card test.",
             indiaHeading: "🇮🇳 Crop Production: India, State by State",
             indiaIntro: "Pick a crop to see its top three producing states, or scroll the table for every crop's leaders. Figures are for 2023-24.",
             indiaCompareHeading: "Compare the top states for one crop",
@@ -1178,14 +1296,15 @@
         },
         hi: {
             navNormal: "सामान्य फसलें", navHort: "बागवानी (Horticulture)", navMsp: "सरकारी भाव (MSP)",
-            navBasics: "खेती की मूल बातें", navAnimal: "पशुपालन", navIndia: "भारत उत्पादन",
+            navBasics: "खेती की मूल बातें", navAnimal: "पशुपालन", navAdvisor: "खेत सलाहकार", navIndia: "भारत उत्पादन",
+            tagline: "स्मार्ट खेती गाइड",
             eyebrow: "स्मार्ट खेती गाइड",
             heroTitle: "सामान्य फसल और बागवानी रजिस्ट्री",
             heroDesc: "किसी भी फसल को खोजें: उगाने की जानकारी, कीट नियंत्रण और सरकारी MSP रेंज।",
             ctaText: "फसलें देखें →",
             chipField: "फसलें", chipHort: "बागवानी", chipMsp: "MSP व भाव", chipAnimal: "पशुपालन", chipIndia: "राज्य आँकड़े",
             tabNormal: "🌾 सामान्य फसलें", tabHort: "🍎 बागवानी फसलें", tabMsp: "🏛️ सरकारी भाव / MSP",
-            tabBasics: "🌱 खेती की मूल बातें", tabAnimal: "🐄 पशुपालन", tabIndia: "🇮🇳 भारत उत्पादन",
+            tabBasics: "🌱 खेती की मूल बातें", tabAnimal: "🐄 पशुपालन", tabAdvisor: "🧭 खेत सलाहकार", tabIndia: "🇮🇳 भारत उत्पादन",
             allSeasons: "सभी मौसम", kharif: "बारिश / खरीफ", rabi: "सर्दी / रबी", zaid: "गर्मी / जायद", perennial: "बारहमासी",
             sKharif: "खरीफ", sRabi: "रबी", sZaid: "जायद", sPerennial: "बारहमासी",
             allSoils: "सभी मिट्टियाँ",
@@ -1203,6 +1322,22 @@
             colIndicator: "सूचक", col2324: "2023-24", col2425: "2024-25",
             colSpecies: "पशु / पक्षी", colPopulation: "संख्या",
             animalSource: "स्रोत: मूलभूत पशुपालन सांख्यिकी 2024 और 2025 (पशुपालन एवं डेयरी विभाग); 20वीं पशुगणना 2019। आँकड़े राष्ट्रीय हैं; राज्यवार पशु संख्या यहाँ नहीं दिखाई गई है। यह सामान्य मार्गदर्शन है, टीके और खुराक की पुष्टि स्थानीय पशु चिकित्सक से करें।",
+            advisorHeading: "🧭 खेत सलाहकार: आपकी ज़मीन पर कौन-सी फसल ठीक है?",
+            advisorIntro: "अपने गाँव, मिट्टी और सिंचाई की जानकारी भरें। फसलें विशिष्ट फसल-ज़रूरतों के आधार पर उनके अनुकूल होने के क्रम में दिखाई जाती हैं। सटीक pH के लिए मृदा परीक्षण करवाएँ।",
+            lblDistrict: "ज़िला", lblVillage: "गाँव", lblSoil: "मिट्टी का प्रकार", lblSeason: "मौसम",
+            lblIrrigation: "सिंचाई की उपलब्धता", lblRainfall: "वर्षा (मिमी प्रति वर्ष)", lblPh: "मिट्टी का pH",
+            phHint: "मृदा परीक्षण से (7 उदासीन है)",
+            districtPh: "अपना ज़िला लिखें", villagePh: "अपना गाँव लिखें",
+            findBtn: "उपयुक्त फसलें खोजें", resetBtn: "फ़ॉर्म साफ करें", chooseOpt: "चुनें…",
+            soilBlack: "काली", soilRed: "लाल", soilAlluvial: "जलोढ़", soilSandy: "रेतीली",
+            irrAssured: "निश्चित (नहर / बोरवेल)", irrPartial: "आंशिक (कुछ मौसम में)", irrRainfed: "केवल वर्षा आधारित",
+            resultsHeading: "सुझाई गई फसलें", resultsFor: "स्थान",
+            matchBest: "सबसे उपयुक्त", matchGood: "अच्छा मेल", matchPossible: "संभव",
+            noMatch: "कोई मज़बूत मेल नहीं मिला। मृदा परीक्षण करें, या मौसम या सिंचाई बदलकर देखें।",
+            checkSoil: "मिट्टी", checkSeason: "मौसम", checkWater: "पानी", checkRain: "वर्षा", checkPh: "pH",
+            advisorMissing: "कृपया मिट्टी, मौसम, सिंचाई, वर्षा और pH भरें।",
+            advisorBadPh: "मिट्टी का pH 3 और 10 के बीच होना चाहिए।",
+            advisorNote: "फसल की ज़रूरतें सामान्य मान हैं, गारंटी नहीं। अपने कृषि कार्यालय और मृदा स्वास्थ्य कार्ड की जाँच से पुष्टि करें।",
             indiaHeading: "🇮🇳 फसल उत्पादन: भारत, राज्यवार",
             indiaIntro: "कोई फसल चुनें और उसके शीर्ष तीन उत्पादक राज्य देखें, या तालिका में सभी फसलों के अग्रणी राज्य देखें। आँकड़े 2023-24 के हैं।",
             indiaCompareHeading: "एक फसल के शीर्ष राज्यों की तुलना",
@@ -1226,18 +1361,19 @@
         { id: "msp-section",         icon: "🏛️", en: "MSP",       hi: "MSP" },
         { id: "basics-section",      icon: "🌱", en: "Basics",    hi: "मूल बातें" },
         { id: "animal-section",      icon: "🐄", en: "Livestock", hi: "पशुपालन" },
+        { id: "advisor-section",     icon: "🧭", en: "Advisor",   hi: "सलाहकार" },
         { id: "india-section",       icon: "🇮🇳", en: "India",     hi: "भारत" }
     ];
 
-    // ---------- FARM COLOUR THEMES (customiser) ----------
-    // hex = null means "Field", the built-in farm colours for the current mode
+    // ---------- COLOUR THEMES (customiser) ----------
+    // hex = null means "Field", the built-in brand green
     const ACCENTS = [
-        { key: "field",     hex: null,      dot: "#3f7a2e", en: "Field",     hi: "खेत" },
-        { key: "wheat",     hex: "#b7791f", dot: "#b7791f", en: "Wheat",     hi: "गेहूँ" },
-        { key: "soil",      hex: "#7a4e2d", dot: "#7a4e2d", en: "Soil",      hi: "मिट्टी" },
-        { key: "orchard",   hex: "#c2410c", dot: "#c2410c", en: "Orchard",   hi: "बगीचा" },
-        { key: "tea",       hex: "#2f6f5e", dot: "#2f6f5e", en: "Tea",       hi: "चाय" },
-        { key: "sunflower", hex: "#c9a227", dot: "#c9a227", en: "Sunflower", hi: "सूरजमुखी" }
+        { key: "field",  hex: null,      dot: "#2e7d32", en: "Field",  hi: "खेत" },
+        { key: "olive",  hex: "#6b7f2a", dot: "#6b7f2a", en: "Olive",  hi: "जैतून" },
+        { key: "forest", hex: "#1b5e20", dot: "#1b5e20", en: "Forest", hi: "जंगल" },
+        { key: "teal",   hex: "#2f6f5e", dot: "#2f6f5e", en: "Teal",   hi: "टील" },
+        { key: "earth",  hex: "#6d4c2f", dot: "#6d4c2f", en: "Earth",  hi: "मिट्टी" },
+        { key: "ochre",  hex: "#9a6b1f", dot: "#9a6b1f", en: "Ochre",  hi: "गेरुआ" }
     ];
     let currentAccent = { key: "field", hex: null };
 
@@ -1282,6 +1418,31 @@
         { id:"okra", section:"horticulture", category:"Vegetable", icon:"🥬", en:"Okra (Bhindi)", hi:"भिंडी", season:"zaid", soils:["alluvial","black"], msp:0, min:1200, max:3800, pest:"YVMV resistant seed + Neem oil" },
         { id:"tea", section:"horticulture", category:"Plantation", icon:"🍵", en:"Tea", hi:"चाय", season:"perennial", soils:["laterite","mountain"], msp:0, min:14000, max:28000, pest:"Organic neem sprays & regular pruning" }
     ];
+
+    // ---------- FARM ADVISOR: typical crop needs ----------
+    // water: "low" | "medium" | "high"   rain: 0 = under 600 mm, 1 = 600-1000 mm, 2 = over 1000 mm
+    // ph: typical [min, max] soil pH range. These are general values, not guarantees.
+    const REQ = {
+        wheat:{water:"medium",rain:0,ph:[6.0,7.5]},     rice:{water:"high",rain:2,ph:[5.0,7.5]},
+        maize:{water:"medium",rain:1,ph:[5.8,7.5]},      bajra:{water:"low",rain:0,ph:[6.5,8.0]},
+        jowar:{water:"low",rain:1,ph:[6.0,8.5]},         ragi:{water:"low",rain:1,ph:[5.0,7.0]},
+        barley:{water:"low",rain:0,ph:[6.5,8.0]},        soybean:{water:"low",rain:1,ph:[6.0,7.0]},
+        cotton:{water:"medium",rain:1,ph:[6.0,8.0]},     pigeonpea:{water:"low",rain:1,ph:[6.0,7.5]},
+        chickpea:{water:"low",rain:0,ph:[6.0,7.5]},      mustard:{water:"low",rain:0,ph:[6.0,7.5]},
+        groundnut:{water:"low",rain:1,ph:[5.5,7.0]},     moong:{water:"medium",rain:1,ph:[6.2,7.2]},
+        urad:{water:"low",rain:1,ph:[6.0,7.5]},          sunflower:{water:"low",rain:0,ph:[6.0,8.0]},
+        sesame:{water:"low",rain:0,ph:[5.5,8.0]},        sugarcane:{water:"high",rain:2,ph:[6.0,7.5]},
+        onion:{water:"medium",rain:0,ph:[6.0,7.5]},      potato:{water:"high",rain:1,ph:[5.2,6.5]},
+        tomato:{water:"medium",rain:1,ph:[6.0,7.0]},     chilli:{water:"medium",rain:1,ph:[6.0,7.0]},
+        garlic:{water:"medium",rain:0,ph:[6.0,7.0]},     turmeric:{water:"high",rain:2,ph:[5.5,7.5]},
+        ginger:{water:"high",rain:2,ph:[5.5,6.5]},       coriander:{water:"low",rain:0,ph:[6.5,7.5]},
+        banana:{water:"high",rain:2,ph:[6.0,7.5]},       mango:{water:"low",rain:1,ph:[5.5,7.5]},
+        guava:{water:"low",rain:1,ph:[6.0,7.5]},         pomegranate:{water:"low",rain:0,ph:[6.5,7.5]},
+        papaya:{water:"medium",rain:1,ph:[6.0,7.0]},     citrus:{water:"medium",rain:1,ph:[6.0,7.5]},
+        apple:{water:"medium",rain:1,ph:[6.0,7.0]},      brinjal:{water:"medium",rain:1,ph:[5.5,6.8]},
+        okra:{water:"medium",rain:1,ph:[6.0,7.0]},       tea:{water:"high",rain:2,ph:[4.5,6.0]}
+    };
+    const MAX_PART = { soil:3, season:3, water:2, rain:2, ph:2 };   // total = 12
 
     // ---------- AGRICULTURE BASICS (general information) ----------
     const BASICS = [
@@ -1561,17 +1722,17 @@
               hi:"2023-24 के शीर्ष तीन: पश्चिम बंगाल, उत्तर प्रदेश और महाराष्ट्र।" } }
     ];
 
-    // ---------- BACKGROUND THEMES (farm palettes, colours only) ----------
+    // ---------- BACKGROUND THEMES (earthy colours, subtle) ----------
     const THEMES = {
-        default:    { t1:"rgba(63,122,46,0.24)",  t2:"rgba(217,164,65,0.20)", light:["#f7f1df","#efe6cf"], dark:["#14110b","#1d2416"] },
-        Fruit:      { t1:"rgba(234,88,12,0.26)",  t2:"rgba(190,24,93,0.14)",  light:["#fff4e6","#fde3c4"], dark:["#1c1009","#2a170c"] },
-        Vegetable:  { t1:"rgba(101,163,13,0.26)", t2:"rgba(22,163,74,0.16)",  light:["#f3f8e4","#e2efc6"], dark:["#11180a","#1b2610"] },
-        Cereal:     { t1:"rgba(217,164,65,0.32)", t2:"rgba(146,64,14,0.14)",  light:["#fbf3dc","#f3e2b0"], dark:["#1c170a","#2a2210"] },
-        Pulse:      { t1:"rgba(132,130,30,0.22)", t2:"rgba(217,164,65,0.18)", light:["#f8f6e4","#eeeac0"], dark:["#15150a","#20200e"] },
-        Oilseed:    { t1:"rgba(234,179,8,0.30)",  t2:"rgba(161,98,7,0.14)",   light:["#fdf8dc","#f8ecb4"], dark:["#1c1a08","#282408"] },
-        Spice:      { t1:"rgba(153,27,27,0.20)",  t2:"rgba(194,65,12,0.18)",  light:["#fbeeea","#f5d9d0"], dark:["#1e0e0a","#2b1510"] },
-        Fibre:      { t1:"rgba(100,116,139,0.20)",t2:"rgba(255,255,255,0.40)", light:["#f4f6f2","#e6ebe0"], dark:["#11140f","#1a2018"] },
-        Plantation: { t1:"rgba(47,111,94,0.26)",  t2:"rgba(101,163,13,0.16)", light:["#eef6ef","#dcebdc"], dark:["#0b1510","#12211a"] }
+        default:    { t1:"rgba(46,125,50,0.16)",  t2:"rgba(183,134,43,0.14)", light:["#f6f3ea","#ece6d3"], dark:["#101410","#171d15"] },
+        Fruit:      { t1:"rgba(234,88,12,0.18)",  t2:"rgba(190,24,93,0.10)",  light:["#faf1e6","#f3e0c6"], dark:["#1c1009","#2a170c"] },
+        Vegetable:  { t1:"rgba(101,163,13,0.18)", t2:"rgba(22,163,74,0.12)",  light:["#f3f7e6","#e2ecc8"], dark:["#11180a","#1b2610"] },
+        Cereal:     { t1:"rgba(217,164,65,0.22)", t2:"rgba(146,64,14,0.10)",  light:["#f8f1dc","#efe0b4"], dark:["#1c170a","#2a2210"] },
+        Pulse:      { t1:"rgba(132,130,30,0.16)", t2:"rgba(217,164,65,0.14)", light:["#f6f5e2","#ebe8c0"], dark:["#15150a","#20200e"] },
+        Oilseed:    { t1:"rgba(234,179,8,0.20)",  t2:"rgba(161,98,7,0.10)",   light:["#faf6da","#f5e9b2"], dark:["#1c1a08","#282408"] },
+        Spice:      { t1:"rgba(153,27,27,0.14)",  t2:"rgba(194,65,12,0.12)",  light:["#f9ecE6","#f3d8cc"], dark:["#1e0e0a","#2b1510"] },
+        Fibre:      { t1:"rgba(100,116,139,0.14)",t2:"rgba(255,255,255,0.35)", light:["#f4f6f1","#e4eadc"], dark:["#11140f","#1a2018"] },
+        Plantation: { t1:"rgba(47,111,94,0.18)",  t2:"rgba(101,163,13,0.12)", light:["#eef5ee","#dbe9da"], dark:["#0b1510","#12211a"] }
     };
 
     const CATEGORY_THEME = {
@@ -1676,8 +1837,8 @@
     // ---------- HERO WHEAT FIELD (drawn in SVG, no images needed) ----------
     function buildHeroField() {
         const el = document.getElementById("hero-field");
-        const hillBack = `<path d="M0 78 Q180 30 360 70 T720 62 T1080 74 T1200 66 L1200 120 L0 120 Z" fill="rgba(127,179,90,0.45)"/>`;
-        const hillFront = `<path d="M0 98 Q240 72 480 94 T960 90 T1200 96 L1200 120 L0 120 Z" fill="rgba(47,74,34,0.85)"/>`;
+        const hillBack = `<path d="M0 78 Q180 30 360 70 T720 62 T1080 74 T1200 66 L1200 120 L0 120 Z" fill="rgba(129,199,132,0.45)"/>`;
+        const hillFront = `<path d="M0 98 Q240 72 480 94 T960 90 T1200 96 L1200 120 L0 120 Z" fill="rgba(27,94,32,0.85)"/>`;
         let stalks = "";
         for (let i = 0; i < 46; i++) {
             const x = 6 + i * 26 + (i % 3) * 4;
@@ -1740,18 +1901,18 @@
         const root = document.documentElement.style;
 
         if (!hex) {
-            ["--green", "--green-2", "--hdr-a", "--hdr-b", "--hdr-c"].forEach(v => root.removeProperty(v));
+            ["--green", "--green-dark", "--hdr-a", "--hdr-b", "--hdr-c"].forEach(v => root.removeProperty(v));
         } else {
             root.setProperty("--green", hex);
-            root.setProperty("--green-2", mixHex(hex, "#ffffff", 0.15));
+            root.setProperty("--green-dark", mixHex(hex, "#000000", 0.2));
             root.setProperty("--hdr-a", mixHex(hex, "#000000", 0.45));
-            root.setProperty("--hdr-b", mixHex(hex, "#000000", 0.20));
+            root.setProperty("--hdr-b", mixHex(hex, "#000000", 0.2));
             root.setProperty("--hdr-c", hex);
         }
 
         currentAccent = { key, hex };
         if (save) {
-            try { localStorage.setItem("devagro-accent", JSON.stringify(currentAccent)); } catch (e) {}
+            try { localStorage.setItem("bhoomisetu-accent", JSON.stringify(currentAccent)); } catch (e) {}
         }
         renderSwatches();
     }
@@ -1767,7 +1928,7 @@
 
     function resetAccent() {
         applyAccent("field", null);
-        document.getElementById("accent-custom").value = "#3f7a2e";
+        document.getElementById("accent-custom").value = "#2e7d32";
     }
 
     function renderSwatches() {
@@ -1807,7 +1968,7 @@
         SECTIONS.forEach(sec => {
             document.getElementById(sec).classList.toggle("hidden", sec !== id);
         });
-        document.querySelectorAll(".main-tab, .bnav-btn").forEach(btn => {
+        document.querySelectorAll(".btn-toggle").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.tab === id);
         });
         // Search bar only applies to the crop sections
@@ -1855,7 +2016,7 @@
                     </div>
                     <h4>${c[lang]}</h4>
                     <p>${c.msp ? `MSP: ₹${c.msp}/q • ` : ""}₹${c.min}–₹${c.max}/q</p>
-                    <button type="button" class="btn" onclick="openModal('${c.id}')">${t.viewGuide}</button>
+                    <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
                 </div>
             </article>
         `).join("");
@@ -1892,11 +2053,168 @@
         }).join("");
     }
 
+    // ---------- FARM ADVISOR ----------
+    function renderAdvisorOptions() {
+        const t = i18n[lang];
+        const current = advisorBuilt ? readFarmForm() : farmState;
+
+        const opts = (list, selected) => list.map(o =>
+            `<option value="${o.v}" ${o.v === (selected || "") ? "selected" : ""}>${o.l}</option>`).join("");
+
+        document.getElementById("f-soil").innerHTML = opts([
+            { v: "", l: t.chooseOpt }, { v: "black", l: t.soilBlack }, { v: "red", l: t.soilRed },
+            { v: "alluvial", l: t.soilAlluvial }, { v: "sandy", l: t.soilSandy }
+        ], current.soil);
+
+        document.getElementById("f-season").innerHTML = opts([
+            { v: "", l: t.chooseOpt }, { v: "kharif", l: t[SEASON_KEY.kharif] },
+            { v: "rabi", l: t[SEASON_KEY.rabi] }, { v: "zaid", l: t[SEASON_KEY.zaid] }
+        ], current.season);
+
+        document.getElementById("f-irr").innerHTML = opts([
+            { v: "", l: t.chooseOpt }, { v: "assured", l: t.irrAssured },
+            { v: "partial", l: t.irrPartial }, { v: "rainfed", l: t.irrRainfed }
+        ], current.irr);
+
+        document.querySelectorAll("[data-ph]").forEach(el => {
+            el.placeholder = t[el.dataset.ph];
+        });
+
+        if (!advisorBuilt) {
+            document.getElementById("f-district").value = current.district || "";
+            document.getElementById("f-village").value = current.village || "";
+            document.getElementById("f-rain").value = current.rain || "";
+            document.getElementById("f-ph").value = current.ph || "";
+            advisorBuilt = true;
+        }
+    }
+
+    function readFarmForm() {
+        return {
+            district: document.getElementById("f-district").value.trim(),
+            village: document.getElementById("f-village").value.trim(),
+            soil: document.getElementById("f-soil").value,
+            season: document.getElementById("f-season").value,
+            irr: document.getElementById("f-irr").value,
+            rain: document.getElementById("f-rain").value,
+            ph: document.getElementById("f-ph").value
+        };
+    }
+
+    // Score one crop against the farm. Max total is 12.
+    function scoreCrop(c, f) {
+        const r = REQ[c.id];
+        const soil = c.soils.includes(f.soil) ? 3 : 0;
+        const season = (c.season === f.season || c.season === "perennial") ? 3 : 0;
+
+        let water;
+        if (f.irr === "assured") water = 2;
+        else if (f.irr === "partial") water = r.water === "high" ? 1 : 2;
+        else water = r.water === "low" ? 2 : r.water === "medium" ? 1 : 0;
+
+        const diff = Math.abs(f.band - r.rain);
+        const rain = diff === 0 ? 2 : diff === 1 ? 1 : 0;
+
+        const [lo, hi] = r.ph;
+        const ph = (f.ph >= lo && f.ph <= hi) ? 2 : (f.ph >= lo - 0.5 && f.ph <= hi + 0.5) ? 1 : 0;
+
+        return { parts: { soil, season, water, rain, ph }, total: soil + season + water + rain + ph };
+    }
+
+    function partClass(key, value) {
+        if (value === MAX_PART[key]) return "ok";
+        if (value > 0) return "partial";
+        return "no";
+    }
+
+    function runAdvisor() {
+        const t = i18n[lang];
+        const msg = document.getElementById("advisor-msg");
+        const form = readFarmForm();
+        const rain = parseFloat(form.rain);
+        const ph = parseFloat(form.ph);
+
+        if (!form.soil || !form.season || !form.irr || isNaN(rain) || isNaN(ph)) {
+            msg.textContent = t.advisorMissing;
+            document.getElementById("advisor-results").innerHTML = "";
+            return;
+        }
+        if (ph < 3 || ph > 10) {
+            msg.textContent = t.advisorBadPh;
+            document.getElementById("advisor-results").innerHTML = "";
+            return;
+        }
+        msg.textContent = "";
+
+        try { localStorage.setItem("bhoomisetu-farm", JSON.stringify(form)); } catch (e) {}
+        farmState = form;
+
+        const f = {
+            soil: form.soil,
+            season: form.season,
+            irr: form.irr,
+            ph: ph,
+            band: rain < 600 ? 0 : rain <= 1000 ? 1 : 2
+        };
+
+        const ranked = cropRegistry
+            .map(c => ({ c, s: scoreCrop(c, f) }))
+            .filter(x => x.s.total >= 6)            // at least half the points
+            .sort((a, b) => b.s.total - a.s.total)
+            .slice(0, 12);
+
+        const out = document.getElementById("advisor-results");
+        if (!ranked.length) {
+            out.innerHTML = `<p class="intro">${t.noMatch}</p>`;
+            return;
+        }
+
+        const where = [form.village, form.district].filter(Boolean).join(", ") || "—";
+
+        out.innerHTML = `
+            <h3 class="sub">${t.resultsHeading}</h3>
+            <p class="intro">${t.resultsFor}: ${where}</p>
+            <div class="result-grid">
+                ${ranked.map(({ c, s }) => {
+                    const label = s.total >= 10 ? t.matchBest : s.total >= 8 ? t.matchGood : t.matchPossible;
+                    const pct = Math.round((s.total / 12) * 100);
+                    const checks = [
+                        ["checkSoil", "soil"], ["checkSeason", "season"], ["checkWater", "water"],
+                        ["checkRain", "rain"], ["checkPh", "ph"]
+                    ].map(([label2, key]) => {
+                        const cls = partClass(key, s.parts[key]);
+                        return `<span class="chk ${cls}">${t[label2]} ${cls === "ok" ? "✓" : cls === "partial" ? "~" : "✗"}</span>`;
+                    }).join("");
+                    return `
+                        <article class="result-card">
+                            <div class="rc-top">
+                                <span class="rc-icon">${c.icon}</span>
+                                <div>
+                                    <h4>${c[lang]}</h4>
+                                    <span class="match">${label} · ${pct}%</span>
+                                </div>
+                            </div>
+                            <div class="checks">${checks}</div>
+                            <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
+                        </article>`;
+                }).join("")}
+            </div>`;
+    }
+
+    function clearAdvisor() {
+        ["f-district", "f-village", "f-rain", "f-ph"].forEach(id => document.getElementById(id).value = "");
+        ["f-soil", "f-season", "f-irr"].forEach(id => document.getElementById(id).value = "");
+        document.getElementById("advisor-msg").textContent = "";
+        document.getElementById("advisor-results").innerHTML = "";
+        farmState = {};
+        try { localStorage.removeItem("bhoomisetu-farm"); } catch (e) {}
+    }
+
     // ---------- ANIMAL HUSBANDRY RENDER ----------
     function renderAnimalChips() {
         const hi = lang === "hi";
         document.getElementById("animal-chips").innerHTML = ANIMALS.map(a => `
-            <button type="button" class="topic-btn ${a.id === currentAnimal ? "active" : ""}" onclick="selectAnimal('${a.id}')">
+            <button type="button" class="btn btn-outline btn-toggle ${a.id === currentAnimal ? "active" : ""}" onclick="selectAnimal('${a.id}')">
                 ${a.icon} ${hi ? a.hi : a.en}
             </button>`).join("");
     }
@@ -2033,7 +2351,7 @@
     function renderBottomNav() {
         const hi = lang === "hi";
         document.getElementById("bottom-nav").innerHTML = NAV.map(n => `
-            <button type="button" class="bnav-btn ${n.id === currentSection ? "active" : ""}" data-tab="${n.id}" onclick="switchSection('${n.id}')">
+            <button type="button" class="btn btn-outline btn-toggle bnav ${n.id === currentSection ? "active" : ""}" data-tab="${n.id}" onclick="switchSection('${n.id}')">
                 <span class="bi">${n.icon}</span>
                 <span>${hi ? n.hi : n.en}</span>
             </button>`).join("");
@@ -2047,7 +2365,7 @@
         document.getElementById("modal-content").innerHTML = `
             <img class="modal-photo" src="${photoSrc(c)}" alt="${c.en}" onerror="this.remove()">
             <h2>${c.icon} ${c[lang]}</h2>
-            <p style="color:var(--muted); margin-top:4px;">${c.category} • ${c.section.toUpperCase()} • ${i18n[lang][SEASON_KEY[c.season]]}</p>
+            <p style="color:var(--muted); margin-top:6px;">${c.category} • ${c.section.toUpperCase()} • ${i18n[lang][SEASON_KEY[c.season]]}</p>
             <div class="block"><h4>${hi ? "सरकारी / बाज़ार भाव" : "Govt MSP & Indicative Range"}</h4><p>${c.msp ? `MSP: ₹${c.msp}/q • ` : ""}Min: ₹${c.min}/q • Max: ₹${c.max}/q</p></div>
             <div class="block"><h4>${hi ? "कैसे उगाना है" : "How to Grow"}</h4><p>${hi ? "मिट्टी की नमी, सही दूरी और रोग-मुक्त बीज/पौध से बुवाई करें।" : "Sow at recommended spacing with healthy seeds/planting material and proper drainage."}</p></div>
             <div class="grid-2">
@@ -2079,7 +2397,7 @@
         const wasDark = isDark();
         if (wasDark) document.documentElement.removeAttribute("data-theme");
         else document.documentElement.setAttribute("data-theme", "dark");
-        try { localStorage.setItem("devagro-mode", isDark() ? "dark" : "light"); } catch (e) {}
+        try { localStorage.setItem("bhoomisetu-mode", isDark() ? "dark" : "light"); } catch (e) {}
         applyThemeButton();
         refreshBackground();
     }
@@ -2090,16 +2408,17 @@
         document.getElementById("theme-btn").textContent = isDark() ? t.themeToLight : t.themeToDark;
     }
 
-    // Restore the saved light/dark mode and colour choice from this device
+    // Restore the saved light/dark mode, colour choice and farm details from this device
     function loadPrefs() {
         try {
-            if (localStorage.getItem("devagro-mode") === "light") {
-                document.documentElement.removeAttribute("data-theme");
+            if (localStorage.getItem("bhoomisetu-mode") === "dark") {
+                document.documentElement.setAttribute("data-theme", "dark");
             }
-            const saved = JSON.parse(localStorage.getItem("devagro-accent") || "null");
-            if (saved && saved.key) {
-                applyAccent(saved.key, saved.hex, false);
-            }
+            const saved = JSON.parse(localStorage.getItem("bhoomisetu-accent") || "null");
+            if (saved && saved.key) applyAccent(saved.key, saved.hex, false);
+
+            const farm = JSON.parse(localStorage.getItem("bhoomisetu-farm") || "null");
+            if (farm) farmState = farm;
         } catch (e) {}
     }
 
@@ -2124,6 +2443,7 @@
         renderAll();
         renderBasics();
         renderAnimal();
+        renderAdvisorOptions();
         renderIndia();
         renderSwatches();
     }
