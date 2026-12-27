@@ -836,7 +836,7 @@
                 width: 100%;
             }
             .filter-select { width: 100%; font-size: 15px; }
-            #hort-filter { grid-column: 1 / -1; }
+            #branch-filter { grid-column: 1 / -1; }
 
             .crop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
             .crop-img { height: 118px; }
@@ -1010,14 +1010,7 @@
         <div class="toolbar" id="toolbar">
             <input type="text" id="crop-search" class="search-input" placeholder="Search crops (e.g. wheat, fruits)..." oninput="renderAll()">
             <div class="filter-group" id="filter-group">
-                <select id="hort-filter" class="filter-select hidden" onchange="renderAll()">
-                    <option value="all" data-i18n="hAll">All horticulture</option>
-                    <option value="pomology" data-i18n="b_pomology">Pomology · Fruit</option>
-                    <option value="olericulture" data-i18n="b_olericulture">Olericulture · Vegetable</option>
-                    <option value="floriculture" data-i18n="b_floriculture">Floriculture · Flower</option>
-                    <option value="spice" data-i18n="b_spice">Spice</option>
-                    <option value="plantation" data-i18n="b_plantation">Plantation</option>
-                </select>
+                <select id="branch-filter" class="filter-select hidden" onchange="renderAll()"></select>
                 <select id="season-filter" class="filter-select" onchange="renderAll()">
                     <option value="all" data-i18n="allSeasons">All Seasons</option>
                     <option value="kharif" data-i18n="kharif">Rainy / Kharif</option>
@@ -1047,12 +1040,12 @@
         <!-- SECTION 2: HORTICULTURE (pomology, olericulture, floriculture, spices, plantation) -->
         <section class="panel hidden" id="horticulture-section">
             <h2 data-i18n="hortHeading">🍎 Section 2: Horticulture</h2>
-            <p class="intro" data-i18n="hortIntro">Fruits (pomology), vegetables (olericulture), flowers (floriculture), spices and plantation crops.</p>
+            <p class="intro" data-i18n="hortIntro">Fruits (pomology), vegetables (olericulture), flowers (floriculture), spices and plantation crops. Use the branch filter to view one group.</p>
             <div class="stats-line" id="hort-stats"></div>
             <div class="crop-grid" id="hort-grid"></div>
         </section>
 
-        <!-- SECTION 3: GOVT PRICE / MSP (crop search only, no season/soil filters) -->
+        <!-- SECTION 3: GOVT PRICE / MSP -->
         <section class="panel hidden" id="msp-section">
             <h2 data-i18n="mspHeading">🏛️ Government Procurement Price (MSP) & Indicative Range</h2>
             <div class="table-wrap" style="margin-top: 16px;">
@@ -1120,10 +1113,10 @@
             <p class="source-note" data-i18n="animalSource">Sources</p>
         </section>
 
-        <!-- SECTION 6: FARM ADVISOR -->
+        <!-- SECTION 6: FARM ADVISOR (soil, season and irrigation only) -->
         <section class="panel hidden" id="advisor-section">
             <h2 data-i18n="advisorHeading">🧭 Farm Advisor: which crops suit your land?</h2>
-            <p class="intro" data-i18n="advisorIntro">Enter your village, soil and water details.</p>
+            <p class="intro" data-i18n="advisorIntro">Enter your district, village, soil type, season and irrigation. Crops are ranked by how well they fit.</p>
 
             <div class="form-grid">
                 <label class="field">
@@ -1145,15 +1138,6 @@
                 <label class="field">
                     <span data-i18n="lblIrrigation">Irrigation availability</span>
                     <select id="f-irr"></select>
-                </label>
-                <label class="field">
-                    <span data-i18n="lblRainfall">Rainfall (mm per year)</span>
-                    <input type="number" id="f-rain" min="0" max="4000" step="10" placeholder="e.g. 950">
-                </label>
-                <label class="field">
-                    <span data-i18n="lblPh">Soil pH</span>
-                    <input type="number" id="f-ph" min="3" max="10" step="0.1" placeholder="e.g. 6.8">
-                    <small data-i18n="phHint">From a soil test (7 is neutral)</small>
                 </label>
             </div>
 
@@ -1256,6 +1240,8 @@
             sKharif: "Kharif", sRabi: "Rabi", sZaid: "Zaid", sPerennial: "Perennial",
             allSoils: "All Soils",
             hAll: "All horticulture",
+            b_allField: "All field crops", b_cereal: "Cereal", b_millet: "Millet", b_pulse: "Pulse", b_oilseed: "Oilseed",
+            b_fibre: "Fibre", b_fodder: "Fodder", b_cash: "Cash crop", b_medicinal: "Medicinal & aromatic",
             b_pomology: "Pomology · Fruit", b_olericulture: "Olericulture · Vegetable", b_floriculture: "Floriculture · Flower",
             b_spice: "Spice", b_plantation: "Plantation",
             priceMarket: "Market-based price",
@@ -1275,20 +1261,18 @@
             colSpecies: "Animal / bird", colPopulation: "Population",
             animalSource: "Sources: Basic Animal Husbandry Statistics 2024 and 2025 (Department of Animal Husbandry & Dairying); 20th Livestock Census 2019. Figures are national; state-wise animal counts are not shown here. This is general guidance, so confirm vaccines and doses with a local veterinarian.",
             advisorHeading: "🧭 Farm Advisor: which crops suit your land?",
-            advisorIntro: "Enter your village, soil and water details. Crops are ranked by how well they fit typical crop needs. Use a soil test for an accurate pH.",
+            advisorIntro: "Enter your district, village, soil type, season and irrigation. Crops are ranked by how well they fit.",
             lblDistrict: "District", lblVillage: "Village", lblSoil: "Soil type", lblSeason: "Season",
-            lblIrrigation: "Irrigation availability", lblRainfall: "Rainfall (mm per year)", lblPh: "Soil pH",
-            phHint: "From a soil test (7 is neutral)",
+            lblIrrigation: "Irrigation availability",
             districtPh: "Type your district", villagePh: "Type your village",
             findBtn: "Find suitable crops", resetBtn: "Clear form", chooseOpt: "Choose…",
             soilBlack: "Black", soilRed: "Red", soilAlluvial: "Alluvial", soilSandy: "Sandy",
             irrAssured: "Assured (canal / borewell)", irrPartial: "Partial (some seasons)", irrRainfed: "Rainfed only",
             resultsHeading: "Suggested crops", resultsFor: "Location",
             matchBest: "Best match", matchGood: "Good match", matchPossible: "Possible",
-            noMatch: "No strong match. Try a soil test, or change the season or irrigation.",
-            checkSoil: "Soil", checkSeason: "Season", checkWater: "Water", checkRain: "Rain", checkPh: "pH",
-            advisorMissing: "Please fill in soil type, season, irrigation, rainfall and pH.",
-            advisorBadPh: "Soil pH must be between 3 and 10.",
+            noMatch: "No strong match. Try a different season or irrigation option.",
+            checkSoil: "Soil", checkSeason: "Season", checkWater: "Water",
+            advisorMissing: "Please fill in soil type, season and irrigation.",
             advisorNote: "Crop needs are typical values, not guarantees. Confirm with your local agriculture office and a soil health card test.",
             indiaHeading: "🇮🇳 Crop Production: India, State by State",
             indiaIntro: "Pick a crop to see its top three producing states, or scroll the table for every crop's leaders. Figures are for 2023-24.",
@@ -1317,6 +1301,8 @@
             sKharif: "खरीफ", sRabi: "रबी", sZaid: "जायद", sPerennial: "बारहमासी",
             allSoils: "सभी मिट्टियाँ",
             hAll: "सभी बागवानी फसलें",
+            b_allField: "सभी सामान्य फसलें", b_cereal: "अनाज", b_millet: "मिलेट (मोटे अनाज)", b_pulse: "दलहन", b_oilseed: "तिलहन",
+            b_fibre: "रेशे वाली फसल", b_fodder: "चारा फसल", b_cash: "नकदी फसल", b_medicinal: "औषधीय व सुगंधित",
             b_pomology: "फल विज्ञान · फल", b_olericulture: "सब्ज़ी विज्ञान · सब्ज़ी", b_floriculture: "पुष्प कृषि · फूल",
             b_spice: "मसाला", b_plantation: "बागान",
             priceMarket: "बाज़ार आधारित भाव",
@@ -1336,20 +1322,18 @@
             colSpecies: "पशु / पक्षी", colPopulation: "संख्या",
             animalSource: "स्रोत: मूलभूत पशुपालन सांख्यिकी 2024 और 2025 (पशुपालन एवं डेयरी विभाग); 20वीं पशुगणना 2019। आँकड़े राष्ट्रीय हैं; राज्यवार पशु संख्या यहाँ नहीं दिखाई गई है। यह सामान्य मार्गदर्शन है, टीके और खुराक की पुष्टि स्थानीय पशु चिकित्सक से करें।",
             advisorHeading: "🧭 खेत सलाहकार: आपकी ज़मीन पर कौन-सी फसल ठीक है?",
-            advisorIntro: "अपने गाँव, मिट्टी और सिंचाई की जानकारी भरें। फसलें विशिष्ट फसल-ज़रूरतों के आधार पर उनके अनुकूल होने के क्रम में दिखाई जाती हैं। सटीक pH के लिए मृदा परीक्षण करवाएँ।",
+            advisorIntro: "अपना ज़िला, गाँव, मिट्टी का प्रकार, मौसम और सिंचाई भरें। फसलें उनके अनुकूल होने के क्रम में दिखाई जाती हैं।",
             lblDistrict: "ज़िला", lblVillage: "गाँव", lblSoil: "मिट्टी का प्रकार", lblSeason: "मौसम",
-            lblIrrigation: "सिंचाई की उपलब्धता", lblRainfall: "वर्षा (मिमी प्रति वर्ष)", lblPh: "मिट्टी का pH",
-            phHint: "मृदा परीक्षण से (7 उदासीन है)",
+            lblIrrigation: "सिंचाई की उपलब्धता",
             districtPh: "अपना ज़िला लिखें", villagePh: "अपना गाँव लिखें",
             findBtn: "उपयुक्त फसलें खोजें", resetBtn: "फ़ॉर्म साफ करें", chooseOpt: "चुनें…",
             soilBlack: "काली", soilRed: "लाल", soilAlluvial: "जलोढ़", soilSandy: "रेतीली",
             irrAssured: "निश्चित (नहर / बोरवेल)", irrPartial: "आंशिक (कुछ मौसम में)", irrRainfed: "केवल वर्षा आधारित",
             resultsHeading: "सुझाई गई फसलें", resultsFor: "स्थान",
             matchBest: "सबसे उपयुक्त", matchGood: "अच्छा मेल", matchPossible: "संभव",
-            noMatch: "कोई मज़बूत मेल नहीं मिला। मृदा परीक्षण करें, या मौसम या सिंचाई बदलकर देखें।",
-            checkSoil: "मिट्टी", checkSeason: "मौसम", checkWater: "पानी", checkRain: "वर्षा", checkPh: "pH",
-            advisorMissing: "कृपया मिट्टी, मौसम, सिंचाई, वर्षा और pH भरें।",
-            advisorBadPh: "मिट्टी का pH 3 और 10 के बीच होना चाहिए।",
+            noMatch: "कोई मज़बूत मेल नहीं मिला। दूसरा मौसम या सिंचाई विकल्प आज़माएँ।",
+            checkSoil: "मिट्टी", checkSeason: "मौसम", checkWater: "पानी",
+            advisorMissing: "कृपया मिट्टी का प्रकार, मौसम और सिंचाई भरें।",
             advisorNote: "फसल की ज़रूरतें सामान्य मान हैं, गारंटी नहीं। अपने कृषि कार्यालय और मृदा स्वास्थ्य कार्ड की जाँच से पुष्टि करें।",
             indiaHeading: "🇮🇳 फसल उत्पादन: भारत, राज्यवार",
             indiaIntro: "कोई फसल चुनें और उसके शीर्ष तीन उत्पादक राज्य देखें, या तालिका में सभी फसलों के अग्रणी राज्य देखें। आँकड़े 2023-24 के हैं।",
@@ -1391,8 +1375,19 @@
 
     let currentPalette = { key: "green", hex: null };
 
+    // ---------- CROP DATA ----------
+    // Water need per crop for the Farm Advisor: "low" | "medium" | "high"
+    const REQ = {
+        wheat:"medium", rice:"high", maize:"medium", bajra:"low", jowar:"low", ragi:"low", barley:"low",
+        soybean:"low", cotton:"medium", pigeonpea:"low", chickpea:"low", mustard:"low", groundnut:"low",
+        moong:"medium", urad:"low", sunflower:"low", sesame:"low", sugarcane:"high",
+        onion:"medium", potato:"high", tomato:"medium", chilli:"medium", garlic:"medium", turmeric:"high",
+        ginger:"high", coriander:"low", banana:"high", mango:"low", guava:"low", pomegranate:"low",
+        papaya:"medium", citrus:"medium", apple:"medium", brinjal:"medium", okra:"medium", tea:"high"
+    };
+
+    // Original crops (with prices from the earlier data)
     const cropRegistry = [
-        // --- NORMAL / FIELD CROPS (18) ---
         { id:"wheat", section:"normal", category:"Cereal", icon:"🌾", en:"Wheat", hi:"गेहूँ", season:"rabi", soils:["black","alluvial"], msp:2425, min:2250, max:2780, pest:"Propiconazole (rust), Imidacloprid (aphids)" },
         { id:"rice", section:"normal", category:"Cereal", icon:"🌾", en:"Rice (Paddy)", hi:"धान", season:"kharif", soils:["alluvial","red","laterite"], msp:2300, min:2050, max:2750, pest:"Cartap Hydrochloride / Chlorantraniliprole" },
         { id:"maize", section:"normal", category:"Cereal", icon:"🌽", en:"Maize", hi:"मक्का", season:"kharif", soils:["black","alluvial","red","mountain"], msp:2225, min:1900, max:2650, pest:"Neem oil / Spinetoram (Fall Armyworm)" },
@@ -1412,7 +1407,6 @@
         { id:"sesame", section:"normal", category:"Oilseed", icon:"⚪", en:"Sesame (Til)", hi:"तिल", season:"zaid", soils:["sandy","red","black"], msp:9267, min:8500, max:11800, pest:"Leaf webber control with Neem/BT" },
         { id:"sugarcane", section:"normal", category:"Cash Crop", icon:"🎋", en:"Sugarcane", hi:"गन्ना", season:"perennial", soils:["alluvial","black"], msp:340, min:315, max:410, pest:"Trichogramma cards + Chlorantraniliprole" },
 
-        // --- HORTICULTURE CROPS (original 18) ---
         { id:"onion", section:"horticulture", category:"Vegetable", icon:"🧅", en:"Onion", hi:"प्याज", season:"rabi", soils:["black","alluvial"], msp:0, min:900, max:3800, pest:"Mancozeb (purple blotch), Thrips spray" },
         { id:"potato", section:"horticulture", category:"Vegetable", icon:"🥔", en:"Potato", hi:"आलू", season:"rabi", soils:["alluvial","mountain"], msp:0, min:800, max:2600, pest:"Mancozeb/Metalaxyl for late blight" },
         { id:"tomato", section:"horticulture", category:"Vegetable", icon:"🍅", en:"Tomato", hi:"टमाटर", season:"rabi", soils:["red","black","alluvial"], msp:0, min:700, max:4500, pest:"Pheromone traps, Spinosad (fruit borer)" },
@@ -1433,133 +1427,231 @@
         { id:"tea", section:"horticulture", category:"Plantation", icon:"🍵", en:"Tea", hi:"चाय", season:"perennial", soils:["laterite","mountain"], msp:0, min:14000, max:28000, pest:"Organic neem sprays & regular pruning" }
     ];
 
-    // ---------- FARM ADVISOR: typical crop needs ----------
-    // water: "low" | "medium" | "high"   rain: 0 = under 600 mm, 1 = 600-1000 mm, 2 = over 1000 mm
-    // ph: typical [min, max] soil pH range. These are general values, not guarantees.
-    const REQ = {
-        wheat:{water:"medium",rain:0,ph:[6.0,7.5]},     rice:{water:"high",rain:2,ph:[5.0,7.5]},
-        maize:{water:"medium",rain:1,ph:[5.8,7.5]},      bajra:{water:"low",rain:0,ph:[6.5,8.0]},
-        jowar:{water:"low",rain:1,ph:[6.0,8.5]},         ragi:{water:"low",rain:1,ph:[5.0,7.0]},
-        barley:{water:"low",rain:0,ph:[6.5,8.0]},        soybean:{water:"low",rain:1,ph:[6.0,7.0]},
-        cotton:{water:"medium",rain:1,ph:[6.0,8.0]},     pigeonpea:{water:"low",rain:1,ph:[6.0,7.5]},
-        chickpea:{water:"low",rain:0,ph:[6.0,7.5]},      mustard:{water:"low",rain:0,ph:[6.0,7.5]},
-        groundnut:{water:"low",rain:1,ph:[5.5,7.0]},     moong:{water:"medium",rain:1,ph:[6.2,7.2]},
-        urad:{water:"low",rain:1,ph:[6.0,7.5]},          sunflower:{water:"low",rain:0,ph:[6.0,8.0]},
-        sesame:{water:"low",rain:0,ph:[5.5,8.0]},        sugarcane:{water:"high",rain:2,ph:[6.0,7.5]},
-        onion:{water:"medium",rain:0,ph:[6.0,7.5]},      potato:{water:"high",rain:1,ph:[5.2,6.5]},
-        tomato:{water:"medium",rain:1,ph:[6.0,7.0]},     chilli:{water:"medium",rain:1,ph:[6.0,7.0]},
-        garlic:{water:"medium",rain:0,ph:[6.0,7.0]},     turmeric:{water:"high",rain:2,ph:[5.5,7.5]},
-        ginger:{water:"high",rain:2,ph:[5.5,6.5]},       coriander:{water:"low",rain:0,ph:[6.5,7.5]},
-        banana:{water:"high",rain:2,ph:[6.0,7.5]},       mango:{water:"low",rain:1,ph:[5.5,7.5]},
-        guava:{water:"low",rain:1,ph:[6.0,7.5]},         pomegranate:{water:"low",rain:0,ph:[6.5,7.5]},
-        papaya:{water:"medium",rain:1,ph:[6.0,7.0]},     citrus:{water:"medium",rain:1,ph:[6.0,7.5]},
-        apple:{water:"medium",rain:1,ph:[6.0,7.0]},      brinjal:{water:"medium",rain:1,ph:[5.5,6.8]},
-        okra:{water:"medium",rain:1,ph:[6.0,7.0]},       tea:{water:"high",rain:2,ph:[4.5,6.0]}
+    // Branch groups used by the filters
+    const FIELD_BRANCHES = ["cereal", "millet", "pulse", "oilseed", "fibre", "fodder", "cash", "medicinal"];
+
+    const CATEGORY_BY_BRANCH = {
+        cereal:"Cereal", millet:"Millet", pulse:"Pulse", oilseed:"Oilseed", fibre:"Fibre", fodder:"Fodder",
+        cash:"Cash Crop", medicinal:"Medicinal", pomology:"Fruit", olericulture:"Vegetable",
+        floriculture:"Flower", spice:"Spice", plantation:"Plantation"
     };
-    const MAX_PART = { soil:3, season:3, water:2, rain:2, ph:2 };   // total = 12
 
-    // ---------- NEW HORTICULTURE CROPS (75) ----------
-    // Row format: [id, section, branch, category, icon, English, Hindi, season, soils, water, rain, pH min, pH max, pest note]
-    // Prices are not included (set to "Market-based"), because no verified range was available.
-    const NEW_CROPS = [
-        // Olericulture: vegetables
-        ["cauliflower","horticulture","olericulture","Vegetable","🥦","Cauliflower","फूलगोभी","rabi",["alluvial","black","red"],"medium",1,6.0,7.0,"Aphids and diamondback moth: neem spray, pheromone traps"],
-        ["cabbage","horticulture","olericulture","Vegetable","🥬","Cabbage","पत्तागोभी","rabi",["alluvial","black","red"],"medium",1,6.0,7.0,"Diamondback moth and aphids: neem spray, light traps"],
-        ["peas","horticulture","olericulture","Vegetable","🫛","Garden Pea","मटर","rabi",["alluvial","black","mountain"],"medium",0,6.0,7.5,"Pod borer and powdery mildew: timely sowing, sulfur dust"],
-        ["carrot","horticulture","olericulture","Vegetable","🥕","Carrot","गाजर","rabi",["alluvial","sandy","black"],"medium",0,6.0,7.0,"Leaf blight and aphids: crop rotation, neem spray"],
-        ["radish","horticulture","olericulture","Vegetable","🌱","Radish","मूली","rabi",["alluvial","sandy","black"],"medium",1,6.0,7.0,"Flea beetle and aphids: neem spray, fine netting"],
-        ["spinach","horticulture","olericulture","Vegetable","🍃","Spinach","पालक","rabi",["alluvial","black"],"medium",1,6.0,7.5,"Leaf miner and damping off: clean seed, neem spray"],
-        ["bittergourd","horticulture","olericulture","Vegetable","🥒","Bitter Gourd","करेला","kharif",["alluvial","black","red"],"medium",1,6.0,7.0,"Fruit fly: fruit-fly traps, bagging of fruits"],
-        ["bottlegourd","horticulture","olericulture","Vegetable","🥒","Bottle Gourd","लौकी","kharif",["alluvial","black","red"],"medium",1,6.0,7.0,"Fruit fly and downy mildew: traps, neem spray"],
-        ["ridgegourd","horticulture","olericulture","Vegetable","🥒","Ridge Gourd","तोरई","kharif",["alluvial","black","red"],"medium",1,6.0,7.0,"Fruit fly and leaf beetle: traps, neem spray"],
-        ["cucumber","horticulture","olericulture","Vegetable","🥒","Cucumber","खीरा","zaid",["alluvial","sandy","red"],"medium",1,6.0,7.0,"Red pumpkin beetle and downy mildew: traps, neem oil"],
-        ["pumpkin","horticulture","olericulture","Vegetable","🎃","Pumpkin","कद्दू","kharif",["alluvial","black","red"],"medium",1,6.0,7.5,"Fruit fly and powdery mildew: bagging, neem spray"],
-        ["capsicum","horticulture","olericulture","Vegetable","🫑","Capsicum","शिमला मिर्च","rabi",["alluvial","black","red"],"medium",1,6.0,7.0,"Thrips and mites: sticky traps, neem spray"],
-        ["frenchbean","horticulture","olericulture","Vegetable","🫘","French Bean","फ्रेंच बीन","kharif",["alluvial","red","black"],"medium",1,6.0,7.0,"Pod borer and aphids: neem spray, timely harvest"],
-        ["clusterbean","horticulture","olericulture","Vegetable","🫛","Cluster Bean","ग्वार फली","kharif",["sandy","red","black"],"low",0,7.0,8.0,"Leaf spot and whitefly: resistant seed, neem spray"],
-        ["beetroot","horticulture","olericulture","Vegetable","🌱","Beetroot","चुकंदर","rabi",["alluvial","sandy","black"],"medium",0,6.0,7.5,"Leaf spot and aphids: crop rotation, neem spray"],
-        ["sweetpotato","horticulture","olericulture","Vegetable","🍠","Sweet Potato","शकरकंद","kharif",["sandy","red","alluvial"],"low",1,5.5,7.0,"Weevil and leaf roller: clean vine cuttings, traps"],
-        ["drumstick","horticulture","olericulture","Vegetable","🌿","Drumstick (Moringa)","सहजन","perennial",["red","sandy","black"],"low",0,6.0,7.5,"Pod borer and leaf webber: neem spray, hand picking"],
-        ["cowpea","horticulture","olericulture","Vegetable","🫘","Cowpea","लोबिया","kharif",["sandy","red","alluvial"],"low",1,6.0,7.0,"Pod borer and aphids: neem spray, resistant varieties"],
-        ["lettuce","horticulture","olericulture","Vegetable","🥬","Lettuce","सलाद पत्ता","rabi",["alluvial","black"],"medium",0,6.0,7.0,"Aphids and slugs: neem spray, mulching"],
-        ["broccoli","horticulture","olericulture","Vegetable","🥦","Broccoli","ब्रोकली","rabi",["alluvial","black"],"medium",1,6.0,7.0,"Diamondback moth and aphids: neem spray, traps"],
-        ["colocasia","horticulture","olericulture","Vegetable","🍠","Colocasia (Arbi)","अरबी","kharif",["alluvial","black","laterite"],"high",2,5.5,7.0,"Leaf blight and aphids: healthy corms, good drainage"],
-        ["yam","horticulture","olericulture","Vegetable","🍠","Elephant Foot Yam","ओल (जमीकंद)","kharif",["alluvial","red","laterite"],"medium",1,6.0,7.0,"Scale insects and leaf blight: healthy seed pieces, mulching"],
-        ["tapioca","horticulture","olericulture","Vegetable","🍠","Tapioca (Cassava)","कसावा","perennial",["red","laterite","sandy"],"low",1,5.5,7.0,"Mealybug and mosaic virus: clean stem cuttings, neem spray"],
-        ["knolkhol","horticulture","olericulture","Vegetable","🥬","Knol-Khol","गांठगोभी","rabi",["alluvial","black"],"medium",1,6.0,7.0,"Diamondback moth and aphids: neem spray, traps"],
-        ["methileaf","horticulture","olericulture","Vegetable","🌿","Fenugreek Leaves","मेथी (पत्ती)","rabi",["alluvial","black","sandy"],"medium",0,6.0,7.5,"Leaf spot and aphids: clean seed, neem spray"],
+    const NORMAL_BRANCH = {
+        wheat:"cereal", rice:"cereal", maize:"cereal", barley:"cereal",
+        bajra:"millet", jowar:"millet", ragi:"millet",
+        soybean:"oilseed", mustard:"oilseed", groundnut:"oilseed", sunflower:"oilseed", sesame:"oilseed",
+        cotton:"fibre", pigeonpea:"pulse", chickpea:"pulse", moong:"pulse", urad:"pulse", sugarcane:"cash"
+    };
 
-        // Pomology: fruits
-        ["sapota","horticulture","pomology","Fruit","🟤","Sapota (Chikoo)","चीकू","perennial",["alluvial","black","red"],"medium",1,6.0,8.0,"Leaf spot and fruit borer: sanitation, neem spray"],
-        ["litchi","horticulture","pomology","Fruit","🍒","Litchi","लीची","perennial",["alluvial","laterite"],"high",2,5.5,7.0,"Mites and fruit borer: sanitation, bagging of fruits"],
-        ["custardapple","horticulture","pomology","Fruit","🍏","Custard Apple (Sitaphal)","शरीफा","perennial",["black","red","laterite"],"low",0,6.0,7.5,"Mealybug and fruit fly: traps, bagging"],
-        ["jackfruit","horticulture","pomology","Fruit","🌳","Jackfruit","कटहल","perennial",["laterite","alluvial","red"],"medium",2,5.5,7.0,"Fruit borer and mealybug: sanitation, neem spray"],
-        ["watermelon","horticulture","pomology","Fruit","🍉","Watermelon","तरबूज","zaid",["sandy","alluvial"],"low",0,6.0,7.0,"Fruit fly and wilt: mulching, traps, resistant varieties"],
-        ["muskmelon","horticulture","pomology","Fruit","🍈","Muskmelon","खरबूजा","zaid",["sandy","alluvial"],"low",0,6.0,7.5,"Fruit fly and powdery mildew: traps, sulfur dust"],
-        ["pineapple","horticulture","pomology","Fruit","🍍","Pineapple","अनानास","perennial",["red","laterite","sandy"],"medium",2,4.5,6.0,"Mealybug and heart rot: clean suckers, good drainage"],
-        ["strawberry","horticulture","pomology","Fruit","🍓","Strawberry","स्ट्रॉबेरी","rabi",["alluvial","mountain"],"medium",1,5.5,7.0,"Powdery mildew and mites: sulfur spray, mulching"],
-        ["grapes","horticulture","pomology","Fruit","🍇","Grapes","अंगूर","perennial",["black","alluvial","red"],"low",1,6.5,7.5,"Downy mildew and thrips: pruning, copper spray, drip irrigation"],
-        ["pear","horticulture","pomology","Fruit","🍐","Pear","नाशपाती","perennial",["alluvial","mountain"],"medium",1,6.0,7.0,"Psylla and scab: sanitation, timely sprays"],
-        ["peach","horticulture","pomology","Fruit","🍑","Peach","आड़ू","perennial",["alluvial","mountain"],"medium",1,6.0,7.0,"Fruit fly and leaf curl: pruning, traps"],
-        ["plum","horticulture","pomology","Fruit","🟣","Plum","आलूबुखारा","perennial",["mountain","alluvial"],"medium",1,6.0,7.0,"Aphids and fruit fly: traps, sanitation"],
-        ["lime","horticulture","pomology","Fruit","🍋","Kagzi Lime","कागज़ी नींबू","perennial",["black","alluvial","red"],"medium",1,6.0,7.5,"Citrus canker and psylla: copper spray, sanitation"],
-        ["mosambi","horticulture","pomology","Fruit","🍊","Sweet Lime (Mosambi)","मौसंबी","perennial",["black","alluvial"],"medium",1,6.0,7.5,"Psylla and citrus canker: sanitation, copper spray"],
-        ["ber","horticulture","pomology","Fruit","🟠","Ber (Indian Jujube)","बेर","perennial",["sandy","red","black"],"low",0,6.5,8.5,"Fruit fly and powdery mildew: traps, sulfur dust"],
-        ["karonda","horticulture","pomology","Fruit","🔴","Karonda","करौंदा","perennial",["red","laterite","sandy"],"low",0,6.0,8.0,"Leaf miner and stem borer: pruning, neem spray"],
-        ["amla","horticulture","pomology","Fruit","🟢","Amla (Indian Gooseberry)","आँवला","perennial",["alluvial","red","black"],"low",1,6.5,8.5,"Leaf blight and stem borer: sanitation, neem spray"],
-        ["jamun","horticulture","pomology","Fruit","🫐","Jamun","जामुन","perennial",["alluvial","laterite","red"],"medium",2,5.5,7.5,"Fruit fly and stem borer: traps, pruning"],
-        ["fig","horticulture","pomology","Fruit","🟤","Fig","अंजीर","perennial",["black","sandy","alluvial"],"low",0,6.0,7.5,"Fruit fly and mites: traps, pruning"],
-        ["dragonfruit","horticulture","pomology","Fruit","🐉","Dragon Fruit","ड्रैगन फ्रूट","perennial",["sandy","red","alluvial"],"low",0,5.5,7.0,"Stem rot and mealybug: good drainage, sanitation"],
-        ["avocado","horticulture","pomology","Fruit","🥑","Avocado","एवोकाडो","perennial",["laterite","alluvial","red"],"medium",2,5.5,7.0,"Root rot and thrips: drainage, sanitation"],
-        ["passionfruit","horticulture","pomology","Fruit","🟡","Passion Fruit","पैशन फ्रूट","perennial",["red","laterite","alluvial"],"medium",2,5.5,7.0,"Woodiness virus and fruit fly: certified seedlings, traps"],
-        ["datepalm","horticulture","pomology","Fruit","🌴","Date Palm","खजूर","perennial",["sandy","alluvial"],"low",0,7.0,8.5,"Red palm weevil: pheromone traps, sanitation"],
+    const BRANCH_BY_CAT = { Fruit:"pomology", Vegetable:"olericulture", Flower:"floriculture", Spice:"spice", Plantation:"plantation" };
 
-        // Floriculture: flowers
-        ["rose","horticulture","floriculture","Flower","🌹","Rose","गुलाब","perennial",["alluvial","red","black"],"medium",1,6.0,7.0,"Black spot, aphids and thrips: sanitation, neem spray"],
-        ["marigold","horticulture","floriculture","Flower","🌼","Marigold","गेंदा","kharif",["alluvial","black","red"],"medium",1,6.0,7.5,"Thrips and leaf miner: sticky traps, neem spray"],
-        ["chrysanthemum","horticulture","floriculture","Flower","🏵️","Chrysanthemum","गुलदाउदी","rabi",["alluvial","red","black"],"medium",1,6.0,7.5,"Aphids and leaf spot: neem spray, pinching, sanitation"],
-        ["gladiolus","horticulture","floriculture","Flower","🌷","Gladiolus","ग्लेडियोलस","rabi",["alluvial","sandy","black"],"medium",1,6.0,7.0,"Thrips and corm rot: treated corms, good drainage"],
-        ["tuberose","horticulture","floriculture","Flower","🌸","Tuberose","रजनीगंधा","kharif",["alluvial","black","red"],"medium",1,6.0,7.0,"Thrips and bulb rot: healthy bulbs, drainage"],
-        ["jasmine","horticulture","floriculture","Flower","🌼","Jasmine","चमेली","perennial",["red","alluvial","black"],"medium",1,6.0,7.5,"Bud worm and leaf roller: pruning, neem spray"],
-        ["carnation","horticulture","floriculture","Flower","🌸","Carnation","कार्नेशन","rabi",["alluvial","mountain"],"medium",1,6.0,7.0,"Thrips and wilt: drainage, sanitation"],
-        ["gerbera","horticulture","floriculture","Flower","🌼","Gerbera","जरबेरा","perennial",["alluvial","red"],"medium",1,5.5,6.8,"Aphids and mites: sanitation, neem spray"],
-        ["anthurium","horticulture","floriculture","Flower","🌺","Anthurium","एंथुरियम","perennial",["laterite","alluvial"],"high",2,5.5,6.5,"Mealybug and root rot: shade, drainage, sanitation"],
-        ["orchid","horticulture","floriculture","Flower","💮","Orchid","ऑर्किड","perennial",["laterite","mountain"],"high",2,5.0,6.5,"Scale and mealybug: sanitation, neem spray"],
-        ["lily","horticulture","floriculture","Flower","💐","Lily","लिली","rabi",["alluvial","mountain"],"medium",1,6.0,7.0,"Aphids and lily beetle: hand picking, neem spray"],
-        ["chinaaster","horticulture","floriculture","Flower","🌸","China Aster","चाइना एस्टर","rabi",["alluvial","black","red"],"medium",1,6.0,7.5,"Wilt and aphids: crop rotation, sanitation"],
-        ["hibiscus","horticulture","floriculture","Flower","🌺","Hibiscus","गुड़हल","perennial",["alluvial","red","black"],"medium",2,6.0,7.5,"Mealybug and whitefly: sanitation, neem spray"],
+    const BRANCH_OPTIONS = {
+        normal: [["all","b_allField"],["cereal","b_cereal"],["millet","b_millet"],["pulse","b_pulse"],["oilseed","b_oilseed"],["fibre","b_fibre"],["fodder","b_fodder"],["cash","b_cash"],["medicinal","b_medicinal"]],
+        horticulture: [["all","hAll"],["pomology","b_pomology"],["olericulture","b_olericulture"],["floriculture","b_floriculture"],["spice","b_spice"],["plantation","b_plantation"]]
+    };
 
-        // Spices
-        ["blackpepper","horticulture","spice","Spice","⚫","Black Pepper","काली मिर्च","perennial",["laterite","red","mountain"],"high",2,5.5,6.5,"Foot rot and quick wilt: drainage, Bordeaux mixture"],
-        ["cardamom","horticulture","spice","Spice","🌿","Cardamom","इलायची","perennial",["mountain","laterite"],"high",2,5.0,6.0,"Thrips and capsule rot: shade, sanitation"],
-        ["cinnamon","horticulture","spice","Spice","🟫","Cinnamon","दालचीनी","perennial",["laterite","alluvial"],"high",2,5.5,7.0,"Leaf spot and stem borer: sanitation, pruning"],
-        ["clove","horticulture","spice","Spice","🟤","Clove","लौंग","perennial",["laterite","mountain"],"high",2,5.5,7.0,"Stem borer and leaf spot: sanitation, neem spray"],
-        ["nutmeg","horticulture","spice","Spice","🌰","Nutmeg","जायफल","perennial",["laterite","red"],"high",2,5.5,6.5,"Stem borer and fruit rot: sanitation, shade"],
-        ["fennel","horticulture","spice","Spice","🌿","Fennel","सौंफ","rabi",["alluvial","black","sandy"],"low",0,6.5,8.0,"Aphids and blight: neem spray, sanitation"],
-        ["cumin","horticulture","spice","Spice","🟤","Cumin","जीरा","rabi",["sandy","alluvial","black"],"low",0,7.0,8.0,"Blight and wilt: seed treatment, drainage"],
-        ["fenugreek","horticulture","spice","Spice","🌿","Fenugreek Seed","मेथी दाना","rabi",["alluvial","black","sandy"],"low",0,6.0,7.5,"Powdery mildew and leaf spot: clean seed, sulfur dust"],
-        ["ajwain","horticulture","spice","Spice","🌿","Ajwain (Carom)","अजवाइन","rabi",["alluvial","black","sandy"],"low",0,6.5,8.0,"Aphids and powdery mildew: neem spray, sanitation"],
-        ["vanilla","horticulture","spice","Spice","🌿","Vanilla","वेनिला","perennial",["laterite","red"],"high",2,5.5,7.0,"Root rot and stem rot: shade, drainage"],
+    // Added crops: id|English|Hindi|icon|branch|season|soils|water|pest
+    // Prices are not included (shown as market-based); pest notes are general.
+    const NEW_RAW = `
+cauliflower|Cauliflower|फूलगोभी|🥦|olericulture|rabi|alluvial,black,red|medium|Aphids and diamondback moth: neem spray, pheromone traps
+cabbage|Cabbage|पत्तागोभी|🥬|olericulture|rabi|alluvial,black,red|medium|Diamondback moth and aphids: neem spray, light traps
+peas|Garden Pea|मटर|🫛|olericulture|rabi|alluvial,black,mountain|medium|Pod borer and powdery mildew: timely sowing, sulfur dust
+carrot|Carrot|गाजर|🥕|olericulture|rabi|alluvial,sandy,black|medium|Leaf blight and aphids: crop rotation, neem spray
+radish|Radish|मूली|🌱|olericulture|rabi|alluvial,sandy,black|medium|Flea beetle and aphids: neem spray, fine netting
+spinach|Spinach|पालक|🍃|olericulture|rabi|alluvial,black|medium|Leaf miner and damping off: clean seed, neem spray
+bittergourd|Bitter Gourd|करेला|🥒|olericulture|kharif|alluvial,black,red|medium|Fruit fly: fruit-fly traps, bagging of fruits
+bottlegourd|Bottle Gourd|लौकी|🥒|olericulture|kharif|alluvial,black,red|medium|Fruit fly and downy mildew: traps, neem spray
+ridgegourd|Ridge Gourd|तोरई|🥒|olericulture|kharif|alluvial,black,red|medium|Fruit fly and leaf beetle: traps, neem spray
+cucumber|Cucumber|खीरा|🥒|olericulture|zaid|alluvial,sandy,red|medium|Red pumpkin beetle and downy mildew: traps, neem oil
+pumpkin|Pumpkin|कद्दू|🎃|olericulture|kharif|alluvial,black,red|medium|Fruit fly and powdery mildew: bagging, neem spray
+capsicum|Capsicum|शिमला मिर्च|🫑|olericulture|rabi|alluvial,black,red|medium|Thrips and mites: sticky traps, neem spray
+frenchbean|French Bean|फ्रेंच बीन|🫘|olericulture|kharif|alluvial,red,black|medium|Pod borer and aphids: neem spray, timely harvest
+clusterbean|Cluster Bean|ग्वार फली|🫛|olericulture|kharif|sandy,red,black|low|Leaf spot and whitefly: resistant seed, neem spray
+beetroot|Beetroot|चुकंदर|🌱|olericulture|rabi|alluvial,sandy,black|medium|Leaf spot and aphids: crop rotation, neem spray
+sweetpotato|Sweet Potato|शकरकंद|🍠|olericulture|kharif|sandy,red,alluvial|low|Weevil and leaf roller: clean vine cuttings, traps
+drumstick|Drumstick (Moringa)|सहजन|🌿|olericulture|perennial|red,sandy,black|low|Pod borer and leaf webber: neem spray, hand picking
+cowpea|Cowpea|लोबिया|🫘|olericulture|kharif|sandy,red,alluvial|low|Pod borer and aphids: neem spray, resistant varieties
+lettuce|Lettuce|सलाद पत्ता|🥬|olericulture|rabi|alluvial,black|medium|Aphids and slugs: neem spray, mulching
+broccoli|Broccoli|ब्रोकली|🥦|olericulture|rabi|alluvial,black|medium|Diamondback moth and aphids: neem spray, traps
+colocasia|Colocasia (Arbi)|अरबी|🍠|olericulture|kharif|alluvial,black,laterite|high|Leaf blight and aphids: healthy corms, good drainage
+yam|Elephant Foot Yam|ओल (जमीकंद)|🍠|olericulture|kharif|alluvial,red,laterite|medium|Scale insects and leaf blight: healthy seed pieces, mulching
+tapioca|Tapioca (Cassava)|कसावा|🍠|olericulture|perennial|red,laterite,sandy|low|Mealybug and mosaic virus: clean stem cuttings, neem spray
+knolkhol|Knol-Khol|गांठगोभी|🥬|olericulture|rabi|alluvial,black|medium|Diamondback moth and aphids: neem spray, traps
+methileaf|Fenugreek Leaves|मेथी (पत्ती)|🌿|olericulture|rabi|alluvial,black,sandy|medium|Leaf spot and aphids: clean seed, neem spray
+ashgourd|Ash Gourd|पेठा|🎃|olericulture|kharif|alluvial,black,red|medium|Fruit fly and powdery mildew: traps, bagging of fruits
+snakegourd|Snake Gourd|चिचिंडा|🥒|olericulture|kharif|alluvial,black,red|medium|Fruit fly and leaf spot: traps, sanitation
+spongegourd|Sponge Gourd|नेनुआ|🥒|olericulture|kharif|alluvial,black,red|medium|Fruit fly and aphids: traps, neem spray
+ivygourd|Ivy Gourd|टिंडा|🥒|olericulture|kharif|alluvial,red,black|medium|Fruit fly and leaf beetle: traps, neem spray
+pointedgourd|Pointed Gourd|परवल|🥒|olericulture|kharif|alluvial,black,red|high|Fruit fly and leaf beetle: traps, healthy runners
+chayote|Chayote|चायोते|🥒|olericulture|perennial|alluvial,red,mountain|medium|Fruit fly and mites: traps, pruning, sanitation
+celery|Celery|सेलेरी|🥬|olericulture|rabi|alluvial,black,mountain|high|Leaf blight and aphids: crop rotation, neem spray
+leek|Leek|लीक|🧅|olericulture|rabi|alluvial,black|medium|Thrips and rust: sanitation, neem spray
+springonion|Spring Onion|हरा प्याज़|🧅|olericulture|rabi|alluvial,black,red|medium|Thrips and purple blotch: sanitation, neem spray
+corianderleaf|Coriander Leaves|हरा धनिया|🌿|olericulture|rabi|alluvial,black|medium|Leaf spot and aphids: clean seed, neem spray
+mint|Mint|पुदीना|🌿|olericulture|perennial|alluvial,black|high|Rust and leaf spot: clean rhizomes, sanitation
+amaranth|Amaranth (Chaulai)|चौलाई|🥬|olericulture|kharif|alluvial,black,red,sandy|low|Leaf webber and aphids: neem spray, hand picking
+basella|Basella (Poi)|पोई|🥬|olericulture|kharif|alluvial,black,red|medium|Leaf-eating caterpillars: hand picking, neem spray
+turnip|Turnip|शलजम|🥕|olericulture|rabi|alluvial,sandy,black|medium|Aphids and leaf spot: neem spray, crop rotation
+sweetcorn|Sweet Corn|स्वीट कॉर्न|🌽|olericulture|kharif|alluvial,black,red|medium|Stem borer and fall armyworm: neem spray, traps
+broadbean|Broad Bean|बाकला|🫘|olericulture|rabi|alluvial,black,mountain|medium|Aphids and rust: sanitation, neem spray
+lotusstem|Lotus Stem|कमलककड़ी|🪷|olericulture|perennial|black,alluvial|high|Rhizome rot and leaf spot: healthy rhizomes, water management
+redcabbage|Red Cabbage|लाल पत्तागोभी|🥬|olericulture|rabi|alluvial,black,mountain|medium|Diamondback moth and aphids: neem spray, traps
+kale|Kale|केल|🥬|olericulture|rabi|alluvial,mountain|medium|Diamondback moth and aphids: neem spray, traps
+asparagus|Asparagus|एस्पेरेगस|🌿|olericulture|perennial|sandy,alluvial|medium|Asparagus beetle and rust: sanitation, resistant varieties
+zucchini|Zucchini|ज़ुकिनी|🥒|olericulture|rabi|alluvial,black,red|medium|Powdery mildew and fruit fly: sulfur dust, traps
+parsley|Parsley|अजमोद|🌿|olericulture|rabi|alluvial,black|medium|Leaf spot and aphids: clean seed, neem spray
+bokchoy|Bok Choy|बोक चोय|🥬|olericulture|rabi|alluvial,black,mountain|medium|Aphids and flea beetle: neem spray, fine netting
+yardlongbean|Yard-long Bean|बरबटी|🫛|olericulture|kharif|alluvial,red,black|medium|Pod borer and aphids: neem spray, timely picking
+brusselssprout|Brussels Sprout|ब्रसल्स स्प्राउट|🥬|olericulture|rabi|mountain,alluvial|medium|Aphids and diamondback moth: neem spray, netting
+artichoke|Globe Artichoke|ग्लोब आर्टिचोक|🌿|olericulture|rabi|mountain,alluvial|medium|Aphids and plume moth: sanitation, neem spray
+waterchestnut|Water Chestnut (Singhara)|सिंघाड़ा|🌰|olericulture|kharif|black,alluvial|high|Leaf beetle and rot: pond sanitation, healthy seed
+chinesecabbage|Chinese Cabbage|चाइनीज़ कैबेज|🥬|olericulture|rabi|alluvial,black,mountain|medium|Aphids and soft rot: drainage, neem spray
+dill|Dill|सुवा|🌿|olericulture|rabi|alluvial,black,sandy|low|Aphids and leaf spot: neem spray, sanitation
+sapota|Sapota (Chikoo)|चीकू|🟤|pomology|perennial|alluvial,black,red|medium|Leaf spot and fruit borer: sanitation, neem spray
+litchi|Litchi|लीची|🍒|pomology|perennial|alluvial,laterite|high|Mites and fruit borer: sanitation, bagging of fruits
+custardapple|Custard Apple (Sitaphal)|शरीफा|🍏|pomology|perennial|black,red,laterite|low|Mealybug and fruit fly: traps, bagging
+jackfruit|Jackfruit|कटहल|🌳|pomology|perennial|laterite,alluvial,red|medium|Fruit borer and mealybug: sanitation, neem spray
+watermelon|Watermelon|तरबूज|🍉|pomology|zaid|sandy,alluvial|low|Fruit fly and wilt: mulching, traps, resistant varieties
+muskmelon|Muskmelon|खरबूजा|🍈|pomology|zaid|sandy,alluvial|low|Fruit fly and powdery mildew: traps, sulfur dust
+pineapple|Pineapple|अनानास|🍍|pomology|perennial|red,laterite,sandy|medium|Mealybug and heart rot: clean suckers, good drainage
+strawberry|Strawberry|स्ट्रॉबेरी|🍓|pomology|rabi|alluvial,mountain|medium|Powdery mildew and mites: sulfur spray, mulching
+grapes|Grapes|अंगूर|🍇|pomology|perennial|black,alluvial,red|low|Downy mildew and thrips: pruning, copper spray, drip irrigation
+pear|Pear|नाशपाती|🍐|pomology|perennial|alluvial,mountain|medium|Psylla and scab: sanitation, timely sprays
+peach|Peach|आड़ू|🍑|pomology|perennial|alluvial,mountain|medium|Fruit fly and leaf curl: pruning, traps
+plum|Plum|आलूबुखारा|🟣|pomology|perennial|mountain,alluvial|medium|Aphids and fruit fly: traps, sanitation
+lime|Kagzi Lime|कागज़ी नींबू|🍋|pomology|perennial|black,alluvial,red|medium|Citrus canker and psylla: copper spray, sanitation
+mosambi|Sweet Lime (Mosambi)|मौसंबी|🍊|pomology|perennial|black,alluvial|medium|Psylla and citrus canker: sanitation, copper spray
+ber|Ber (Indian Jujube)|बेर|🟠|pomology|perennial|sandy,red,black|low|Fruit fly and powdery mildew: traps, sulfur dust
+karonda|Karonda|करौंदा|🔴|pomology|perennial|red,laterite,sandy|low|Leaf miner and stem borer: pruning, neem spray
+amla|Amla (Indian Gooseberry)|आँवला|🟢|pomology|perennial|alluvial,red,black|low|Leaf blight and stem borer: sanitation, neem spray
+jamun|Jamun|जामुन|🫐|pomology|perennial|alluvial,laterite,red|medium|Fruit fly and stem borer: traps, pruning
+fig|Fig|अंजीर|🟤|pomology|perennial|black,sandy,alluvial|low|Fruit fly and mites: traps, pruning
+dragonfruit|Dragon Fruit|ड्रैगन फ्रूट|🐉|pomology|perennial|sandy,red,alluvial|low|Stem rot and mealybug: good drainage, sanitation
+avocado|Avocado|एवोकाडो|🥑|pomology|perennial|laterite,alluvial,red|medium|Root rot and thrips: drainage, sanitation
+passionfruit|Passion Fruit|पैशन फ्रूट|🟡|pomology|perennial|red,laterite,alluvial|medium|Woodiness virus and fruit fly: certified seedlings, traps
+datepalm|Date Palm|खजूर|🌴|pomology|perennial|sandy,alluvial|low|Red palm weevil: pheromone traps, sanitation
+rose|Rose|गुलाब|🌹|floriculture|perennial|alluvial,red,black|medium|Black spot, aphids and thrips: sanitation, neem spray
+marigold|Marigold|गेंदा|🌼|floriculture|kharif|alluvial,black,red|medium|Thrips and leaf miner: sticky traps, neem spray
+chrysanthemum|Chrysanthemum|गुलदाउदी|🏵️|floriculture|rabi|alluvial,red,black|medium|Aphids and leaf spot: neem spray, pinching, sanitation
+gladiolus|Gladiolus|ग्लेडियोलस|🌷|floriculture|rabi|alluvial,sandy,black|medium|Thrips and corm rot: treated corms, good drainage
+tuberose|Tuberose|रजनीगंधा|🌸|floriculture|kharif|alluvial,black,red|medium|Thrips and bulb rot: healthy bulbs, drainage
+jasmine|Jasmine|चमेली|🌼|floriculture|perennial|red,alluvial,black|medium|Bud worm and leaf roller: pruning, neem spray
+carnation|Carnation|कार्नेशन|🌸|floriculture|rabi|alluvial,mountain|medium|Thrips and wilt: drainage, sanitation
+gerbera|Gerbera|जरबेरा|🌼|floriculture|perennial|alluvial,red|medium|Aphids and mites: sanitation, neem spray
+anthurium|Anthurium|एंथुरियम|🌺|floriculture|perennial|laterite,alluvial|high|Mealybug and root rot: shade, drainage, sanitation
+orchid|Orchid|ऑर्किड|💮|floriculture|perennial|laterite,mountain|high|Scale and mealybug: sanitation, neem spray
+lily|Lily|लिली|💐|floriculture|rabi|alluvial,mountain|medium|Aphids and lily beetle: hand picking, neem spray
+chinaaster|China Aster|चाइना एस्टर|🌸|floriculture|rabi|alluvial,black,red|medium|Wilt and aphids: crop rotation, sanitation
+hibiscus|Hibiscus|गुड़हल|🌺|floriculture|perennial|alluvial,red,black|medium|Mealybug and whitefly: sanitation, neem spray
+dahlia|Dahlia|डालिया|🌺|floriculture|rabi|alluvial,red,mountain|medium|Aphids and thrips: sanitation, neem spray, staking
+zinnia|Zinnia|जिनिया|🌼|floriculture|kharif|alluvial,black,red|medium|Leaf spot and aphids: neem spray, sanitation
+petunia|Petunia|पिटूनिया|🌸|floriculture|rabi|alluvial,red|medium|Aphids and leaf miner: neem spray, sticky traps
+calendula|Calendula|कैलेंडुला|🌼|floriculture|rabi|alluvial,black,sandy|low|Aphids and powdery mildew: sanitation, sulfur dust
+cosmos|Cosmos|कॉसमॉस|🌸|floriculture|kharif|alluvial,sandy,black|low|Aphids and caterpillars: hand picking, neem spray
+phlox|Phlox|फ्लॉक्स|🌸|floriculture|rabi|alluvial,black|medium|Powdery mildew and aphids: sulfur dust, sanitation
+snapdragon|Snapdragon|स्नैपड्रैगन|🌺|floriculture|rabi|alluvial,mountain|medium|Rust and aphids: resistant varieties, neem spray
+lavender|Lavender|लैवेंडर|💜|floriculture|perennial|sandy,alluvial,mountain|low|Root rot and aphids: good drainage, sanitation
+iris|Iris|आइरिस|🌷|floriculture|rabi|alluvial,mountain|medium|Rhizome rot and thrips: healthy rhizomes, drainage
+tulip|Tulip|ट्यूलिप|🌷|floriculture|rabi|mountain,alluvial|medium|Bulb rot and aphids: treated bulbs, good drainage
+daffodil|Daffodil|डैफोडिल|🌼|floriculture|rabi|mountain|medium|Bulb rot: healthy bulbs, drainage, sanitation
+amaryllis|Amaryllis|एमरिलिस|🌺|floriculture|rabi|alluvial,red|medium|Bulb rot and thrips: healthy bulbs, drainage
+gaillardia|Gaillardia|गेलार्डिया|🌼|floriculture|kharif|sandy,red,alluvial|low|Leaf spot and aphids: neem spray, sanitation
+balsam|Balsam|बालसम|🌸|floriculture|kharif|alluvial,black,red|medium|Stem rot and aphids: good drainage, sanitation
+portulaca|Portulaca|पोर्चुलाका|🌸|floriculture|kharif|sandy,red,alluvial|low|Stem rot in wet soil: good drainage, avoid overwatering
+periwinkle|Periwinkle (Sadabahar)|सदाबहार|🌸|floriculture|perennial|sandy,alluvial,red|low|Root rot and leaf spot: drainage, sanitation
+hydrangea|Hydrangea|हाइड्रेंजिया|💠|floriculture|perennial|mountain,laterite|high|Leaf spot and root rot: shade, mulching, drainage
+anemone|Anemone|एनीमोन|🌸|floriculture|rabi|mountain,alluvial|medium|Corm rot and aphids: healthy corms, drainage
+ranunculus|Ranunculus|रेननकुलस|🌼|floriculture|rabi|alluvial,mountain|medium|Corm rot and aphids: healthy corms, drainage
+lisianthus|Lisianthus|लिसिएंथस|🌸|floriculture|rabi|alluvial,red|medium|Thrips and root rot: sanitation, drainage
+statice|Statice|स्टैटिस|🌸|floriculture|perennial|sandy,alluvial|low|Leaf spot and aphids: neem spray, drainage
+dianthus|Dianthus (Sweet William)|डायन्थस|🌸|floriculture|rabi|alluvial,mountain|medium|Rust and aphids: sanitation, sulfur dust
+salvia|Salvia|सैल्विया|🌺|floriculture|rabi|alluvial,black,red|medium|Aphids and leaf spot: neem spray, sanitation
+pansy|Pansy|पैंसी|🌼|floriculture|rabi|mountain,alluvial|medium|Aphids and damping off: clean seed, drainage
+bougainvillea|Bougainvillea|बोगनवेलिया|🌺|floriculture|perennial|alluvial,red,sandy,black|low|Mealybug and whitefly: pruning, neem spray
+plumeria|Plumeria (Champa)|चंपा|🌸|floriculture|perennial|sandy,alluvial,red|low|Stem borer and rust: pruning, sanitation
+crossandra|Crossandra (Kanakambara)|कनकाम्बर|🌺|floriculture|perennial|alluvial,red,black|medium|Thrips and root rot: sanitation, drainage
+celosia|Celosia (Cockscomb)|मुर्गकेशी|🌺|floriculture|kharif|alluvial,black,red|medium|Leaf spot and aphids: sanitation, neem spray
+ixora|Ixora|इक्सोरा|🌺|floriculture|perennial|laterite,red,alluvial|medium|Scale and mealybug: sanitation, neem spray
+lotusflower|Lotus (Flower)|कमल|🪷|floriculture|perennial|black,alluvial|high|Stem rot and aphids: clean water, sanitation
+hollyhock|Hollyhock|होलीहॉक|🌸|floriculture|rabi|alluvial,black|medium|Rust and leaf spot: resistant varieties, sanitation
+delphinium|Delphinium|डेल्फिनियम|🌸|floriculture|rabi|mountain|medium|Aphids and root rot: drainage, sanitation
+stock|Stock|स्टॉक|🌸|floriculture|rabi|alluvial,black|medium|Damping off and aphids: clean seed, drainage
+nasturtium|Nasturtium|नास्टर्शियम|🌼|floriculture|rabi|alluvial,sandy|low|Aphids and caterpillars: hand picking, neem spray
+cornflower|Cornflower|कॉर्नफ्लॉवर|🌸|floriculture|rabi|alluvial,black|low|Rust and aphids: sanitation, neem spray
+coleus|Coleus|कोलियस|🍃|floriculture|perennial|alluvial,red,black|medium|Mealybug and leaf spot: sanitation, neem spray
+blackpepper|Black Pepper|काली मिर्च|⚫|spice|perennial|laterite,red,mountain|high|Foot rot and quick wilt: drainage, Bordeaux mixture
+cardamom|Cardamom|इलायची|🌿|spice|perennial|mountain,laterite|high|Thrips and capsule rot: shade, sanitation
+cinnamon|Cinnamon|दालचीनी|🟫|spice|perennial|laterite,alluvial|high|Leaf spot and stem borer: sanitation, pruning
+clove|Clove|लौंग|🟤|spice|perennial|laterite,mountain|high|Stem borer and leaf spot: sanitation, neem spray
+nutmeg|Nutmeg|जायफल|🌰|spice|perennial|laterite,red|high|Stem borer and fruit rot: sanitation, shade
+fennel|Fennel|सौंफ|🌿|spice|rabi|alluvial,black,sandy|low|Aphids and blight: neem spray, sanitation
+cumin|Cumin|जीरा|🟤|spice|rabi|sandy,alluvial,black|low|Blight and wilt: seed treatment, drainage
+fenugreek|Fenugreek Seed|मेथी दाना|🌿|spice|rabi|alluvial,black,sandy|low|Powdery mildew and leaf spot: clean seed, sulfur dust
+ajwain|Ajwain (Carom)|अजवाइन|🌿|spice|rabi|alluvial,black,sandy|low|Aphids and powdery mildew: neem spray, sanitation
+vanilla|Vanilla|वेनिला|🌿|spice|perennial|laterite,red|high|Root rot and stem rot: shade, drainage
+coconut|Coconut|नारियल|🥥|plantation|perennial|laterite,alluvial,red|high|Rhinoceros beetle and root wilt: sanitation, traps
+coffee|Coffee|कॉफी|☕|plantation|perennial|laterite,mountain|high|Berry borer and leaf rust: shade, sanitation
+cashew|Cashew|काजू|🌰|plantation|perennial|laterite,sandy,red|low|Tea mosquito bug: pruning, neem spray
+arecanut|Arecanut (Supari)|सुपारी|🌴|plantation|perennial|laterite,alluvial|high|Mite and fruit rot: sanitation, drainage
+oats|Oats|जई|🌾|cereal|rabi|alluvial,black,mountain|low|Rust and aphids: resistant varieties, timely sowing
+buckwheat|Buckwheat (Kuttu)|कुट्टू|🌾|cereal|kharif|mountain,sandy,red|low|Leaf spot and aphids: clean seed, sanitation
+triticale|Triticale|ट्रिटिकेल|🌾|cereal|rabi|alluvial,black|medium|Rust: resistant varieties, timely sowing
+foxtailmillet|Foxtail Millet (Kangni)|कंगनी|🌾|millet|kharif|sandy,red,black|low|Stem borer and downy mildew: seed treatment, traps
+kodomillet|Kodo Millet|कोदो|🌾|millet|kharif|red,laterite,sandy|low|Grain smut and stem borer: clean seed, sanitation
+littlemillet|Little Millet (Kutki)|कुटकी|🌾|millet|kharif|red,laterite,mountain|low|Leaf spot: clean seed, sanitation
+barnyardmillet|Barnyard Millet (Sanwa)|सांवा|🌾|millet|kharif|alluvial,red,mountain|low|Leaf spot and shoot fly: clean seed, timely sowing
+lentil|Lentil (Masoor)|मसूर|🫘|pulse|rabi|alluvial,black|low|Rust and wilt: resistant varieties, seed treatment
+horsegram|Horse Gram (Kulthi)|कुल्थी|🫘|pulse|kharif|red,laterite,sandy|low|Pod borer and leaf spot: sanitation, neem spray
+fieldpea|Field Pea (Dry Pea)|मटर (दाल)|🫛|pulse|rabi|alluvial,black,mountain|low|Powdery mildew and pod borer: sulfur dust, timely sowing
+lathyrus|Lathyrus (Khesari)|खेसारी|🫘|pulse|rabi|alluvial,black,sandy|low|Rust and aphids: resistant seed, sanitation
+fababean|Faba Bean|फाबा बीन|🫘|pulse|rabi|alluvial,black,mountain|medium|Chocolate spot and aphids: sanitation, neem spray
+rajma|Kidney Bean (Rajma)|राजमा|🫘|pulse|kharif|mountain,alluvial,red|medium|Rust and bean fly: resistant seed, sanitation
+greengram|Green Gram (Kharif Moong)|मूंग (खरीफ)|🫛|pulse|kharif|alluvial,black,red|low|Yellow mosaic virus and whitefly: resistant seed, traps
+castor|Castor|अरंडी|🌱|oilseed|kharif|black,red,sandy|low|Semilooper and capsule borer: neem spray, traps
+safflower|Safflower (Kusum)|कुसुम|🌼|oilseed|rabi|black,alluvial,red|low|Aphids and rust: resistant varieties, sanitation
+niger|Niger (Ramtil)|रामतिल|🌱|oilseed|kharif|red,laterite,mountain|low|Leaf spot and capsule borer: clean seed, neem spray
+linseed|Linseed (Alsi)|अलसी|🌱|oilseed|rabi|alluvial,black|low|Wilt and rust: resistant varieties, seed treatment
+toria|Toria (Brown Sarson)|तोरिया|🌼|oilseed|rabi|alluvial,black,sandy|low|Aphids and white rust: neem spray, timely sowing
+jute|Jute|जूट|🧵|fibre|kharif|alluvial,black|high|Stem weevil and semilooper: sanitation, neem spray
+mesta|Mesta (Kenaf)|मेस्ता|🧵|fibre|kharif|alluvial,red,black|medium|Stem borer and leaf spot: clean seed, neem spray
+sunnhemp|Sunnhemp (Sanai)|सनई|🧵|fibre|kharif|alluvial,black,sandy|medium|Stem borer and leaf spot: resistant varieties, sanitation
+berseem|Berseem (Egyptian Clover)|बरसीम|🌿|fodder|rabi|alluvial,black|medium|Rust and cutworm: sanitation, timely cutting
+lucerne|Lucerne (Alfalfa)|रिजका|🌿|fodder|perennial|alluvial,black,sandy|medium|Leaf spot and aphids: sanitation, timely cutting
+napiergrass|Napier Grass|नेपियर घास|🌿|fodder|perennial|alluvial,red,black|high|Stem borer and rust: sanitation, timely cutting
+oatfodder|Oat Fodder|जई चारा|🌾|fodder|rabi|alluvial,black,mountain|low|Rust and aphids: resistant varieties, timely cutting
+sudangrass|Sudan Grass|सूडान घास|🌾|fodder|kharif|alluvial,black,red|low|Shoot fly and leaf blight: sanitation, timely cutting
+guar|Guar (for gum)|ग्वार (गोंद)|🌿|cash|kharif|sandy,red,black|low|Root rot and leaf spot: sanitation, drainage
+ashwagandha|Ashwagandha|अश्वगंधा|🌿|medicinal|rabi|sandy,red,black|low|Root rot and leaf spot: good drainage, sanitation
+isabgol|Isabgol (Psyllium)|ईसबगोल|🌿|medicinal|rabi|black,alluvial,sandy|low|Wilt and downy mildew: resistant varieties, sanitation
+peppermint|Peppermint (Mentha)|पिपरमिंट|🌿|medicinal|perennial|alluvial,black|high|Rust and root rot: clean rhizomes, sanitation
+lemongrass|Lemongrass|नींबू घास|🌿|medicinal|perennial|alluvial,red,laterite|medium|Leaf spot and stem borer: sanitation, pruning
+citronella|Citronella|सिट्रोनेला|🌿|medicinal|perennial|alluvial,red,laterite|medium|Leaf spot and rust: sanitation, clean slips
+palmarosa|Palmarosa|पामारोजा|🌿|medicinal|perennial|alluvial,red,laterite|medium|Leaf spot and stem borer: sanitation, neem spray
+stevia|Stevia|स्टीविया|🌿|medicinal|perennial|alluvial,sandy,red|medium|Leaf spot and aphids: sanitation, neem spray
+aloevera|Aloe Vera|घृतकुमारी|🌵|medicinal|perennial|sandy,red,alluvial|low|Root rot and mealybug: good drainage, sanitation
+holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,black,red|medium|Leaf spot and aphids: sanitation, neem spray
+`;
 
-        // Plantation
-        ["coconut","horticulture","plantation","Plantation","🥥","Coconut","नारियल","perennial",["laterite","alluvial","red"],"high",2,5.2,8.0,"Rhinoceros beetle and root wilt: sanitation, traps"],
-        ["coffee","horticulture","plantation","Plantation","☕","Coffee","कॉफी","perennial",["laterite","mountain"],"high",2,5.0,6.5,"Berry borer and leaf rust: shade, sanitation"],
-        ["cashew","horticulture","plantation","Plantation","🌰","Cashew","काजू","perennial",["laterite","sandy","red"],"low",2,5.0,7.0,"Tea mosquito bug: pruning, neem spray"],
-        ["arecanut","horticulture","plantation","Plantation","🌴","Arecanut (Supari)","सुपारी","perennial",["laterite","alluvial"],"high",2,5.0,7.0,"Mite and fruit rot: sanitation, drainage"]
-    ];
-
-    // Add the new crops to the registry and their advisor needs
-    NEW_CROPS.forEach(row => {
-        const [id, section, branch, category, icon, en, hi, season, soils, water, rain, phLo, phHi, pest] = row;
-        cropRegistry.push({ id, section, branch, category, icon, en, hi, season, soils, msp: 0, min: null, max: null, pest });
-        REQ[id] = { water, rain, ph: [phLo, phHi] };
+    // Add the rows above to the registry
+    NEW_RAW.trim().split("\n").forEach(line => {
+        const [id, en, hi, icon, branch, season, soils, water, pest] = line.split("|");
+        cropRegistry.push({
+            id, en, hi, icon, branch, season,
+            section: FIELD_BRANCHES.includes(branch) ? "normal" : "horticulture",
+            category: CATEGORY_BY_BRANCH[branch],
+            soils: soils.split(","),
+            msp: 0, min: null, max: null,
+            pest
+        });
+        REQ[id] = water;
     });
 
-    // Original horticulture crops get a branch from their category
-    const BRANCH_BY_CAT = { Fruit: "pomology", Vegetable: "olericulture", Flower: "floriculture", Spice: "spice", Plantation: "plantation" };
+    // Give the original crops their branch
     cropRegistry.forEach(c => {
-        if (c.section === "horticulture" && !c.branch) c.branch = BRANCH_BY_CAT[c.category];
+        if (!c.branch) c.branch = c.section === "normal" ? NORMAL_BRANCH[c.id] : BRANCH_BY_CAT[c.category];
     });
+
+    const MAX_PART = { soil: 3, season: 3, water: 2 };   // total = 8
 
     // ---------- AGRICULTURE BASICS (general information) ----------
     const BASICS = [
@@ -1847,7 +1939,8 @@
 
     const CATEGORY_THEME = {
         Fruit:"Fruit", Vegetable:"Vegetable", Cereal:"Cereal", Millet:"Cereal", Pulse:"Pulse",
-        Oilseed:"Oilseed", Spice:"Spice", Fibre:"Fibre", "Cash Crop":"Fibre", Plantation:"Plantation", Flower:"Flower"
+        Oilseed:"Oilseed", Spice:"Spice", Fibre:"Fibre", "Cash Crop":"Fibre", Plantation:"Plantation",
+        Flower:"Flower", Fodder:"Vegetable", Medicinal:"Plantation"
     };
 
     // Search words (English and Hindi) that point to a category
@@ -1861,7 +1954,9 @@
         oilseed:"Oilseed", oilseeds:"Oilseed", "तिलहन":"Oilseed",
         spice:"Spice", spices:"Spice", "मसाला":"Spice", "मसाले":"Spice",
         plantation:"Plantation", "बागान":"Plantation",
-        fibre:"Fibre", fiber:"Fibre"
+        fibre:"Fibre", fiber:"Fibre",
+        fodder:"Fodder", "चारा":"Fodder",
+        medicinal:"Medicinal", "औषधीय":"Medicinal"
     };
 
     // ---------- INDIA PRODUCTION (Economic Survey 2023-24, Table 1.18) ----------
@@ -2119,10 +2214,10 @@
     }
 
     // ---------- LABELS ----------
-    // Branch label for horticulture crops (e.g. "Floriculture · Flower"); other crops show their category
+    // Branch label for a crop (e.g. "Floriculture · Flower"); crops without a branch show their category
     function branchLabel(c) {
         const t = i18n[lang];
-        return c.branch ? t["b_" + c.branch] : c.category;
+        return c.branch && t["b_" + c.branch] ? t["b_" + c.branch] : c.category;
     }
 
     // Price text: crops without a verified range show "Market-based price"
@@ -2130,6 +2225,16 @@
         const t = i18n[lang];
         if (c.min == null) return t.priceMarket;
         return `${c.msp ? `MSP: ₹${c.msp}/q • ` : ""}₹${c.min}–₹${c.max}/q`;
+    }
+
+    // ---------- BRANCH FILTER (changes with the section) ----------
+    function renderBranchFilter() {
+        const t = i18n[lang];
+        const sel = document.getElementById("branch-filter");
+        const key = currentSection === "horticulture-section" ? "horticulture" : "normal";
+        const prev = sel.value;
+        sel.innerHTML = BRANCH_OPTIONS[key].map(([v, k]) => `<option value="${v}">${t[k]}</option>`).join("");
+        sel.value = BRANCH_OPTIONS[key].some(([v]) => v === prev) ? prev : "all";
     }
 
     // ---------- SECTIONS ----------
@@ -2141,13 +2246,18 @@
         document.querySelectorAll(".btn-toggle").forEach(btn => {
             btn.classList.toggle("active", btn.dataset.tab === id);
         });
+
+        const isGridSection = id === "normal-section" || id === "horticulture-section";
         // Search bar only applies to the crop sections
         document.getElementById("toolbar").classList.toggle("hidden", !CROP_SECTIONS.includes(id));
-        // Branch filter only applies to horticulture
-        document.getElementById("hort-filter").classList.toggle("hidden", id !== "horticulture-section");
+        // Branch filter only applies to the two crop grids
+        document.getElementById("branch-filter").classList.toggle("hidden", !isGridSection);
         // Government section: crop search only, no season/soil filters
         document.getElementById("season-filter").classList.toggle("hidden", id === "msp-section");
         document.getElementById("soil-filter").classList.toggle("hidden", id === "msp-section");
+
+        document.getElementById("branch-filter").value = "all";
+        renderBranchFilter();
 
         document.getElementById("content").scrollIntoView({
             behavior: reduceMotion ? "auto" : "smooth",
@@ -2159,11 +2269,15 @@
         const q = (document.getElementById("crop-search").value || "").trim().toLowerCase();
         const sFilter = document.getElementById("season-filter").value;
         const soilFilter = document.getElementById("soil-filter").value;
-        const hFilter = document.getElementById("hort-filter").value;
+
+        // The branch dropdown shows the visible section's options; only apply a value valid for this grid
+        const key = sectionName === "horticulture" ? "horticulture" : "normal";
+        const selected = document.getElementById("branch-filter").value;
+        const bFilter = BRANCH_OPTIONS[key].some(([v]) => v === selected) ? selected : "all";
 
         return cropRegistry.filter(c => {
             if (c.section !== sectionName) return false;
-            if (sectionName === "horticulture" && hFilter !== "all" && c.branch !== hFilter) return false;
+            if (bFilter !== "all" && c.branch !== bFilter) return false;
             if (sFilter !== "all" && c.season !== sFilter) return false;
             if (soilFilter !== "all" && !c.soils.includes(soilFilter)) return false;
             if (q && !matchesQuery(c, q)) return false;
@@ -2228,7 +2342,7 @@
         }).join("");
     }
 
-    // ---------- FARM ADVISOR ----------
+    // ---------- FARM ADVISOR (soil, season and irrigation) ----------
     function renderAdvisorOptions() {
         const t = i18n[lang];
         const current = advisorBuilt ? readFarmForm() : farmState;
@@ -2258,8 +2372,6 @@
         if (!advisorBuilt) {
             document.getElementById("f-district").value = current.district || "";
             document.getElementById("f-village").value = current.village || "";
-            document.getElementById("f-rain").value = current.rain || "";
-            document.getElementById("f-ph").value = current.ph || "";
             advisorBuilt = true;
         }
     }
@@ -2270,30 +2382,22 @@
             village: document.getElementById("f-village").value.trim(),
             soil: document.getElementById("f-soil").value,
             season: document.getElementById("f-season").value,
-            irr: document.getElementById("f-irr").value,
-            rain: document.getElementById("f-rain").value,
-            ph: document.getElementById("f-ph").value
+            irr: document.getElementById("f-irr").value
         };
     }
 
-    // Score one crop against the farm. Max total is 12.
+    // Score one crop against the farm. Max total is 8.
     function scoreCrop(c, f) {
-        const r = REQ[c.id];
+        const water = REQ[c.id] || "medium";
         const soil = c.soils.includes(f.soil) ? 3 : 0;
         const season = (c.season === f.season || c.season === "perennial") ? 3 : 0;
 
-        let water;
-        if (f.irr === "assured") water = 2;
-        else if (f.irr === "partial") water = r.water === "high" ? 1 : 2;
-        else water = r.water === "low" ? 2 : r.water === "medium" ? 1 : 0;
+        let w;
+        if (f.irr === "assured") w = 2;
+        else if (f.irr === "partial") w = water === "high" ? 1 : 2;
+        else w = water === "low" ? 2 : water === "medium" ? 1 : 0;
 
-        const diff = Math.abs(f.band - r.rain);
-        const rain = diff === 0 ? 2 : diff === 1 ? 1 : 0;
-
-        const [lo, hi] = r.ph;
-        const ph = (f.ph >= lo && f.ph <= hi) ? 2 : (f.ph >= lo - 0.5 && f.ph <= hi + 0.5) ? 1 : 0;
-
-        return { parts: { soil, season, water, rain, ph }, total: soil + season + water + rain + ph };
+        return { parts: { soil, season, water: w }, total: soil + season + w };
     }
 
     function partClass(key, value) {
@@ -2306,16 +2410,9 @@
         const t = i18n[lang];
         const msg = document.getElementById("advisor-msg");
         const form = readFarmForm();
-        const rain = parseFloat(form.rain);
-        const ph = parseFloat(form.ph);
 
-        if (!form.soil || !form.season || !form.irr || isNaN(rain) || isNaN(ph)) {
+        if (!form.soil || !form.season || !form.irr) {
             msg.textContent = t.advisorMissing;
-            document.getElementById("advisor-results").innerHTML = "";
-            return;
-        }
-        if (ph < 3 || ph > 10) {
-            msg.textContent = t.advisorBadPh;
             document.getElementById("advisor-results").innerHTML = "";
             return;
         }
@@ -2324,17 +2421,9 @@
         try { localStorage.setItem("devagro-farm", JSON.stringify(form)); } catch (e) {}
         farmState = form;
 
-        const f = {
-            soil: form.soil,
-            season: form.season,
-            irr: form.irr,
-            ph: ph,
-            band: rain < 600 ? 0 : rain <= 1000 ? 1 : 2
-        };
-
         const ranked = cropRegistry
-            .map(c => ({ c, s: scoreCrop(c, f) }))
-            .filter(x => x.s.total >= 6)            // at least half the points
+            .map(c => ({ c, s: scoreCrop(c, form) }))
+            .filter(x => x.s.total >= 4)            // at least half the points
             .sort((a, b) => b.s.total - a.s.total)
             .slice(0, 12);
 
@@ -2351,11 +2440,10 @@
             <p class="intro">${t.resultsFor}: ${where}</p>
             <div class="result-grid">
                 ${ranked.map(({ c, s }) => {
-                    const label = s.total >= 10 ? t.matchBest : s.total >= 8 ? t.matchGood : t.matchPossible;
-                    const pct = Math.round((s.total / 12) * 100);
+                    const label = s.total >= 7 ? t.matchBest : s.total >= 5 ? t.matchGood : t.matchPossible;
+                    const pct = Math.round((s.total / 8) * 100);
                     const checks = [
-                        ["checkSoil", "soil"], ["checkSeason", "season"], ["checkWater", "water"],
-                        ["checkRain", "rain"], ["checkPh", "ph"]
+                        ["checkSoil", "soil"], ["checkSeason", "season"], ["checkWater", "water"]
                     ].map(([label2, key]) => {
                         const cls = partClass(key, s.parts[key]);
                         return `<span class="chk ${cls}">${t[label2]} ${cls === "ok" ? "✓" : cls === "partial" ? "~" : "✗"}</span>`;
@@ -2377,7 +2465,7 @@
     }
 
     function clearAdvisor() {
-        ["f-district", "f-village", "f-rain", "f-ph"].forEach(id => document.getElementById(id).value = "");
+        ["f-district", "f-village"].forEach(id => document.getElementById(id).value = "");
         ["f-soil", "f-season", "f-irr"].forEach(id => document.getElementById(id).value = "");
         document.getElementById("advisor-msg").textContent = "";
         document.getElementById("advisor-results").innerHTML = "";
@@ -2626,6 +2714,7 @@
         applyThemeButton();
         renderChips();
         renderBottomNav();
+        renderBranchFilter();
         renderAll();
         renderBasics();
         renderAnimal();
