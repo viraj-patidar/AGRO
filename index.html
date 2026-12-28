@@ -967,6 +967,24 @@
             .crop-img { height: 150px; }
         }
 
+        /* ---------- SMALL HERO ---------- */
+        .hero { padding-top: 16px; }
+        .hero-card { padding: 20px 28px 60px; border-radius: 18px; }
+        .hero-field { height: 40px; }
+        .hero-card h1 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 6px; }
+        .hero-card p { font-size: 14.5px; line-height: 1.5; }
+        .hero-card .eyebrow, .hero-card .chips { display: none; }
+        .hero-card .btn { margin-top: 12px; min-height: 38px; padding: 8px 14px; font-size: 13.5px; }
+        main { padding-top: 20px; }
+        @media (max-width: 760px) {
+            .hero { padding: 10px 10px 0; }
+            .hero-card { padding: 14px 16px 40px; }
+            .hero-field { height: 36px; }
+            .hero-card h1 { font-size: 20px; }
+            .hero-card p { display: none; }
+            .photo-grid { grid-template-columns: 1fr; }
+        }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation: none !important;
@@ -1121,6 +1139,10 @@
             <h2 data-i18n="basicsHeading">🌱 Agriculture Basics</h2>
             <p class="intro" data-i18n="basicsIntro">Practical farming basics for growers in India.</p>
             <div class="info-grid" id="basics-grid"></div>
+            <h3 class="sub" data-i18n="farmTypesHeading">Types of farming</h3>
+            <div class="crop-grid photo-grid" id="farm-types"></div>
+            <h3 class="sub" data-i18n="cropSystemsHeading">Cropping systems</h3>
+            <div class="crop-grid photo-grid" id="crop-systems"></div>
         </section>
 
         <!-- SECTION 5: ANIMAL HUSBANDRY -->
@@ -1290,6 +1312,7 @@
     // ---------- REAL PHOTOS ----------
     // Your own photo in images/ is used first. If there is none, the photo comes from Wikipedia (needs internet).
     const WIKI_TITLE = {"rice": "Rice", "bajra": "Pearl millet", "jowar": "Sorghum", "ragi": "Eleusine coracana", "moong": "Mung bean", "urad": "Vigna mungo", "sunflower": "Common sunflower", "pigeonpea": "Pigeon pea", "mustard": "Mustard plant", "groundnut": "Peanut", "chilli": "Chili pepper", "coriander": "Coriander", "citrus": "Orange (fruit)", "okra": "Okra", "brinjal": "Eggplant", "maize": "Maize", "peas": "Pea", "capsicum": "Bell pepper", "frenchbean": "Green bean", "clusterbean": "Guar", "drumstick": "Moringa oleifera", "yam": "Amorphophallus paeoniifolius", "tapioca": "Cassava", "knolkhol": "Kohlrabi", "methileaf": "Fenugreek", "ashgourd": "Wax gourd", "spongegourd": "Luffa aegyptiaca", "ridgegourd": "Luffa acutangula", "ivygourd": "Praecitrullus fistulosus", "pointedgourd": "Trichosanthes dioica", "springonion": "Scallion", "corianderleaf": "Coriander", "amaranth": "Amaranth", "basella": "Basella alba", "broadbean": "Vicia faba", "lotusstem": "Lotus root", "redcabbage": "Red cabbage", "artichoke": "Artichoke", "waterchestnut": "Water caltrop", "chinesecabbage": "Chinese cabbage", "brusselssprout": "Brussels sprout", "sapota": "Manilkara zapota", "custardapple": "Sugar-apple", "lime": "Key lime", "mosambi": "Sweet lemon", "ber": "Ziziphus mauritiana", "karonda": "Carissa carandas", "amla": "Phyllanthus emblica", "jamun": "Syzygium cumini", "fig": "Fig", "dragonfruit": "Pitaya", "datepalm": "Date palm", "chrysanthemum": "Chrysanthemum", "jasmine": "Jasmine", "lily": "Lilium", "chinaaster": "Callistephus", "periwinkle": "Catharanthus roseus", "lotusflower": "Nelumbo nucifera", "stock": "Matthiola incana", "statice": "Limonium sinuatum", "dianthus": "Dianthus barbatus", "cornflower": "Centaurea cyanus", "nasturtium": "Tropaeolum majus", "holybasil": "Ocimum tenuiflorum", "fennel": "Fennel", "fenugreek": "Fenugreek", "ajwain": "Ajwain", "isabgol": "Plantago ovata", "peppermint": "Peppermint", "lemongrass": "Cymbopogon", "citronella": "Cymbopogon nardus", "palmarosa": "Cymbopogon martinii", "aloevera": "Aloe vera", "napiergrass": "Cenchrus purpureus", "sudangrass": "Sorghum × drummondii", "berseem": "Trifolium alexandrinum", "lucerne": "Alfalfa", "oatfodder": "Oat", "oats": "Oat", "lathyrus": "Lathyrus sativus", "fieldpea": "Pea", "horsegram": "Macrotyloma uniflorum", "greengram": "Mung bean", "kodomillet": "Paspalum scrobiculatum", "littlemillet": "Panicum sumatrense", "barnyardmillet": "Echinochloa frumentacea", "foxtailmillet": "Foxtail millet", "rajma": "Kidney bean", "niger": "Guizotia abyssinica", "toria": "Brassica rapa", "mesta": "Kenaf", "sunnhemp": "Crotalaria juncea", "guar": "Guar", "cashew": "Cashew", "arecanut": "Areca nut", "linseed": "Flax", "castor": "Ricinus"};
+    Object.assign(WIKI_TITLE, {"subsistence": "Subsistence agriculture", "commercial": "Intensive farming", "organic": "Organic farming", "mixedfarming": "Mixed farming", "terrace": "Terrace (earthworks)", "dryland": "Dryland farming", "shifting": "Shifting cultivation", "hydroponics": "Hydroponics", "greenhouse": "Greenhouse", "mono": "Monoculture", "multiple": "Multiple cropping", "mixedcrop": "Polyculture", "intercrop": "Intercropping", "rotation": "Crop rotation", "relay": "Relay cropping", "agroforestry": "Agroforestry"});
     const wikiCache = {};
 
     function wikiTitle(id) {
@@ -1380,6 +1403,7 @@
             langBtn: "🌐 हिंदी", themeToLight: "☀️ Light", themeToDark: "🌙 Dark",
             accentTitle: "Colour combinations", accentCustom: "Custom primary colour", accentReset: "Reset to default",
             viewGuide: "Full Growing Guide",
+            farmTypesHeading: "Types of farming", cropSystemsHeading: "Cropping systems",
             duration: "Duration", colProduct: "Product", colPrice: "Price", colUnit: "Per", colBasis: "Basis",
             basisPublished: "Published rate", basisEstimate: "Estimate",
             productHeading: "Products and prices",
@@ -1445,6 +1469,7 @@
             langBtn: "🌐 English", themeToLight: "☀️ लाइट", themeToDark: "🌙 डार्क",
             accentTitle: "रंग संयोजन", accentCustom: "अपना मुख्य रंग", accentReset: "डिफ़ॉल्ट पर लौटें",
             viewGuide: "पूरी जानकारी देखें",
+            farmTypesHeading: "खेती के प्रकार", cropSystemsHeading: "फसल प्रणालियाँ",
             duration: "अवधि", colProduct: "उत्पाद", colPrice: "भाव", colUnit: "प्रति", colBasis: "आधार",
             basisPublished: "प्रकाशित भाव", basisEstimate: "अनुमान",
             productHeading: "उत्पाद और भाव",
@@ -2556,8 +2581,160 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     }
 
     // ---------- AGRICULTURE BASICS RENDER ----------
+    // ---------- TYPES OF FARMING & CROPPING SYSTEMS ----------
+    const FARM_TYPES = [
+ {
+  "id": "subsistence",
+  "i": "🏡",
+  "en": "Subsistence farming",
+  "hi": "निर्वाह खेती",
+  "de": "The family grows food mainly for its own use, on small land with simple tools.",
+  "dh": "परिवार छोटी ज़मीन पर साधारण औज़ारों से मुख्यतः अपने खाने के लिए फसल उगाता है।"
+ },
+ {
+  "id": "commercial",
+  "i": "🚜",
+  "en": "Commercial farming",
+  "hi": "व्यावसायिक खेती",
+  "de": "Crops are grown mainly for sale, with more machines, inputs and investment.",
+  "dh": "फसल मुख्यतः बेचने के लिए उगाई जाती है; मशीन, खाद और पूँजी ज़्यादा लगती है।"
+ },
+ {
+  "id": "organic",
+  "i": "🌿",
+  "en": "Organic farming",
+  "hi": "जैविक खेती",
+  "de": "Uses compost, manure and biological pest control instead of synthetic chemicals.",
+  "dh": "रासायनिक खाद-दवा की जगह कम्पोस्ट, गोबर खाद और जैविक कीट नियंत्रण का उपयोग।"
+ },
+ {
+  "id": "mixedfarming",
+  "i": "🐄",
+  "en": "Mixed farming",
+  "hi": "मिश्रित खेती",
+  "de": "Crops and animals are raised on the same farm, so each supports the other.",
+  "dh": "एक ही खेत पर फसल और पशुपालन साथ-साथ, दोनों एक-दूसरे के काम आते हैं।"
+ },
+ {
+  "id": "terrace",
+  "i": "⛰️",
+  "en": "Terrace farming",
+  "hi": "सीढ़ीदार खेती",
+  "de": "Steps are cut into hill slopes to hold water and stop soil erosion.",
+  "dh": "पहाड़ी ढलान पर सीढ़ियाँ बनाकर खेती, जिससे पानी रुकता है और मिट्टी नहीं बहती।"
+ },
+ {
+  "id": "dryland",
+  "i": "☀️",
+  "en": "Dryland farming",
+  "hi": "बारानी (शुष्क) खेती",
+  "de": "Rain-fed farming in low-rainfall areas, using moisture saving and hardy crops.",
+  "dh": "कम बारिश वाले इलाकों में वर्षा पर आधारित खेती, नमी बचाकर और सहनशील फसलें उगाकर।"
+ },
+ {
+  "id": "shifting",
+  "i": "🔥",
+  "en": "Shifting cultivation (Jhum)",
+  "hi": "झूम खेती",
+  "de": "A patch is cleared and farmed for a few years, then left to recover. Seen in parts of north-east India.",
+  "dh": "जंगल का टुकड़ा साफ़ कर कुछ साल खेती, फिर उसे छोड़ दिया जाता है। पूर्वोत्तर भारत के कुछ हिस्सों में प्रचलित।"
+ },
+ {
+  "id": "hydroponics",
+  "i": "💧",
+  "en": "Hydroponics",
+  "hi": "हाइड्रोपोनिक्स",
+  "de": "Plants grow without soil, in water carrying nutrients.",
+  "dh": "बिना मिट्टी के, पोषक तत्व वाले पानी में पौधे उगाना।"
+ },
+ {
+  "id": "greenhouse",
+  "i": "🏠",
+  "en": "Protected (polyhouse) farming",
+  "hi": "पॉलीहाउस खेती",
+  "de": "Crops grow under a cover that controls temperature, rain and pests.",
+  "dh": "ढके हुए ढाँचे में खेती, जिससे तापमान, बारिश और कीट पर नियंत्रण रहता है।"
+ }
+];
+    const CROP_SYSTEMS = [
+ {
+  "id": "mono",
+  "i": "🌾",
+  "en": "Monocropping",
+  "hi": "एकल फसल प्रणाली",
+  "de": "The same single crop on a field season after season. Easy to manage, but pests and soil wear build up.",
+  "dh": "एक ही खेत में हर बार एक ही फसल। प्रबंधन आसान, पर कीट और मिट्टी की थकान बढ़ती है।"
+ },
+ {
+  "id": "multiple",
+  "i": "🔁",
+  "en": "Multiple cropping",
+  "hi": "बहु फसली प्रणाली",
+  "de": "Two or more crops from the same field in one year, such as rice then wheat.",
+  "dh": "एक साल में एक ही खेत से दो या अधिक फसलें, जैसे धान के बाद गेहूँ।"
+ },
+ {
+  "id": "mixedcrop",
+  "i": "🌱",
+  "en": "Mixed cropping",
+  "hi": "मिश्रित फसल प्रणाली",
+  "de": "Two or more crops sown together without fixed rows, such as wheat with chickpea. Lowers the risk of total loss.",
+  "dh": "दो या अधिक फसलें बिना तय कतारों के साथ बोना, जैसे गेहूँ-चना। पूरी फसल खराब होने का जोखिम घटता है।"
+ },
+ {
+  "id": "intercrop",
+  "i": "🌽",
+  "en": "Intercropping",
+  "hi": "अंतरवर्ती खेती",
+  "de": "Crops grown together in a set row pattern, such as soybean with pigeon pea.",
+  "dh": "तय कतार अनुपात में साथ-साथ फसलें, जैसे सोयाबीन के साथ अरहर।"
+ },
+ {
+  "id": "rotation",
+  "i": "🔄",
+  "en": "Crop rotation",
+  "hi": "फसल चक्र",
+  "de": "Different crops follow each other in a planned order, often a cereal after a pulse.",
+  "dh": "योजना के अनुसार बदल-बदल कर फसलें, जैसे दलहन के बाद अनाज।"
+ },
+ {
+  "id": "relay",
+  "i": "🏃",
+  "en": "Relay cropping",
+  "hi": "रिले क्रॉपिंग",
+  "de": "The next crop is sown before the current one is harvested.",
+  "dh": "पहली फसल कटने से पहले ही अगली फसल बो दी जाती है।"
+ },
+ {
+  "id": "agroforestry",
+  "i": "🌳",
+  "en": "Agroforestry",
+  "hi": "कृषि वानिकी",
+  "de": "Trees are grown with crops or livestock on the same land.",
+  "dh": "एक ही ज़मीन पर फसल या पशुओं के साथ पेड़ उगाना।"
+ }
+];
+
+    function renderPhotoCards(gridId, list) {
+        const hi = lang === "hi";
+        document.getElementById(gridId).innerHTML = list.map(x => `
+            <article class="crop-card">
+                <div class="crop-img">
+                    <span class="crop-emoji">${x.i}</span>
+                    <img src="${PHOTO_FOLDER}/${x.id}.${PHOTO_EXT}" alt="${x.en}" loading="lazy" onerror="wikiPhoto(this, '${x.id}')">
+                </div>
+                <div class="crop-body">
+                    <h4>${hi ? x.hi : x.en}</h4>
+                    <p>${hi ? x.dh : x.de}</p>
+                    <a class="cat" target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/${encodeURIComponent(WIKI_TITLE[x.id].replace(/ /g, "_"))}">${hi ? "और पढ़ें / फोटो श्रेय" : "Read more / photo credit"}</a>
+                </div>
+            </article>`).join("");
+    }
+
     function renderBasics() {
         const hi = lang === "hi";
+        renderPhotoCards("farm-types", FARM_TYPES);
+        renderPhotoCards("crop-systems", CROP_SYSTEMS);
         document.getElementById("basics-grid").innerHTML = BASICS.map(b => {
             const x = hi ? b.hi : b.en;
             return `
@@ -2995,4 +3172,273 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     onScrollHeader();
 </script>
 </body>
-</html>
+</html># Is file ko index.html ke saath rakhein aur chalayein:  python download_photos.py
+import csv, json, os, time, urllib.parse, urllib.request
+
+CROPS = {
+"wheat": "Wheat",
+"rice": "Rice",
+"maize": "Maize",
+"bajra": "Pearl millet",
+"jowar": "Sorghum",
+"ragi": "Eleusine coracana",
+"barley": "Barley",
+"soybean": "Soybean",
+"cotton": "Cotton",
+"pigeonpea": "Pigeon pea",
+"chickpea": "Chickpea",
+"mustard": "Mustard plant",
+"groundnut": "Peanut",
+"moong": "Mung bean",
+"urad": "Vigna mungo",
+"sunflower": "Common sunflower",
+"sesame": "Sesame",
+"sugarcane": "Sugarcane",
+"onion": "Onion",
+"potato": "Potato",
+"tomato": "Tomato",
+"chilli": "Chili pepper",
+"garlic": "Garlic",
+"turmeric": "Turmeric",
+"ginger": "Ginger",
+"coriander": "Coriander",
+"banana": "Banana",
+"mango": "Mango",
+"guava": "Guava",
+"pomegranate": "Pomegranate",
+"papaya": "Papaya",
+"citrus": "Orange (fruit)",
+"apple": "Apple",
+"brinjal": "Eggplant",
+"okra": "Okra",
+"tea": "Tea",
+"cauliflower": "Cauliflower",
+"cabbage": "Cabbage",
+"peas": "Pea",
+"carrot": "Carrot",
+"radish": "Radish",
+"spinach": "Spinach",
+"bittergourd": "Bitter Gourd",
+"bottlegourd": "Bottle Gourd",
+"ridgegourd": "Luffa acutangula",
+"cucumber": "Cucumber",
+"pumpkin": "Pumpkin",
+"capsicum": "Bell pepper",
+"frenchbean": "Green bean",
+"clusterbean": "Guar",
+"beetroot": "Beetroot",
+"sweetpotato": "Sweet Potato",
+"drumstick": "Moringa oleifera",
+"cowpea": "Cowpea",
+"lettuce": "Lettuce",
+"broccoli": "Broccoli",
+"colocasia": "Colocasia",
+"yam": "Amorphophallus paeoniifolius",
+"tapioca": "Cassava",
+"knolkhol": "Kohlrabi",
+"methileaf": "Fenugreek",
+"ashgourd": "Wax gourd",
+"snakegourd": "Snake Gourd",
+"spongegourd": "Luffa aegyptiaca",
+"ivygourd": "Praecitrullus fistulosus",
+"pointedgourd": "Trichosanthes dioica",
+"chayote": "Chayote",
+"celery": "Celery",
+"leek": "Leek",
+"springonion": "Scallion",
+"corianderleaf": "Coriander",
+"mint": "Mint",
+"amaranth": "Amaranth",
+"basella": "Basella alba",
+"turnip": "Turnip",
+"sweetcorn": "Sweet Corn",
+"broadbean": "Vicia faba",
+"lotusstem": "Lotus root",
+"redcabbage": "Red cabbage",
+"kale": "Kale",
+"asparagus": "Asparagus",
+"zucchini": "Zucchini",
+"parsley": "Parsley",
+"bokchoy": "Bok Choy",
+"yardlongbean": "Yard-long Bean",
+"brusselssprout": "Brussels sprout",
+"artichoke": "Artichoke",
+"waterchestnut": "Water caltrop",
+"chinesecabbage": "Chinese cabbage",
+"dill": "Dill",
+"sapota": "Manilkara zapota",
+"litchi": "Litchi",
+"custardapple": "Sugar-apple",
+"jackfruit": "Jackfruit",
+"watermelon": "Watermelon",
+"muskmelon": "Muskmelon",
+"pineapple": "Pineapple",
+"strawberry": "Strawberry",
+"grapes": "Grapes",
+"pear": "Pear",
+"peach": "Peach",
+"plum": "Plum",
+"lime": "Key lime",
+"mosambi": "Sweet lemon",
+"ber": "Ziziphus mauritiana",
+"karonda": "Carissa carandas",
+"amla": "Phyllanthus emblica",
+"jamun": "Syzygium cumini",
+"fig": "Fig",
+"dragonfruit": "Pitaya",
+"avocado": "Avocado",
+"passionfruit": "Passion Fruit",
+"datepalm": "Date palm",
+"rose": "Rose",
+"marigold": "Marigold",
+"chrysanthemum": "Chrysanthemum",
+"gladiolus": "Gladiolus",
+"tuberose": "Tuberose",
+"jasmine": "Jasmine",
+"carnation": "Carnation",
+"gerbera": "Gerbera",
+"anthurium": "Anthurium",
+"orchid": "Orchid",
+"lily": "Lilium",
+"chinaaster": "Callistephus",
+"hibiscus": "Hibiscus",
+"dahlia": "Dahlia",
+"zinnia": "Zinnia",
+"petunia": "Petunia",
+"calendula": "Calendula",
+"cosmos": "Cosmos",
+"phlox": "Phlox",
+"snapdragon": "Snapdragon",
+"lavender": "Lavender",
+"iris": "Iris",
+"tulip": "Tulip",
+"daffodil": "Daffodil",
+"amaryllis": "Amaryllis",
+"gaillardia": "Gaillardia",
+"balsam": "Balsam",
+"portulaca": "Portulaca",
+"periwinkle": "Catharanthus roseus",
+"hydrangea": "Hydrangea",
+"anemone": "Anemone",
+"ranunculus": "Ranunculus",
+"lisianthus": "Lisianthus",
+"statice": "Limonium sinuatum",
+"dianthus": "Dianthus barbatus",
+"salvia": "Salvia",
+"pansy": "Pansy",
+"bougainvillea": "Bougainvillea",
+"plumeria": "Plumeria",
+"crossandra": "Crossandra",
+"celosia": "Celosia",
+"ixora": "Ixora",
+"lotusflower": "Nelumbo nucifera",
+"hollyhock": "Hollyhock",
+"delphinium": "Delphinium",
+"stock": "Matthiola incana",
+"nasturtium": "Tropaeolum majus",
+"cornflower": "Centaurea cyanus",
+"coleus": "Coleus",
+"blackpepper": "Black Pepper",
+"cardamom": "Cardamom",
+"cinnamon": "Cinnamon",
+"clove": "Clove",
+"nutmeg": "Nutmeg",
+"fennel": "Fennel",
+"cumin": "Cumin",
+"fenugreek": "Fenugreek",
+"ajwain": "Ajwain",
+"vanilla": "Vanilla",
+"coconut": "Coconut",
+"coffee": "Coffee",
+"cashew": "Cashew",
+"arecanut": "Areca nut",
+"oats": "Oat",
+"buckwheat": "Buckwheat",
+"triticale": "Triticale",
+"foxtailmillet": "Foxtail millet",
+"kodomillet": "Paspalum scrobiculatum",
+"littlemillet": "Panicum sumatrense",
+"barnyardmillet": "Echinochloa frumentacea",
+"lentil": "Lentil",
+"horsegram": "Macrotyloma uniflorum",
+"fieldpea": "Pea",
+"lathyrus": "Lathyrus sativus",
+"fababean": "Faba Bean",
+"rajma": "Kidney bean",
+"greengram": "Mung bean",
+"castor": "Ricinus",
+"safflower": "Safflower",
+"niger": "Guizotia abyssinica",
+"linseed": "Flax",
+"toria": "Brassica rapa",
+"jute": "Jute",
+"mesta": "Kenaf",
+"sunnhemp": "Crotalaria juncea",
+"berseem": "Trifolium alexandrinum",
+"lucerne": "Alfalfa",
+"napiergrass": "Cenchrus purpureus",
+"oatfodder": "Oat",
+"sudangrass": "Sorghum × drummondii",
+"guar": "Guar",
+"ashwagandha": "Ashwagandha",
+"isabgol": "Plantago ovata",
+"peppermint": "Peppermint",
+"lemongrass": "Cymbopogon",
+"citronella": "Cymbopogon nardus",
+"palmarosa": "Cymbopogon martinii",
+"stevia": "Stevia",
+"aloevera": "Aloe vera",
+"holybasil": "Ocimum tenuiflorum"
+}
+
+# Farming types and cropping systems
+CROPS.update({
+"subsistence": "Subsistence agriculture",
+"commercial": "Intensive farming",
+"organic": "Organic farming",
+"mixedfarming": "Mixed farming",
+"terrace": "Terrace (earthworks)",
+"dryland": "Dryland farming",
+"shifting": "Shifting cultivation",
+"hydroponics": "Hydroponics",
+"greenhouse": "Greenhouse",
+"mono": "Monoculture",
+"multiple": "Multiple cropping",
+"mixedcrop": "Polyculture",
+"intercrop": "Intercropping",
+"rotation": "Crop rotation",
+"relay": "Relay cropping",
+"agroforestry": "Agroforestry"
+})
+
+HEAD = {"User-Agent": "DEVAGRO-photo-downloader/1.0 (farm guide website)"}
+
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=HEAD), timeout=30) as r:
+        return r.read()
+
+folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
+os.makedirs(folder, exist_ok=True)
+failed, credits = [], []
+
+for n, (crop, title) in enumerate(CROPS.items(), 1):
+    path = os.path.join(folder, crop + ".jpg")
+    page = urllib.parse.quote(title.replace(" ", "_"), safe="")
+    credits.append([crop, "https://en.wikipedia.org/wiki/" + page])
+    if os.path.exists(path):
+        continue
+    try:
+        info = json.loads(get("https://en.wikipedia.org/api/rest_v1/page/summary/" + page))
+        data = get(info["thumbnail"]["source"])
+        with open(path, "wb") as f:
+            f.write(data)
+        print(n, "/", len(CROPS), "saved", crop)
+    except Exception as e:
+        failed.append(crop)
+        print(n, "/", len(CROPS), "FAILED", crop, e)
+    time.sleep(1)
+
+with open(os.path.join(folder, "credits.csv"), "w", newline="", encoding="utf-8") as f:
+    csv.writer(f).writerows([["crop", "source page"]] + credits)
+
+print("Done. Missing:", len(failed), ", ".join(failed))
