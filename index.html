@@ -1243,6 +1243,35 @@
     const PHOTO_FOLDER = "images";
     const PHOTO_EXT = "jpg";   // change to "png" if your photos are PNG
 
+    // ---------- REAL PHOTOS ----------
+    // Your own photo in images/ is used first. If there is none, the photo comes from Wikipedia (needs internet).
+    const WIKI_TITLE = {"rice": "Rice", "bajra": "Pearl millet", "jowar": "Sorghum", "ragi": "Eleusine coracana", "moong": "Mung bean", "urad": "Vigna mungo", "sunflower": "Common sunflower", "pigeonpea": "Pigeon pea", "mustard": "Mustard plant", "groundnut": "Peanut", "chilli": "Chili pepper", "coriander": "Coriander", "citrus": "Orange (fruit)", "okra": "Okra", "brinjal": "Eggplant", "maize": "Maize", "peas": "Pea", "capsicum": "Bell pepper", "frenchbean": "Green bean", "clusterbean": "Guar", "drumstick": "Moringa oleifera", "yam": "Amorphophallus paeoniifolius", "tapioca": "Cassava", "knolkhol": "Kohlrabi", "methileaf": "Fenugreek", "ashgourd": "Wax gourd", "spongegourd": "Luffa aegyptiaca", "ridgegourd": "Luffa acutangula", "ivygourd": "Praecitrullus fistulosus", "pointedgourd": "Trichosanthes dioica", "springonion": "Scallion", "corianderleaf": "Coriander", "amaranth": "Amaranth", "basella": "Basella alba", "broadbean": "Vicia faba", "lotusstem": "Lotus root", "redcabbage": "Red cabbage", "artichoke": "Artichoke", "waterchestnut": "Water caltrop", "chinesecabbage": "Chinese cabbage", "brusselssprout": "Brussels sprout", "sapota": "Manilkara zapota", "custardapple": "Sugar-apple", "lime": "Key lime", "mosambi": "Sweet lemon", "ber": "Ziziphus mauritiana", "karonda": "Carissa carandas", "amla": "Phyllanthus emblica", "jamun": "Syzygium cumini", "fig": "Fig", "dragonfruit": "Pitaya", "datepalm": "Date palm", "chrysanthemum": "Chrysanthemum", "jasmine": "Jasmine", "lily": "Lilium", "chinaaster": "Callistephus", "periwinkle": "Catharanthus roseus", "lotusflower": "Nelumbo nucifera", "stock": "Matthiola incana", "statice": "Limonium sinuatum", "dianthus": "Dianthus barbatus", "cornflower": "Centaurea cyanus", "nasturtium": "Tropaeolum majus", "holybasil": "Ocimum tenuiflorum", "fennel": "Fennel", "fenugreek": "Fenugreek", "ajwain": "Ajwain", "isabgol": "Plantago ovata", "peppermint": "Peppermint", "lemongrass": "Cymbopogon", "citronella": "Cymbopogon nardus", "palmarosa": "Cymbopogon martinii", "aloevera": "Aloe vera", "napiergrass": "Cenchrus purpureus", "sudangrass": "Sorghum × drummondii", "berseem": "Trifolium alexandrinum", "lucerne": "Alfalfa", "oatfodder": "Oat", "oats": "Oat", "lathyrus": "Lathyrus sativus", "fieldpea": "Pea", "horsegram": "Macrotyloma uniflorum", "greengram": "Mung bean", "kodomillet": "Paspalum scrobiculatum", "littlemillet": "Panicum sumatrense", "barnyardmillet": "Echinochloa frumentacea", "foxtailmillet": "Foxtail millet", "rajma": "Kidney bean", "niger": "Guizotia abyssinica", "toria": "Brassica rapa", "mesta": "Kenaf", "sunnhemp": "Crotalaria juncea", "guar": "Guar", "cashew": "Cashew", "arecanut": "Areca nut", "linseed": "Flax", "castor": "Ricinus"};
+    const wikiCache = {};
+
+    function wikiTitle(id) {
+        const c = cropRegistry.find(x => x.id === id);
+        return WIKI_TITLE[id] || c.en.replace(/\s*\(.*?\)/g, "");
+    }
+
+    function wikiPhoto(img, id) {
+        img.onerror = () => img.remove();
+        if (!wikiCache[id]) {
+            wikiCache[id] = fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(wikiTitle(id).replace(/ /g, "_")))
+                .then(r => r.ok ? r.json() : null)
+                .then(d => d && d.thumbnail ? d.thumbnail.source : null)
+                .catch(() => { delete wikiCache[id]; return null; });
+        }
+        wikiCache[id].then(url => {
+            if (!url) return img.remove();
+            img.src = url;
+            const credit = document.getElementById("photo-credit");
+            if (credit && img.classList.contains("modal-photo")) {
+                credit.href = "https://en.wikipedia.org/wiki/" + encodeURIComponent(wikiTitle(id).replace(/ /g, "_"));
+                credit.textContent = lang === "hi" ? "फोटो: विकिपीडिया (श्रेय व लाइसेंस)" : "Photo: Wikipedia (credit and licence)";
+            }
+        });
+    }
+
     function photoSrc(c) {
         return `${PHOTO_FOLDER}/${c.id}.${PHOTO_EXT}`;
     }
@@ -2448,7 +2477,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
             <article class="crop-card">
                 <div class="crop-img">
                     <span class="crop-emoji">${c.icon}</span>
-                    <img src="${photoSrc(c)}" alt="${c.en}" loading="lazy" onerror="this.remove()">
+                    <img src="${photoSrc(c)}" alt="${c.en}" loading="lazy" onerror="wikiPhoto(this, '${c.id}')">
                 </div>
                 <div class="crop-body">
                     <div class="crop-meta">
@@ -2788,7 +2817,8 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
             : `${c.msp ? `MSP: ₹${c.msp}/q • ` : ""}Min: ₹${c.min}/q • Max: ₹${c.max}/q`;
 
         document.getElementById("modal-content").innerHTML = `
-            <img class="modal-photo" src="${photoSrc(c)}" alt="${c.en}" onerror="this.remove()">
+            <img class="modal-photo" src="${photoSrc(c)}" alt="${c.en}" onerror="wikiPhoto(this, '${c.id}')">
+            <a id="photo-credit" class="cat" target="_blank" rel="noopener"></a>
             <h2>${c.icon} ${c[lang]}</h2>
             <p style="color:var(--muted); margin-top:6px;">${branchLabel(c)} • ${t[SEASON_KEY[c.season]]}</p>
             <div class="block"><h4>⏱️ ${t.duration}</h4><p>${durationText(c)}</p></div>
