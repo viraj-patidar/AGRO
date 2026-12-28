@@ -3182,4 +3182,61 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
 .crop-card.cube .crop-img { flex: 1; height: auto; min-height: 0; }
 .cube-name { padding: 8px 10px; text-align: center; font-size: 16px; line-height: 1.25; }
 .result-card { cursor: pointer; }
-.crop-card.cube:focus-visible, .result-card:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+.crop-card.cube:focus-visible, .result-card:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }// ---------- SEASONAL THEMES: snow and confetti ----------
+const GREETINGS = {
+    winter:  { en:"❄️ Warm wishes for the winter season", hi:"❄️ सर्दी के मौसम की शुभकामनाएँ" },
+    newyear: { en:"🎉 Happy New Year 2027!", hi:"🎉 नव वर्ष 2027 की शुभकामनाएँ!" }
+};
+const CONFETTI = ["#e53935", "#fdd835", "#1e88e5", "#43a047", "#8e24aa", "#fb8c00"];
+let seasonKey = null, flakes = [], seasonFrame = 0;
+
+function applySeason() {
+    const key = GREETINGS[currentPalette.key] ? currentPalette.key : null;
+    const greet = document.getElementById("greeting");
+    greet.textContent = key ? GREETINGS[key][lang] : "";
+    greet.classList.toggle("hidden", !key);
+    if (key === seasonKey) return;
+    seasonKey = key;
+
+    cancelAnimationFrame(seasonFrame);
+    const canvas = document.getElementById("season-fx");
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    // No moving effects for people who turned motion off on their device
+    if (!key || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const count = window.innerWidth <= 760 ? 35 : 80;
+    flakes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3,
+        speed: 0.0007 + Math.random() * 0.0012, phase: Math.random() * 6.28,
+        colour: CONFETTI[i % CONFETTI.length]
+    }));
+    seasonFrame = requestAnimationFrame(drawSeason);
+}
+
+function drawSeason(time) {
+    const canvas = document.getElementById("season-fx");
+    const w = window.innerWidth, h = window.innerHeight;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+    flakes.forEach(f => {
+        f.y += f.speed * (seasonKey === "newyear" ? 1.6 : 1);
+        if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+        const x = f.x * w + Math.sin(time / 900 + f.phase) * 14;
+        const y = f.y * h;
+        if (seasonKey === "winter") {
+            ctx.fillStyle = isDark() ? "rgba(255,255,255,0.8)" : "rgba(110,175,225,0.7)";
+            ctx.beginPath();
+            ctx.arc(x, y, f.r, 0, 6.29);
+            ctx.fill();
+        } else {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(time / 400 + f.phase);
+            ctx.fillStyle = f.colour;
+            ctx.fillRect(-f.r, -f.r / 2, f.r * 2.2, f.r);
+            ctx.restore();
+        }
+    });
+    seasonFrame = requestAnimationFrame(drawSeason);
+}
