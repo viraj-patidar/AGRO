@@ -550,6 +550,13 @@
         [data-theme="dark"] .s-zaid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
         [data-theme="dark"] .s-perennial { background: rgba(34, 197, 94, 0.18); color: #86efac; }
 
+        /* ---------- SQUARE CROP TILES ---------- */
+        .crop-card.cube { aspect-ratio: 1 / 1; cursor: pointer; }
+        .crop-card.cube .crop-img { flex: 1; height: auto; min-height: 0; }
+        .cube-name { padding: 8px 10px; text-align: center; font-size: 16px; line-height: 1.25; }
+        .result-card { cursor: pointer; }
+        .crop-card.cube:focus-visible, .result-card:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+
         /* ---------- STATS ---------- */
         .stat-grid {
             display: grid;
@@ -2543,23 +2550,21 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
 
         // Photo sits over the emoji; if the photo file is missing, onerror removes it and the emoji shows
         document.getElementById(gridId).innerHTML = list.map(c => `
-            <article class="crop-card">
+            <article class="crop-card cube" role="button" tabindex="0" onclick="openModal('${c.id}')" onkeydown="cardKey(event, '${c.id}')">
                 <div class="crop-img">
                     <span class="crop-emoji">${c.icon}</span>
-                    <img src="${photoSrc(c)}" alt="${c.en}" loading="lazy" onerror="wikiPhoto(this, '${c.id}')">
+                    <img src="${photoSrc(c)}" alt="${c[lang]}" loading="lazy" onerror="wikiPhoto(this, '${c.id}')">
                 </div>
-                <div class="crop-body">
-                    <div class="crop-meta">
-                        <span class="badge s-${c.season}">${t[SEASON_KEY[c.season]]}</span>
-                        <span class="cat">${branchLabel(c)}</span>
-                    </div>
-                    <h4>${c[lang]}</h4>
-                    <p>⏱️ <b>${t.duration}:</b> ${durationText(c)}</p>
-                    <p>${priceText(c)}</p>
-                    <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
-                </div>
+                <h4 class="cube-name">${c[lang]}</h4>
             </article>
         `).join("");
+    }
+
+    // Enter or Space opens the guide from the keyboard
+    function cardKey(e, id) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        openModal(id);
     }
 
     function renderMspTable() {
@@ -2853,7 +2858,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
                         return `<span class="chk ${cls}">${t[label2]} ${cls === "ok" ? "✓" : cls === "partial" ? "~" : "✗"}</span>`;
                     }).join("");
                     return `
-                        <article class="result-card">
+                        <article class="result-card" role="button" tabindex="0" onclick="openModal('${c.id}')" onkeydown="cardKey(event, '${c.id}')">
                             <div class="rc-top">
                                 <span class="rc-icon">${c.icon}</span>
                                 <div>
@@ -2863,7 +2868,6 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
                             </div>
                             <div class="checks">${checks}</div>
                             <div class="stats-line">⏱️ ${durationText(c)}</div>
-                            <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
                         </article>`;
                 }).join("")}
             </div>`;
@@ -3172,293 +3176,4 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     onScrollHeader();
 </script>
 </body>
-</html># Is file ko index.html ke saath rakhein aur chalayein:  python download_photos.py
-import csv, json, os, time, urllib.parse, urllib.request
-
-CROPS = {
-"wheat": "Wheat",
-"rice": "Rice",
-"maize": "Maize",
-"bajra": "Pearl millet",
-"jowar": "Sorghum",
-"ragi": "Eleusine coracana",
-"barley": "Barley",
-"soybean": "Soybean",
-"cotton": "Cotton",
-"pigeonpea": "Pigeon pea",
-"chickpea": "Chickpea",
-"mustard": "Mustard plant",
-"groundnut": "Peanut",
-"moong": "Mung bean",
-"urad": "Vigna mungo",
-"sunflower": "Common sunflower",
-"sesame": "Sesame",
-"sugarcane": "Sugarcane",
-"onion": "Onion",
-"potato": "Potato",
-"tomato": "Tomato",
-"chilli": "Chili pepper",
-"garlic": "Garlic",
-"turmeric": "Turmeric",
-"ginger": "Ginger",
-"coriander": "Coriander",
-"banana": "Banana",
-"mango": "Mango",
-"guava": "Guava",
-"pomegranate": "Pomegranate",
-"papaya": "Papaya",
-"citrus": "Orange (fruit)",
-"apple": "Apple",
-"brinjal": "Eggplant",
-"okra": "Okra",
-"tea": "Tea",
-"cauliflower": "Cauliflower",
-"cabbage": "Cabbage",
-"peas": "Pea",
-"carrot": "Carrot",
-"radish": "Radish",
-"spinach": "Spinach",
-"bittergourd": "Bitter Gourd",
-"bottlegourd": "Bottle Gourd",
-"ridgegourd": "Luffa acutangula",
-"cucumber": "Cucumber",
-"pumpkin": "Pumpkin",
-"capsicum": "Bell pepper",
-"frenchbean": "Green bean",
-"clusterbean": "Guar",
-"beetroot": "Beetroot",
-"sweetpotato": "Sweet Potato",
-"drumstick": "Moringa oleifera",
-"cowpea": "Cowpea",
-"lettuce": "Lettuce",
-"broccoli": "Broccoli",
-"colocasia": "Colocasia",
-"yam": "Amorphophallus paeoniifolius",
-"tapioca": "Cassava",
-"knolkhol": "Kohlrabi",
-"methileaf": "Fenugreek",
-"ashgourd": "Wax gourd",
-"snakegourd": "Snake Gourd",
-"spongegourd": "Luffa aegyptiaca",
-"ivygourd": "Praecitrullus fistulosus",
-"pointedgourd": "Trichosanthes dioica",
-"chayote": "Chayote",
-"celery": "Celery",
-"leek": "Leek",
-"springonion": "Scallion",
-"corianderleaf": "Coriander",
-"mint": "Mint",
-"amaranth": "Amaranth",
-"basella": "Basella alba",
-"turnip": "Turnip",
-"sweetcorn": "Sweet Corn",
-"broadbean": "Vicia faba",
-"lotusstem": "Lotus root",
-"redcabbage": "Red cabbage",
-"kale": "Kale",
-"asparagus": "Asparagus",
-"zucchini": "Zucchini",
-"parsley": "Parsley",
-"bokchoy": "Bok Choy",
-"yardlongbean": "Yard-long Bean",
-"brusselssprout": "Brussels sprout",
-"artichoke": "Artichoke",
-"waterchestnut": "Water caltrop",
-"chinesecabbage": "Chinese cabbage",
-"dill": "Dill",
-"sapota": "Manilkara zapota",
-"litchi": "Litchi",
-"custardapple": "Sugar-apple",
-"jackfruit": "Jackfruit",
-"watermelon": "Watermelon",
-"muskmelon": "Muskmelon",
-"pineapple": "Pineapple",
-"strawberry": "Strawberry",
-"grapes": "Grapes",
-"pear": "Pear",
-"peach": "Peach",
-"plum": "Plum",
-"lime": "Key lime",
-"mosambi": "Sweet lemon",
-"ber": "Ziziphus mauritiana",
-"karonda": "Carissa carandas",
-"amla": "Phyllanthus emblica",
-"jamun": "Syzygium cumini",
-"fig": "Fig",
-"dragonfruit": "Pitaya",
-"avocado": "Avocado",
-"passionfruit": "Passion Fruit",
-"datepalm": "Date palm",
-"rose": "Rose",
-"marigold": "Marigold",
-"chrysanthemum": "Chrysanthemum",
-"gladiolus": "Gladiolus",
-"tuberose": "Tuberose",
-"jasmine": "Jasmine",
-"carnation": "Carnation",
-"gerbera": "Gerbera",
-"anthurium": "Anthurium",
-"orchid": "Orchid",
-"lily": "Lilium",
-"chinaaster": "Callistephus",
-"hibiscus": "Hibiscus",
-"dahlia": "Dahlia",
-"zinnia": "Zinnia",
-"petunia": "Petunia",
-"calendula": "Calendula",
-"cosmos": "Cosmos",
-"phlox": "Phlox",
-"snapdragon": "Snapdragon",
-"lavender": "Lavender",
-"iris": "Iris",
-"tulip": "Tulip",
-"daffodil": "Daffodil",
-"amaryllis": "Amaryllis",
-"gaillardia": "Gaillardia",
-"balsam": "Balsam",
-"portulaca": "Portulaca",
-"periwinkle": "Catharanthus roseus",
-"hydrangea": "Hydrangea",
-"anemone": "Anemone",
-"ranunculus": "Ranunculus",
-"lisianthus": "Lisianthus",
-"statice": "Limonium sinuatum",
-"dianthus": "Dianthus barbatus",
-"salvia": "Salvia",
-"pansy": "Pansy",
-"bougainvillea": "Bougainvillea",
-"plumeria": "Plumeria",
-"crossandra": "Crossandra",
-"celosia": "Celosia",
-"ixora": "Ixora",
-"lotusflower": "Nelumbo nucifera",
-"hollyhock": "Hollyhock",
-"delphinium": "Delphinium",
-"stock": "Matthiola incana",
-"nasturtium": "Tropaeolum majus",
-"cornflower": "Centaurea cyanus",
-"coleus": "Coleus",
-"blackpepper": "Black Pepper",
-"cardamom": "Cardamom",
-"cinnamon": "Cinnamon",
-"clove": "Clove",
-"nutmeg": "Nutmeg",
-"fennel": "Fennel",
-"cumin": "Cumin",
-"fenugreek": "Fenugreek",
-"ajwain": "Ajwain",
-"vanilla": "Vanilla",
-"coconut": "Coconut",
-"coffee": "Coffee",
-"cashew": "Cashew",
-"arecanut": "Areca nut",
-"oats": "Oat",
-"buckwheat": "Buckwheat",
-"triticale": "Triticale",
-"foxtailmillet": "Foxtail millet",
-"kodomillet": "Paspalum scrobiculatum",
-"littlemillet": "Panicum sumatrense",
-"barnyardmillet": "Echinochloa frumentacea",
-"lentil": "Lentil",
-"horsegram": "Macrotyloma uniflorum",
-"fieldpea": "Pea",
-"lathyrus": "Lathyrus sativus",
-"fababean": "Faba Bean",
-"rajma": "Kidney bean",
-"greengram": "Mung bean",
-"castor": "Ricinus",
-"safflower": "Safflower",
-"niger": "Guizotia abyssinica",
-"linseed": "Flax",
-"toria": "Brassica rapa",
-"jute": "Jute",
-"mesta": "Kenaf",
-"sunnhemp": "Crotalaria juncea",
-"berseem": "Trifolium alexandrinum",
-"lucerne": "Alfalfa",
-"napiergrass": "Cenchrus purpureus",
-"oatfodder": "Oat",
-"sudangrass": "Sorghum × drummondii",
-"guar": "Guar",
-"ashwagandha": "Ashwagandha",
-"isabgol": "Plantago ovata",
-"peppermint": "Peppermint",
-"lemongrass": "Cymbopogon",
-"citronella": "Cymbopogon nardus",
-"palmarosa": "Cymbopogon martinii",
-"stevia": "Stevia",
-"aloevera": "Aloe vera",
-"holybasil": "Ocimum tenuiflorum"
-}
-
-# Farming types and cropping systems
-CROPS.update({
-"subsistence": "Subsistence agriculture",
-"commercial": "Intensive farming",
-"organic": "Organic farming",
-"mixedfarming": "Mixed farming",
-"terrace": "Terrace (earthworks)",
-"dryland": "Dryland farming",
-"shifting": "Shifting cultivation",
-"hydroponics": "Hydroponics",
-"greenhouse": "Greenhouse",
-"mono": "Monoculture",
-"multiple": "Multiple cropping",
-"mixedcrop": "Polyculture",
-"intercrop": "Intercropping",
-"rotation": "Crop rotation",
-"relay": "Relay cropping",
-"agroforestry": "Agroforestry"
-})
-
-HEAD = {"User-Agent": "DEVAGRO-photo-downloader/1.0 (farm guide website)"}
-
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=HEAD), timeout=30) as r:
-        return r.read()
-
-folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
-os.makedirs(folder, exist_ok=True)
-failed, credits = [], []
-
-for n, (crop, title) in enumerate(CROPS.items(), 1):
-    path = os.path.join(folder, crop + ".jpg")
-    page = urllib.parse.quote(title.replace(" ", "_"), safe="")
-    credits.append([crop, "https://en.wikipedia.org/wiki/" + page])
-    if os.path.exists(path):
-        continue
-    try:
-        info = json.loads(get("https://en.wikipedia.org/api/rest_v1/page/summary/" + page))
-        data = get(info["thumbnail"]["source"])
-        with open(path, "wb") as f:
-            f.write(data)
-        print(n, "/", len(CROPS), "saved", crop)
-    except Exception as e:
-        failed.append(crop)
-        print(n, "/", len(CROPS), "FAILED", crop, e)
-    time.sleep(1)
-
-with open(os.path.join(folder, "credits.csv"), "w", newline="", encoding="utf-8") as f:
-    csv.writer(f).writerows([["crop", "source page"]] + credits)
-
-print("Done. Missing:", len(failed), ", ".join(failed)).crop-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.crop-body {
-    padding: 14px 16px;
-    text-align: center;
-}
-
-.crop-body h4 {
-    font-size: 18px;
-    line-height: 1.3;
-    margin: 0;
-}
+</html>
