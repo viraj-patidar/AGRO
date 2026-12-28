@@ -557,6 +557,11 @@
         .result-card { cursor: pointer; }
         .crop-card.cube:focus-visible, .result-card:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
 
+        /* ---------- SEASONAL THEMES ---------- */
+        #season-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1400; pointer-events: none; }
+        .greeting { font-size: 15px; font-weight: 800; color: #ffe08a; margin-bottom: 6px; }
+        .accent-panel { max-height: calc(100vh - 180px); overflow-y: auto; }
+
         /* ---------- STATS ---------- */
         .stat-grid {
             display: grid;
@@ -1059,11 +1064,14 @@
     <button type="button" class="btn btn-outline btn-block ap-reset" onclick="resetPalette()" data-i18n="accentReset">Reset to default</button>
 </div>
 
+<canvas id="season-fx" aria-hidden="true"></canvas>
+
 <div class="page">
     <section class="hero" id="top">
         <div class="hero-card">
             <div class="hero-field" id="hero-field" aria-hidden="true"></div>
             <span class="eyebrow" data-i18n="eyebrow">Smart farm guide</span>
+            <div class="greeting hidden" id="greeting"></div>
             <h1 data-i18n="heroTitle">Normal Crops & Horticulture Registry</h1>
             <p data-i18n="heroDesc">Search any crop for growing notes, pest control and government MSP ranges.</p>
             <div class="chips" id="chips"></div>
@@ -1506,8 +1514,69 @@
         { key:"earth",  en:"Earth & Cream",   hi:"मिट्टी और क्रीम",  primary:"#6d4c2f", accent:"#b7862b", bg:"#faf5ea", card:"#fffdf7", text:"#2e2418", border:"#e6d9c0" },
         { key:"olive",  en:"Olive & Ivory",   hi:"जैतून और आइवरी",   primary:"#5f7a22", accent:"#c08a2e", bg:"#f8f8ee", card:"#fffff7", text:"#2a2e18", border:"#dfe2c4" },
         { key:"wheat",  en:"Wheat & White",   hi:"गेहूँ और सफ़ेद",   primary:"#9a6b1f", accent:"#2e7d32", bg:"#fdf8ec", card:"#ffffff", text:"#2e2410", border:"#ecdcb8" },
-        { key:"sage",   en:"Sage & Clay",     hi:"सेज और मिट्टी",    primary:"#5f7d5a", accent:"#a0522d", bg:"#f5f2ec", card:"#fffdf9", text:"#2b2a24", border:"#e2dccf" }
+        { key:"sage",   en:"Sage & Clay",     hi:"सेज और मिट्टी",    primary:"#5f7d5a", accent:"#a0522d", bg:"#f5f2ec", card:"#fffdf9", text:"#2b2a24", border:"#e2dccf" },
+        { key:"winter",  en:"❄️ Winter",   hi:"❄️ सर्दी",    primary:"#1565a8", accent:"#4ba3d3", bg:"#eef6fc", card:"#ffffff", text:"#14283a", border:"#cbdfef" },
+        { key:"newyear", en:"🎉 New Year", hi:"🎉 नया साल", primary:"#5b2a86", accent:"#d4a017", bg:"#fbf7ff", card:"#ffffff", text:"#261433", border:"#e4d5f0" }
     ];
+
+    // ---------- SEASONAL THEMES: snow and confetti ----------
+    const GREETINGS = {
+        winter:  { en:"❄️ Warm wishes for the winter season", hi:"❄️ सर्दी के मौसम की शुभकामनाएँ" },
+        newyear: { en:"🎉 Happy New Year 2027!", hi:"🎉 नव वर्ष 2027 की शुभकामनाएँ!" }
+    };
+    const CONFETTI = ["#e53935", "#fdd835", "#1e88e5", "#43a047", "#8e24aa", "#fb8c00"];
+    let seasonKey = null, flakes = [], seasonFrame = 0;
+
+    function applySeason() {
+        const key = GREETINGS[currentPalette.key] ? currentPalette.key : null;
+        const greet = document.getElementById("greeting");
+        greet.textContent = key ? GREETINGS[key][lang] : "";
+        greet.classList.toggle("hidden", !key);
+        if (key === seasonKey) return;
+        seasonKey = key;
+
+        cancelAnimationFrame(seasonFrame);
+        const canvas = document.getElementById("season-fx");
+        canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+        // No moving effects for people who turned motion off on their device
+        if (!key || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const count = window.innerWidth <= 760 ? 35 : 80;
+        flakes = Array.from({ length: count }, (_, i) => ({
+            x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3,
+            speed: 0.0007 + Math.random() * 0.0012, phase: Math.random() * 6.28,
+            colour: CONFETTI[i % CONFETTI.length]
+        }));
+        seasonFrame = requestAnimationFrame(drawSeason);
+    }
+
+    function drawSeason(time) {
+        const canvas = document.getElementById("season-fx");
+        const w = window.innerWidth, h = window.innerHeight;
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, w, h);
+        flakes.forEach(f => {
+            f.y += f.speed * (seasonKey === "newyear" ? 1.6 : 1);
+            if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
+            const x = f.x * w + Math.sin(time / 900 + f.phase) * 14;
+            const y = f.y * h;
+            if (seasonKey === "winter") {
+                ctx.fillStyle = isDark() ? "rgba(255,255,255,0.8)" : "rgba(110,175,225,0.7)";
+                ctx.beginPath();
+                ctx.arc(x, y, f.r, 0, 6.29);
+                ctx.fill();
+            } else {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(time / 400 + f.phase);
+                ctx.fillStyle = f.colour;
+                ctx.fillRect(-f.r, -f.r / 2, f.r * 2.2, f.r);
+                ctx.restore();
+            }
+        });
+        seasonFrame = requestAnimationFrame(drawSeason);
+    }
 
     let currentPalette = { key: "green", hex: null };
 
@@ -2364,6 +2433,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     }
 
     function renderPalettes() {
+        applySeason();
         const hi = lang === "hi";
         const t = i18n[lang];
         document.getElementById("swatches").innerHTML = PALETTES.map(p => `
@@ -3177,66 +3247,3 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
 </script>
 </body>
 </html>
-/* ---------- SQUARE CROP TILES ---------- */
-.crop-card.cube { aspect-ratio: 1 / 1; cursor: pointer; }
-.crop-card.cube .crop-img { flex: 1; height: auto; min-height: 0; }
-.cube-name { padding: 8px 10px; text-align: center; font-size: 16px; line-height: 1.25; }
-.result-card { cursor: pointer; }
-.crop-card.cube:focus-visible, .result-card:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }// ---------- SEASONAL THEMES: snow and confetti ----------
-const GREETINGS = {
-    winter:  { en:"❄️ Warm wishes for the winter season", hi:"❄️ सर्दी के मौसम की शुभकामनाएँ" },
-    newyear: { en:"🎉 Happy New Year 2027!", hi:"🎉 नव वर्ष 2027 की शुभकामनाएँ!" }
-};
-const CONFETTI = ["#e53935", "#fdd835", "#1e88e5", "#43a047", "#8e24aa", "#fb8c00"];
-let seasonKey = null, flakes = [], seasonFrame = 0;
-
-function applySeason() {
-    const key = GREETINGS[currentPalette.key] ? currentPalette.key : null;
-    const greet = document.getElementById("greeting");
-    greet.textContent = key ? GREETINGS[key][lang] : "";
-    greet.classList.toggle("hidden", !key);
-    if (key === seasonKey) return;
-    seasonKey = key;
-
-    cancelAnimationFrame(seasonFrame);
-    const canvas = document.getElementById("season-fx");
-    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
-    // No moving effects for people who turned motion off on their device
-    if (!key || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const count = window.innerWidth <= 760 ? 35 : 80;
-    flakes = Array.from({ length: count }, (_, i) => ({
-        x: Math.random(), y: Math.random(), r: 2 + Math.random() * 3,
-        speed: 0.0007 + Math.random() * 0.0012, phase: Math.random() * 6.28,
-        colour: CONFETTI[i % CONFETTI.length]
-    }));
-    seasonFrame = requestAnimationFrame(drawSeason);
-}
-
-function drawSeason(time) {
-    const canvas = document.getElementById("season-fx");
-    const w = window.innerWidth, h = window.innerHeight;
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, w, h);
-    flakes.forEach(f => {
-        f.y += f.speed * (seasonKey === "newyear" ? 1.6 : 1);
-        if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
-        const x = f.x * w + Math.sin(time / 900 + f.phase) * 14;
-        const y = f.y * h;
-        if (seasonKey === "winter") {
-            ctx.fillStyle = isDark() ? "rgba(255,255,255,0.8)" : "rgba(110,175,225,0.7)";
-            ctx.beginPath();
-            ctx.arc(x, y, f.r, 0, 6.29);
-            ctx.fill();
-        } else {
-            ctx.save();
-            ctx.translate(x, y);
-            ctx.rotate(time / 400 + f.phase);
-            ctx.fillStyle = f.colour;
-            ctx.fillRect(-f.r, -f.r / 2, f.r * 2.2, f.r);
-            ctx.restore();
-        }
-    });
-    seasonFrame = requestAnimationFrame(drawSeason);
-}
