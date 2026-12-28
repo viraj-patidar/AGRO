@@ -1061,6 +1061,7 @@
                             <th data-i18n="colCrop">Crop</th>
                             <th data-i18n="colSection">Section</th>
                             <th data-i18n="colSeason">Season</th>
+                            <th data-i18n="duration">Duration</th>
                             <th data-i18n="colGovt">Govt / MSP (₹/q)</th>
                             <th data-i18n="colMin">Min (₹/q)</th>
                             <th data-i18n="colMax">Max (₹/q)</th>
@@ -1085,6 +1086,22 @@
 
             <div class="topic-bar" id="animal-chips"></div>
             <div id="animal-detail"></div>
+
+            <h3 class="sub" data-i18n="productHeading">Products and prices</h3>
+            <div class="table-wrap">
+                <table class="stack">
+                    <thead>
+                        <tr>
+                            <th data-i18n="colProduct">Product</th>
+                            <th data-i18n="colPrice">Price</th>
+                            <th data-i18n="colUnit">Per</th>
+                            <th data-i18n="colBasis">Basis</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animal-products"></tbody>
+                </table>
+            </div>
+            <p class="source-note" data-i18n="productNote"></p>
 
             <h3 class="sub" data-i18n="animalDataHeading">National production</h3>
             <div class="table-wrap">
@@ -1290,6 +1307,10 @@
             langBtn: "🌐 हिंदी", themeToLight: "☀️ Light", themeToDark: "🌙 Dark",
             accentTitle: "Colour combinations", accentCustom: "Custom primary colour", accentReset: "Reset to default",
             viewGuide: "Full Growing Guide",
+            duration: "Duration", colProduct: "Product", colPrice: "Price", colUnit: "Per", colBasis: "Basis",
+            basisPublished: "Published rate", basisEstimate: "Estimate",
+            productHeading: "Products and prices",
+            productNote: "Prices checked in late December 2026. Published rates come from brand price revisions, egg and broiler rate sheets and trader listings in a few cities. Estimates are rough guides that were not checked against a source. Packet and retail prices are what buyers pay, not what farmers receive. Check your local market before buying or selling.",
             searchPh: "Search crops (e.g. wheat, fruits)..."
         },
         hi: {
@@ -1351,6 +1372,10 @@
             langBtn: "🌐 English", themeToLight: "☀️ लाइट", themeToDark: "🌙 डार्क",
             accentTitle: "रंग संयोजन", accentCustom: "अपना मुख्य रंग", accentReset: "डिफ़ॉल्ट पर लौटें",
             viewGuide: "पूरी जानकारी देखें",
+            duration: "अवधि", colProduct: "उत्पाद", colPrice: "भाव", colUnit: "प्रति", colBasis: "आधार",
+            basisPublished: "प्रकाशित भाव", basisEstimate: "अनुमान",
+            productHeading: "उत्पाद और भाव",
+            productNote: "भाव दिसंबर 2026 के अंत में जाँचे गए। प्रकाशित भाव ब्रांड मूल्य संशोधन, अंडा व ब्रॉयलर रेट शीट और कुछ शहरों के व्यापारी भाव से हैं। अनुमान मोटे अंदाज़े हैं जिनकी किसी स्रोत से जाँच नहीं हुई। पैकेट और खुदरा भाव वह हैं जो ग्राहक देता है, किसान को मिलने वाला भाव नहीं। खरीद-बिक्री से पहले स्थानीय बाज़ार भाव देखें।",
             searchPh: "फसल खोजें (जैसे गेहूँ, फल)..."
         }
     };
@@ -1656,6 +1681,79 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     cropRegistry.forEach(c => {
         if (!c.branch) c.branch = c.section === "normal" ? NORMAL_BRANCH[c.id] : BRANCH_BY_CAT[c.category];
     });
+
+    // ---------- CROP DURATION ----------
+    // Typical values. d = days, m = months (sowing/planting to harvest), y = years until the first harvest
+    const DURATION = {wheat:"110-140d",rice:"100-150d",maize:"90-110d",bajra:"70-90d",jowar:"100-120d",ragi:"100-130d",barley:"110-130d",soybean:"90-110d",cotton:"150-180d",pigeonpea:"150-200d",chickpea:"100-130d",mustard:"110-140d",groundnut:"100-130d",moong:"60-75d",urad:"75-90d",sunflower:"80-100d",sesame:"80-95d",sugarcane:"10-18m",onion:"120-150d",potato:"80-120d",tomato:"120-150d",chilli:"150-180d",garlic:"130-160d",turmeric:"210-270d",ginger:"210-240d",coriander:"90-120d",banana:"11-15m",mango:"4-6y",guava:"2-3y",pomegranate:"2-3y",papaya:"9-11m",citrus:"3-5y",apple:"4-8y",brinjal:"120-160d",okra:"90-110d",tea:"3-4y",cauliflower:"80-130d",cabbage:"80-120d",peas:"60-110d",carrot:"80-110d",radish:"30-60d",spinach:"30-45d",bittergourd:"100-130d",bottlegourd:"100-130d",ridgegourd:"90-120d",cucumber:"60-80d",pumpkin:"100-130d",capsicum:"120-150d",frenchbean:"60-90d",clusterbean:"80-120d",beetroot:"60-90d",sweetpotato:"100-130d",drumstick:"6-12m",cowpea:"60-90d",lettuce:"50-80d",broccoli:"80-110d",colocasia:"150-210d",yam:"7-10m",tapioca:"8-12m",knolkhol:"50-70d",methileaf:"25-45d",ashgourd:"120-150d",snakegourd:"100-130d",spongegourd:"90-120d",ivygourd:"70-90d",pointedgourd:"90-120d",chayote:"5-7m",celery:"120-150d",leek:"120-150d",springonion:"45-70d",corianderleaf:"35-50d",mint:"60-90d",amaranth:"30-45d",basella:"60-80d",turnip:"45-70d",sweetcorn:"75-95d",broadbean:"100-130d",lotusstem:"6-9m",redcabbage:"90-120d",kale:"60-90d",asparagus:"2-3y",zucchini:"45-65d",parsley:"70-100d",bokchoy:"40-60d",yardlongbean:"60-90d",brusselssprout:"120-160d",artichoke:"150-200d",waterchestnut:"150-210d",chinesecabbage:"60-90d",dill:"40-90d",sapota:"3-5y",litchi:"5-6y",custardapple:"3-4y",jackfruit:"4-8y",watermelon:"75-100d",muskmelon:"75-100d",pineapple:"18-24m",strawberry:"5-7m",grapes:"2-3y",pear:"4-6y",peach:"3-4y",plum:"3-5y",lime:"3-4y",mosambi:"3-5y",ber:"2-3y",karonda:"2-3y",amla:"4-6y",jamun:"6-8y",fig:"2-3y",dragonfruit:"12-18m",avocado:"3-5y",passionfruit:"8-12m",datepalm:"4-6y",rose:"4-6m",marigold:"60-90d",chrysanthemum:"100-150d",gladiolus:"70-120d",tuberose:"90-120d",jasmine:"8-12m",carnation:"110-150d",gerbera:"3-4m",anthurium:"12-18m",orchid:"2-3y",lily:"80-120d",chinaaster:"90-120d",hibiscus:"8-12m",dahlia:"90-120d",zinnia:"60-80d",petunia:"70-100d",calendula:"60-90d",cosmos:"60-90d",phlox:"70-90d",snapdragon:"80-110d",lavender:"12-24m",iris:"120-180d",tulip:"90-120d",daffodil:"120-150d",amaryllis:"90-150d",gaillardia:"80-100d",balsam:"60-75d",portulaca:"40-60d",periwinkle:"60-90d",hydrangea:"12-24m",anemone:"90-120d",ranunculus:"90-120d",lisianthus:"150-180d",statice:"100-130d",dianthus:"80-110d",salvia:"75-100d",pansy:"80-100d",bougainvillea:"8-12m",plumeria:"1-3y",crossandra:"2-3m",celosia:"70-90d",ixora:"12-18m",lotusflower:"3-4m",hollyhock:"100-150d",delphinium:"90-120d",stock:"90-120d",nasturtium:"50-70d",cornflower:"75-90d",coleus:"60-90d",blackpepper:"3-4y",cardamom:"2-3y",cinnamon:"2-3y",clove:"6-8y",nutmeg:"6-8y",fennel:"150-180d",cumin:"100-130d",fenugreek:"120-150d",ajwain:"130-170d",vanilla:"3-4y",coconut:"5-7y",coffee:"3-4y",cashew:"3-4y",arecanut:"5-7y",oats:"110-140d",buckwheat:"70-90d",triticale:"120-150d",foxtailmillet:"70-90d",kodomillet:"100-130d",littlemillet:"75-100d",barnyardmillet:"75-100d",lentil:"100-140d",horsegram:"90-120d",fieldpea:"100-130d",lathyrus:"110-130d",fababean:"120-150d",rajma:"90-120d",greengram:"60-75d",castor:"150-240d",safflower:"120-150d",niger:"90-110d",linseed:"110-140d",toria:"80-100d",jute:"100-150d",mesta:"120-180d",sunnhemp:"90-140d",berseem:"50-60d",lucerne:"60-80d",napiergrass:"60-75d",oatfodder:"60-90d",sudangrass:"50-60d",guar:"90-120d",ashwagandha:"150-180d",isabgol:"110-130d",peppermint:"100-120d",lemongrass:"6-8m",citronella:"6-8m",palmarosa:"4-6m",stevia:"3-4m",aloevera:"8-12m",holybasil:"90-120d"};
+
+    function durationText(c) {
+        const v = DURATION[c.id];
+        if (!v) return "—";
+        const unit = v.slice(-1), range = v.slice(0, -1).replace("-", "–");
+        const hi = lang === "hi";
+        if (unit === "d") return range + (hi ? " दिन" : " days");
+        if (unit === "m") return range + (hi ? " महीने" : " months");
+        return hi ? `पहली उपज ${range} साल में` : `First harvest in ${range} years`;
+    }
+
+    // ---------- LIVESTOCK & OTHER PRODUCT PRICES (₹, checked late December 2026) ----------
+    // ok: 1 = based on published rates, 0 = rough estimate
+    const PRODUCTS = [
+        {"g": "dairy", "en": "Toned milk (packet)", "hi": "टोंड दूध (पैकेट)", "ue": "litre", "uh": "लीटर", "p": "₹61–62", "ok": 1},
+        {"g": "dairy", "en": "Full cream milk (packet)", "hi": "फुल क्रीम दूध (पैकेट)", "ue": "litre", "uh": "लीटर", "p": "₹76–80", "ok": 1},
+        {"g": "dairy", "en": "Cow milk (packet)", "hi": "गाय का दूध (पैकेट)", "ue": "litre", "uh": "लीटर", "p": "₹65", "ok": 1},
+        {"g": "dairy", "en": "Ghee", "hi": "घी", "ue": "litre / kg", "uh": "लीटर / किलो", "p": "₹680–870", "ok": 1},
+        {"g": "dairy", "en": "Table butter", "hi": "मक्खन", "ue": "500 g", "uh": "500 ग्राम", "p": "₹325", "ok": 1},
+        {"g": "dairy", "en": "Paneer", "hi": "पनीर", "ue": "200 g", "uh": "200 ग्राम", "p": "₹95–115", "ok": 1},
+        {"g": "dairy", "en": "Curd (dahi)", "hi": "दही", "ue": "kg", "uh": "किलो", "p": "₹70–100", "ok": 0},
+        {"g": "dairy", "en": "Buttermilk (chaas)", "hi": "छाछ", "ue": "litre", "uh": "लीटर", "p": "₹30–50", "ok": 0},
+        {"g": "dairy", "en": "Lassi", "hi": "लस्सी", "ue": "litre", "uh": "लीटर", "p": "₹60–100", "ok": 0},
+        {"g": "dairy", "en": "Khoya (mawa)", "hi": "खोया (मावा)", "ue": "kg", "uh": "किलो", "p": "₹350–500", "ok": 0},
+        {"g": "dairy", "en": "Cream", "hi": "मलाई / क्रीम", "ue": "litre", "uh": "लीटर", "p": "₹200–280", "ok": 0},
+        {"g": "dairy", "en": "Cheese", "hi": "चीज़", "ue": "kg", "uh": "किलो", "p": "₹450–650", "ok": 0},
+        {"g": "dairy", "en": "Skimmed milk powder", "hi": "स्किम्ड मिल्क पाउडर", "ue": "kg", "uh": "किलो", "p": "₹350–450", "ok": 0},
+        {"g": "dairy", "en": "Cow dung manure", "hi": "गोबर खाद", "ue": "quintal", "uh": "क्विंटल", "p": "₹150–400", "ok": 0},
+        {"g": "poultry", "en": "Table egg (wholesale)", "hi": "अंडा (थोक)", "ue": "egg", "uh": "प्रति अंडा", "p": "₹6.00–7.25", "ok": 1},
+        {"g": "poultry", "en": "Broiler, live bird (farm rate)", "hi": "ब्रॉयलर, जीवित (फार्म भाव)", "ue": "kg", "uh": "किलो", "p": "₹102–130", "ok": 1},
+        {"g": "poultry", "en": "Chicken meat (retail)", "hi": "चिकन मांस (खुदरा)", "ue": "kg", "uh": "किलो", "p": "₹190–280", "ok": 0},
+        {"g": "poultry", "en": "Desi egg", "hi": "देसी अंडा", "ue": "egg", "uh": "प्रति अंडा", "p": "₹10–18", "ok": 0},
+        {"g": "poultry", "en": "Desi chicken, live", "hi": "देसी मुर्गा, जीवित", "ue": "kg", "uh": "किलो", "p": "₹300–500", "ok": 0},
+        {"g": "poultry", "en": "Kadaknath, live", "hi": "कड़कनाथ, जीवित", "ue": "kg", "uh": "किलो", "p": "₹600–1,000", "ok": 0},
+        {"g": "poultry", "en": "Day-old broiler chick", "hi": "एक दिन का ब्रॉयलर चूज़ा", "ue": "chick", "uh": "प्रति चूज़ा", "p": "₹25–50", "ok": 0},
+        {"g": "poultry", "en": "Poultry manure", "hi": "मुर्गी खाद", "ue": "quintal", "uh": "क्विंटल", "p": "₹200–500", "ok": 0},
+        {"g": "goat", "en": "Goat meat (retail)", "hi": "बकरे का मांस (खुदरा)", "ue": "kg", "uh": "किलो", "p": "₹700–900", "ok": 1},
+        {"g": "goat", "en": "Live goat (meat purpose)", "hi": "जीवित बकरा (मांस हेतु)", "ue": "kg", "uh": "किलो", "p": "₹300–500", "ok": 0},
+        {"g": "goat", "en": "Goat milk", "hi": "बकरी का दूध", "ue": "litre", "uh": "लीटर", "p": "₹60–120", "ok": 0},
+        {"g": "goat", "en": "Breeding female goat", "hi": "प्रजनन हेतु बकरी", "ue": "animal", "uh": "प्रति पशु", "p": "₹8,000–20,000", "ok": 0},
+        {"g": "goat", "en": "Goat skin", "hi": "बकरी की खाल", "ue": "piece", "uh": "प्रति खाल", "p": "₹50–200", "ok": 0},
+        {"g": "goat", "en": "Goat manure", "hi": "बकरी की खाद", "ue": "quintal", "uh": "क्विंटल", "p": "₹300–600", "ok": 0},
+        {"g": "sheep", "en": "Mutton (sheep meat, retail)", "hi": "भेड़ का मांस (खुदरा)", "ue": "kg", "uh": "किलो", "p": "₹650–850", "ok": 0},
+        {"g": "sheep", "en": "Live sheep", "hi": "जीवित भेड़", "ue": "kg", "uh": "किलो", "p": "₹280–450", "ok": 0},
+        {"g": "sheep", "en": "Raw wool", "hi": "कच्ची ऊन", "ue": "kg", "uh": "किलो", "p": "₹40–150", "ok": 0},
+        {"g": "sheep", "en": "Sheep manure", "hi": "भेड़ की खाद", "ue": "quintal", "uh": "क्विंटल", "p": "₹300–600", "ok": 0},
+        {"g": "pig", "en": "Pork", "hi": "सूअर का मांस", "ue": "kg", "uh": "किलो", "p": "₹380–415", "ok": 1},
+        {"g": "pig", "en": "Live pig", "hi": "जीवित सूअर", "ue": "kg", "uh": "किलो", "p": "₹150–250", "ok": 0},
+        {"g": "pig", "en": "Weaned piglet", "hi": "सूअर का बच्चा", "ue": "piglet", "uh": "प्रति बच्चा", "p": "₹3,000–5,000", "ok": 0},
+        {"g": "others", "en": "Duck meat", "hi": "बत्तख का मांस", "ue": "kg", "uh": "किलो", "p": "₹240–290", "ok": 1},
+        {"g": "others", "en": "Duck egg", "hi": "बत्तख का अंडा", "ue": "egg", "uh": "प्रति अंडा", "p": "₹9–15", "ok": 0},
+        {"g": "others", "en": "Rabbit meat", "hi": "खरगोश का मांस", "ue": "kg", "uh": "किलो", "p": "₹400–700", "ok": 0},
+        {"g": "others", "en": "Honey (raw, from the farm)", "hi": "शहद (कच्चा, फार्म से)", "ue": "kg", "uh": "किलो", "p": "₹150–400", "ok": 0},
+        {"g": "others", "en": "Fish (rohu / catla)", "hi": "मछली (रोहू / कतला)", "ue": "kg", "uh": "किलो", "p": "₹150–300", "ok": 0},
+        {"g": "others", "en": "Vermicompost", "hi": "केंचुआ खाद", "ue": "kg", "uh": "किलो", "p": "₹6–15", "ok": 0}
+    ];
+
+    function renderProducts() {
+        const hi = lang === "hi";
+        const t = i18n[lang];
+        const rows = PRODUCTS.filter(p => p.g === currentAnimal);
+        document.getElementById("animal-products").innerHTML = rows.map(p => `
+            <tr>
+                <td class="name"><b>${hi ? p.hi : p.en}</b></td>
+                <td data-label="${t.colPrice}"><b>${p.p}</b></td>
+                <td data-label="${t.colUnit}">${hi ? p.uh : p.ue}</td>
+                <td data-label="${t.colBasis}">${p.ok ? t.basisPublished : t.basisEstimate}</td>
+            </tr>`).join("");
+    }
 
     const MAX_PART = { soil: 3, season: 3, water: 2 };   // total = 8
 
@@ -2358,6 +2456,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
                         <span class="cat">${branchLabel(c)}</span>
                     </div>
                     <h4>${c[lang]}</h4>
+                    <p>⏱️ <b>${t.duration}:</b> ${durationText(c)}</p>
                     <p>${priceText(c)}</p>
                     <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
                 </div>
@@ -2375,6 +2474,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
                 <td class="name"><b>${c.icon} ${c[lang]}</b></td>
                 <td data-label="${t.colSection}">${c.section === "horticulture" ? (hi ? "बागवानी" : "Horticulture") : (hi ? "सामान्य" : "Normal")}</td>
                 <td data-label="${t.colSeason}">${t[SEASON_KEY[c.season]]}</td>
+                <td data-label="${t.duration}">${durationText(c)}</td>
                 <td data-label="${t.colGovt}">${c.msp ? `<b>₹${c.msp}</b>` : (hi ? "बाज़ार आधारित" : "Market-based")}</td>
                 <td data-label="${t.colMin}">${c.min == null ? "—" : "₹" + c.min}</td>
                 <td data-label="${t.colMax}">${c.max == null ? "—" : "₹" + c.max}</td>
@@ -2512,6 +2612,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
                                 </div>
                             </div>
                             <div class="checks">${checks}</div>
+                            <div class="stats-line">⏱️ ${durationText(c)}</div>
                             <button type="button" class="btn btn-primary btn-block" onclick="openModal('${c.id}')">${t.viewGuide}</button>
                         </article>`;
                 }).join("")}
@@ -2568,6 +2669,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
         currentAnimal = id;
         renderAnimalChips();
         renderAnimalDetail();
+        renderProducts();
     }
 
     function renderAnimalData() {
@@ -2598,6 +2700,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
         renderAnimalChips();
         renderAnimalDetail();
         renderAnimalData();
+        renderProducts();
     }
 
     // ---------- INDIA PRODUCTION RENDER ----------
@@ -2688,6 +2791,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
             <img class="modal-photo" src="${photoSrc(c)}" alt="${c.en}" onerror="this.remove()">
             <h2>${c.icon} ${c[lang]}</h2>
             <p style="color:var(--muted); margin-top:6px;">${branchLabel(c)} • ${t[SEASON_KEY[c.season]]}</p>
+            <div class="block"><h4>⏱️ ${t.duration}</h4><p>${durationText(c)}</p></div>
             <div class="block"><h4>${hi ? "सरकारी / बाज़ार भाव" : "Govt MSP & Indicative Range"}</h4><p>${priceLine}</p></div>
             <div class="block"><h4>${hi ? "कैसे उगाना है" : "How to Grow"}</h4><p>${hi ? "मिट्टी की नमी, सही दूरी और रोग-मुक्त बीज/पौध से बुवाई करें।" : "Sow at recommended spacing with healthy seeds/planting material and proper drainage."}</p></div>
             <div class="grid-2">
