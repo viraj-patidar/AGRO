@@ -153,6 +153,12 @@
             color: #ffffff;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
             padding-top: env(safe-area-inset-top, 0px);
+            transition: transform 0.3s ease;
+            will-change: transform;
+        }
+        /* Whole top bar slides out of view when scrolling down, returns when scrolling up */
+        header.is-hidden {
+            transform: translateY(-100%);
         }
 
         nav {
@@ -201,17 +207,6 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-        }
-
-        /* Language, colour and theme buttons: fade out on scroll, return at the top */
-        .controls {
-            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
-        }
-        .controls.is-hidden {
-            opacity: 0;
-            transform: translateY(-10px);
-            visibility: hidden;
-            pointer-events: none;
         }
 
         .nav-links a {
@@ -945,7 +940,7 @@
     <div class="bg-layer" id="bg-b"></div>
 </div>
 
-<header>
+<header id="site-header">
     <nav>
         <div class="brand">
             <!-- DEVAGRO logo: a sprout on soil, inside a white badge with a gold ring -->
@@ -972,7 +967,7 @@
                 <a href="#content" onclick="switchSection('advisor-section')" data-i18n="navAdvisor">Farm Advisor</a>
                 <a href="#content" onclick="switchSection('india-section')" data-i18n="navIndia">India Production</a>
             </div>
-            <div class="controls" id="header-controls">
+            <div class="controls">
                 <button type="button" id="lang-btn" class="btn btn-header" onclick="toggleLang()">🌐 हिंदी</button>
                 <button type="button" id="accent-btn" class="btn btn-header btn-icon" onclick="toggleAccentPanel()" aria-label="Colour combinations" title="Colour combinations">🎨</button>
                 <button type="button" id="theme-btn" class="btn btn-header" onclick="toggleTheme()">🌙 Dark</button>
@@ -2016,11 +2011,6 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     const CROP_SECTIONS = ["normal-section", "horticulture-section", "msp-section"];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Header controls: hide after scrolling down this many px, show again when back near the top
-    const CONTROLS_HIDE_AFTER = 80;
-    const CONTROLS_SHOW_AT = 20;
-    let controlsVisible = true;
-
     function isMobile() {
         return window.matchMedia("(max-width: 760px)").matches;
     }
@@ -2029,19 +2019,42 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
         return document.documentElement.getAttribute("data-theme") === "dark";
     }
 
-    // ---------- HEADER CONTROLS (hide on scroll, show at top) ----------
-    function setControlsVisible(show) {
-        if (show === controlsVisible) return;
-        controlsVisible = show;
-        document.getElementById("header-controls").classList.toggle("is-hidden", !show);
-        // Close the colour panel when its buttons disappear
-        if (!show) document.getElementById("accent-panel").classList.add("hidden");
+    // ---------- TOP BAR: hide on scroll down, show on scroll up or at the top ----------
+    const HEADER_HIDE_AFTER = 120;   // px scrolled down before the bar may hide
+    const HEADER_SHOW_UP = 6;        // px scrolled back up needed to reveal the bar
+    let lastScrollY = 0;
+    let upDistance = 0;
+    let headerHidden = false;
+
+    function setHeaderHidden(hide) {
+        if (hide === headerHidden) return;
+        headerHidden = hide;
+        document.getElementById("site-header").classList.toggle("is-hidden", hide);
+        // Close the colour panel when the bar hides, so it does not float without its header
+        if (hide) document.getElementById("accent-panel").classList.add("hidden");
     }
 
-    function updateControlsOnScroll() {
-        const y = window.scrollY || document.documentElement.scrollTop || 0;
-        if (y > CONTROLS_HIDE_AFTER) setControlsVisible(false);
-        else if (y <= CONTROLS_SHOW_AT) setControlsVisible(true);
+    function onScrollHeader() {
+        const y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+        const delta = y - lastScrollY;
+        lastScrollY = y;
+
+        // Always show at the top of the page
+        if (y <= 20) {
+            upDistance = 0;
+            setHeaderHidden(false);
+            return;
+        }
+
+        if (delta < 0) {
+            // Scrolling up: reveal after a small amount of upward movement
+            upDistance += -delta;
+            if (upDistance > HEADER_SHOW_UP) setHeaderHidden(false);
+        } else if (delta > 0) {
+            // Scrolling down: hide once past the threshold
+            upDistance = 0;
+            if (y > HEADER_HIDE_AFTER) setHeaderHidden(true);
+        }
     }
 
     let scrollTicking = false;
@@ -2049,7 +2062,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
         if (scrollTicking) return;
         scrollTicking = true;
         requestAnimationFrame(() => {
-            updateControlsOnScroll();
+            onScrollHeader();
             scrollTicking = false;
         });
     }, { passive: true });
@@ -2801,7 +2814,7 @@ holybasil|Holy Basil (Tulsi)|तुलसी|🌿|medicinal|kharif|alluvial,blac
     buildHeroField();
     loadPrefs();
     applyI18n();
-    updateControlsOnScroll();
+    onScrollHeader();
 </script>
 </body>
 </html>
